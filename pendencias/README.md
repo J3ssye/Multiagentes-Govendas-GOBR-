@@ -76,7 +76,9 @@ Se algo falta, há uma correção, com o trecho do manual achado com a exigênci
 
 Por decisão da aluna em 01/12/2026 ("pular o que não for de extrema importância"; cota do Claude limitada):
 
-1. **Redator Claude pela API, não pela ponte.** O modelo é o mesmo registrado (`claude-sonnet-5-5`), com temperatura 0,2. O JSON vem por uso forçado de ferramenta. A ponte (`auditar_ponte.py`, `llm.RedatorPonte`) continua implementada, mas não foi usada. Tokens são medidos pela API.
+1. **Redator Claude pela API, não pela ponte.** O modelo é o mesmo registrado (`claude-sonnet-5-5`). A ponte (`auditar_ponte.py`, `llm.RedatorPonte`) continua implementada, mas não foi usada. Tokens são medidos pela API. O modelo recusou (erro 400) duas coisas, que viram desvio:
+   - **`temperature`**: a temperatura 0,2 da Entrega 1 não foi aplicada;
+   - **uso forçado de ferramenta**: a ferramenta `responder_gobr` fica disponível com `tool_choice: auto` e uma linha a mais no prompt de sistema; se a resposta vier em texto, o JSON é extraído.
 2. **Roteador.** Só a variante V1 (marcadores de outro assunto) foi implementada. V2 e V3 (similaridade semântica) não foram. A escolha pela regra 6.2 ficou entre a Entrega 5 e V1.
 3. **Conversa.** A memória v2 e a decisão de continuação (N5, N14, N15) não foram implementadas. As 16 mensagens de conversa (dev e teste) ficaram sem uso, e a de teste segue lacrada.
 4. **Reranker.** As variantes R5a a R5c não foram medidas e fica o R4. A hipótese dos 512 tokens foi refutada por contagem (o par da V1 Vidros tem 450 tokens e é lido inteiro); a causa da queda segue sem explicação.
