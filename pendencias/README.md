@@ -1,6 +1,6 @@
 # Rodada de pendências — agente GOBR v2
 
-Esta rodada resolve as pendências diagnosticadas em 01/12/2026 (`../PLANO.md`) sem editar as Entregas 1 a 6, que são importadas. O pré-registro é `regra_pendencias.md`, commitado em `88f8a41` antes de qualquer medição. Ele é conferido por sha256 em `comum_v2.py`.
+Esta rodada resolve as pendências diagnosticadas em 01/12/2026 (`../PLANO.md`) sem editar as Entregas 1 a 6, que são importadas. O pré-registro é `regra_pendencias.md`, commitado em `8cfe327` antes de qualquer medição. Ele é conferido por sha256 em `comum_v2.py`.
 
 ## Como usar (PowerShell, na pasta `trabalho`)
 
@@ -85,4 +85,4 @@ Por decisão da aluna em 01/12/2026 ("pular o que não for de extrema importânc
 5. **Imagem.** A comparação com o OCR do Windows não foi feita. O leitor de imagem é o redator; PDF com texto usa `pdfplumber`, sem modelo.
 6. **Agentes.** São nós de um só grafo com supervisor em código, não subgrafos separados.
 7. **A ficha de entrada é um acréscimo posterior ao pré-registro**, pedido pela aluna. Ela não muda a medição: os conjuntos são de texto livre.
-8. **O teste da Entrega 5 não será rodado.** A trava dele está aberta desde `454f35f`; o teste que vale é o desta pasta.
+8. **O teste da Entrega 5 não será rodado.** A trava dele está aberta desde `fa2d6b1`; o teste que vale é o desta pasta.

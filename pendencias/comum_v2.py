@@ -63,7 +63,7 @@ assert TIMEOUT_GEMINI_S == ca.TIMEOUT_GEMINI_S and K == ca.K and MAX_TENTATIVAS 
 
 # ------------------------------------------------ arquivos ----
 ARQ_REGRA_V2 = AQUI / "regra_pendencias.md"
-# sha256 da regra com fins de linha LF, do commit do pré-registro (88f8a41, 01/12/2026). Se mudar, nada mede.
+# sha256 da regra com fins de linha LF, do commit do pré-registro (8cfe327, 01/12/2026). Se mudar, nada mede.
 HASH_REGRA_V2 = "33199c3a9199f51d329a988bb53a44734909d85db5c173609972d3f826865c8d"
 ARQ_ROTEAMENTO_NOVAS = {"dev": AQUI / "roteamento_novas_dev.json", "teste": AQUI / "roteamento_novas_teste.json"}
 ARQ_CONVERSA = {"dev": AQUI / "conversa_dev.json", "teste": AQUI / "conversa_teste.json"}

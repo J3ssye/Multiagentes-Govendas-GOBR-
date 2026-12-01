@@ -108,7 +108,7 @@ O risco "um agente só numa disciplina de multiagentes" (s3) fica resolvido pela
 
 Dois revisores tentaram refutar os achados, abrindo cada `arquivo:linha` e rodando os comandos de novo.
 
-- **Pendências conhecidas e divergências do PDF:** todas confirmadas. P1 saiu "parcial" só porque o commit `454f35f`, feito durante a revisão, resolveu "resultados fora do git". **Efeito colateral:** desde esse commit, a trava do teste da Entrega 5 está aberta. Esse teste **não** será rodado: o teste desta rodada é o da v2.
+- **Pendências conhecidas e divergências do PDF:** todas confirmadas. P1 saiu "parcial" só porque o commit `fa2d6b1`, feito durante a revisão, resolveu "resultados fora do git". **Efeito colateral:** desde esse commit, a trava do teste da Entrega 5 está aberta. Esse teste **não** será rodado: o teste desta rodada é o da v2.
 - **Achados novos:** 22 confirmados, 7 parciais, 13 duplicados (fundidos acima) e **nenhum refutado**. As ressalvas dos parciais ajustam a redação, não o plano:
   - 512 é o teto do mmarco: um valor maior não cabe, mas valores menores eram possíveis;
   - "números não ajustados" é literalmente verdade (os ajustes do léxico são anteriores ao commit da regra); falta dizer que o dev foi o mesmo conjunto da calibração e da escolha;

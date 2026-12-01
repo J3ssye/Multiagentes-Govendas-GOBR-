@@ -38,7 +38,7 @@ python avaliar_agente.py roteamento                   # roteamento do dev (funç
 
 A chave do Gemini vem de `GOOGLE_API_KEY` (ou, na falta dela, de `GEMINI_API_KEY`) e nunca é impressa nem gravada.
 
-**Não rode `python avaliar_agente.py teste`.** Desde o commit dos resultados de dev (`454f35f`, 01/12/2026) a trava do teste da Entrega 5 está aberta. O teste que vale agora é o da v2, na pasta `../pendencias/`.
+**Não rode `python avaliar_agente.py teste`.** Desde o commit dos resultados de dev (`fa2d6b1`, 01/12/2026) a trava do teste da Entrega 5 está aberta. O teste que vale agora é o da v2, na pasta `../pendencias/`.
 
 Versões no computador da medição:
 
@@ -60,7 +60,7 @@ Versões no computador da medição:
 | `avaliar_agente.py` | busca, escolha, roteamento, geração, dev e teste |
 | `teste_plumbing_agente.py` | 40 testes sem modelo e sem rede |
 | `config_agente.json` | a escolha da busca (R4) com todas as medidas |
-| `resultados_agente_dev.json`, `.md`, `dev_checkpoints_agente/` | o desenvolvimento de 16/11/2026, commitado em 01/12/2026 (`454f35f`) |
+| `resultados_agente_dev.json`, `.md`, `dev_checkpoints_agente/` | o desenvolvimento de 16/11/2026, commitado em 01/12/2026 (`fa2d6b1`) |
 
 ## Ajustes feitos olhando resultado
 
@@ -74,7 +74,7 @@ Depois do desenvolvimento, nada foi ajustado nesta pasta.
 
 ## Desvios e erratas
 
-- **Commit tardio dos resultados.** Os resultados de dev (16/11) foram commitados só em 01/12/2026 (`454f35f`), sem nenhuma alteração. O checkpoint `geracao_img_maxlub.json` é lido pelos testes da Entrega 6.
+- **Commit tardio dos resultados.** Os resultados de dev (16/11) foram commitados só em 01/12/2026 (`fa2d6b1`), sem nenhuma alteração. O checkpoint `geracao_img_maxlub.json` é lido pelos testes da Entrega 6.
 - **A geração do dev não foi refeita nesta pasta.** Refazer exigiria tirar do lugar o resultado e os checkpoints com erro, porque o código não regrava (`avaliar_agente.py:203-206, 363-365`). A rodada de pendências mede a geração com a versão v2 e faz o teste uma vez (`../pendencias/regra_pendencias.md`, seções 12 e 13).
 - **Erratas da regra** (a regra está travada por sha256 e não é editada):
   - `regra_agente.md:231` chama o `max_length` 512 do reranker menor de "escolha de engenharia". 512 é o **teto** do modelo (`max_position_embeddings` 514, com 2 posições reservadas). Valores menores eram possíveis; um maior, não.

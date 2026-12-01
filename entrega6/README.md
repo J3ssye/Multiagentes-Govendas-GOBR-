@@ -15,7 +15,7 @@ python sessao.py                 # uma conversa; precisa da chave do Gemini e de
 python sessao.py --sem-llm       # só roteamento, busca e contexto; não grava registro
 ```
 
-**Testes:** 9 de 9 passaram em 01/12/2026 (`../pendencias/logs/testes_2026-12-01.txt`). Três deles leem `../entrega5/dev_checkpoints_agente/geracao_img_maxlub.json`, que está no git desde `454f35f`.
+**Testes:** 9 de 9 passaram em 01/12/2026 (`../pendencias/logs/testes_2026-12-01.txt`). Três deles leem `../entrega5/dev_checkpoints_agente/geracao_img_maxlub.json`, que está no git desde `fa2d6b1`.
 
 ## O que a memória faz
 
