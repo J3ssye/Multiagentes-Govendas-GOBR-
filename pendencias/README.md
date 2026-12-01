@@ -86,3 +86,16 @@ Por decisão da aluna em 01/12/2026 ("pular o que não for de extrema importânc
 6. **Agentes.** São nós de um só grafo com supervisor em código, não subgrafos separados.
 7. **A ficha de entrada é um acréscimo posterior ao pré-registro**, pedido pela aluna. Ela não muda a medição: os conjuntos são de texto livre.
 8. **O teste da Entrega 5 não será rodado.** A trava dele está aberta desde `fa2d6b1`; o teste que vale é o desta pasta.
+
+## Resultados com modelo (redator Claude, `claude-sonnet-5-5`)
+
+| Medida | Dev (n = 14) | Teste (n = 20, rodado uma vez) |
+|---|---|---|
+| GOBR na forma na 1ª tentativa (critério da Entrega 5) | 14 | 20 |
+| Forma e exigências na 1ª tentativa | 10 | 15 |
+| Exigências esquecidas que a Entrega 5 aceitaria | 4 | 5 |
+| Aceito ao fim (forma e exigências, até 1 correção) | 14 | 19 (1 "NÃO VALIDADO") |
+| Rota certa, mensagens da Entrega 5 (V1; antes E5) | 41/44 (40) | 48/55 (48) |
+| Rota certa, mensagens novas (V1; antes E5) | 20/20 (10) | 18/20 (10) |
+
+Fontes: `resultados_dev_claude.json` e `resultados_teste_claude.json`, com os itens e as chamadas em `execucoes/`. Depois do teste, nada foi ajustado.

@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"todos\\\":\\n    vendedores todos ativados\\n\\n## Regras de não agendamento\\n\\nparametros \\\"Não agendar inativos inadimplentes\\\":\\n    do time(\\\"todos\\\")\\n    quando inativos para o vendedor e inadimplentes\\n    nao agendar\\n\\n## Regras de agendamento\\n\\nparametros \\\"15 dias para inativos adimplentes\\\":\\n    do time(\\\"todos\\\")\\n    quando inativos para o vendedor e adimplentes\\n    frequencia de 15 dias\\n\\nparametros \\\"7 dias para ativos\\\":\\n    do time(\\\"todos\\\")\\n    quando ativos para o vendedor\\n    frequencia de 7 dias\\n\\nparametros \\\"20 dias para prospects\\\":\\n    do time(\\\"todos\\\")\\n    quando no ciclo de vida prospect com o vendedor\\n    frequencia de 20 dias\", \"premissas\": [\"'Todos os vendedores' interpretado como vendedores todos ativados, a partir do time 'todos'.\", \"Fonte de clientes: time (não carteira fixa), pois a descrição não menciona carteira.\", \"Ativo, inativo e prospect são avaliados com base no histórico de compras do próprio vendedor.\", \"Prospect = cliente que nunca comprou com o vendedor (ciclo de vida prospect).\", \"Ordem dos blocos: inativos inadimplentes (não agendar), inativos adimplentes (15 dias), ativos (7 dias), prospects (20 dias).\", \"Ativos recebem 7 dias independentemente de estarem adimplentes ou inadimplentes, como diz a descrição.\", \"Sem bloco final sem filtro: clientes fora dos blocos mantêm a configuração anterior.\", \"Nomes dos blocos e do time foram escolhidos por mim.\"], \"perguntas\": [\"Ativos inadimplentes devem ser atendidos a cada 7 dias ou ter outro tratamento (14 dias ou não agendar)?\", \"Prospects inadimplentes devem receber 20 dias ou não ser agendados?\", \"Deseja um bloco final sem filtro para os clientes que não se enquadrarem em nenhum bloco? Se sim, com qual frequência ou sem agendamento?\", \"A regra vale para o time inteiro ou apenas para a carteira fixa dos vendedores?\", \"O critério de ativo/inativo usa o histórico do próprio vendedor ou o da empresa?\"]}",
+ "tokens_entrada": 3079,
+ "tokens_saida": 1320,
+ "tokens_raciocinio": null,
+ "tokens_total": 4399,
+ "segundos": 9.18,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:27:05-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 9.18,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "8c3db0a94a82da6e0280cef3fa39c36380f17db19a55f1caff56607bad98d0f0",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:27:14-03:00",
+ "chave": "705577bb37f06e98405fea9555df380a8383e384e7cff70ff9dd3856ebc7a028"
+}

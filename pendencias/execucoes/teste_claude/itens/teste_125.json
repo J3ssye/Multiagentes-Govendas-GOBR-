@@ -1,0 +1,73 @@
+{
+ "id": "teste_125",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 8,
+ "perguntas": 5,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_156.gobr",
+  "referencias/regra_138.gobr",
+  "referencias/regra_050.gobr"
+ ],
+ "tokens": {
+  "entrada": 3079,
+  "saida": 1320,
+  "chamadas": 1
+ },
+ "segundos": 11.28,
+ "leitura": null,
+ "gobr": "version 1.0\n\ntime \"todos\":\n    vendedores todos ativados\n\n## Regras de não agendamento\n\nparametros \"Não agendar inativos inadimplentes\":\n    do time(\"todos\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n\n## Regras de agendamento\n\nparametros \"15 dias para inativos adimplentes\":\n    do time(\"todos\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 15 dias\n\nparametros \"7 dias para ativos\":\n    do time(\"todos\")\n    quando ativos para o vendedor\n    frequencia de 7 dias\n\nparametros \"20 dias para prospects\":\n    do time(\"todos\")\n    quando no ciclo de vida prospect com o vendedor\n    frequencia de 20 dias\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\ntime \"todos\":\n    vendedores todos ativados\n\n## Regras de não agendamento\n\nparametros \"Não agendar inativos inadimplentes\":\n    do time(\"todos\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n\n## Regras de agendamento\n\nparametros \"15 dias para inativos adimplentes\":\n    do time(\"todos\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 15 dias\n\nparametros \"7 dias para ativos\":\n    do time(\"todos\")\n    quando ativos para o vendedor\n    frequencia de 7 dias\n\nparametros \"20 dias para prospects\":\n    do time(\"todos\")\n    quando no ciclo de vida prospect com o vendedor\n    frequencia de 20 dias\n",
+   "premissas": [
+    "'Todos os vendedores' interpretado como vendedores todos ativados, a partir do time 'todos'.",
+    "Fonte de clientes: time (não carteira fixa), pois a descrição não menciona carteira.",
+    "Ativo, inativo e prospect são avaliados com base no histórico de compras do próprio vendedor.",
+    "Prospect = cliente que nunca comprou com o vendedor (ciclo de vida prospect).",
+    "Ordem dos blocos: inativos inadimplentes (não agendar), inativos adimplentes (15 dias), ativos (7 dias), prospects (20 dias).",
+    "Ativos recebem 7 dias independentemente de estarem adimplentes ou inadimplentes, como diz a descrição.",
+    "Sem bloco final sem filtro: clientes fora dos blocos mantêm a configuração anterior.",
+    "Nomes dos blocos e do time foram escolhidos por mim."
+   ],
+   "perguntas": [
+    "Ativos inadimplentes devem ser atendidos a cada 7 dias ou ter outro tratamento (14 dias ou não agendar)?",
+    "Prospects inadimplentes devem receber 20 dias ou não ser agendados?",
+    "Deseja um bloco final sem filtro para os clientes que não se enquadrarem em nenhum bloco? Se sim, com qual frequência ou sem agendamento?",
+    "A regra vale para o time inteiro ou apenas para a carteira fixa dos vendedores?",
+    "O critério de ativo/inativo usa o histórico do próprio vendedor ou o da empresa?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "705577bb37f06e98405fea9555df380a8383e384e7cff70ff9dd3856ebc7a028",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [
+    {
+     "codigo": "sem_regra_final",
+     "texto": "Não há bloco final sem filtro para a fonte time(todos): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+    }
+   ],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

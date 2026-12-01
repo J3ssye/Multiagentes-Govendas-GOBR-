@@ -1,0 +1,78 @@
+{
+ "id": "teste_061",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 8,
+ "perguntas": 6,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_091.gobr",
+  "referencias/regra_070.gobr",
+  "referencias/regra_011.gobr"
+ ],
+ "tokens": {
+  "entrada": 5959,
+  "saida": 2300,
+  "chamadas": 1
+ },
+ "segundos": 86.53,
+ "leitura": null,
+ "gobr": "version 1.0\n\ntime \"time televendas\":\n    vendedores todostelevendas\n\ntime \"time campo\":\n    vendedores todosdecampo\n\ncarteira \"carteira televendas\":\n    clientes carteirafixa(\"time televendas\")\n\ncarteira \"carteira campo\":\n    clientes carteirafixa(\"time campo\")\n\n####\n## vendedora especifica (14 dias para ativos, inativos e sem venda)\n## ATENCAO: bloco nao gerado, pois o contexto nao mostra como identificar uma vendedora especifica.\n## Quando definido, ele deve vir ANTES dos blocos abaixo, para ter prioridade sobre as regras gerais.\n\n####\n## configuracao televendas\n\nparametros \"Nao agendar clientes inativos inadimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n\nparametros \"Nao agendar clientes sem venda (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando sem venda\n    nao agendar\n\nparametros \"14 dias para clientes ativos (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando ativos para o vendedor\n    frequencia de 14 dias\n\nparametros \"14 dias para clientes inativos adimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 14 dias\n\n####\n## configuracao campo\n\nparametros \"Nao agendar clientes inativos inadimplentes (campo)\":\n    da carteira(\"carteira campo\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n\nparametros \"14 dias para clientes ativos (campo)\":\n    da carteira(\"carteira campo\")\n    quando ativos para o vendedor\n    frequencia de 14 dias\n\nparametros \"14 dias para clientes inativos adimplentes (campo)\":\n    da carteira(\"carteira campo\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 14 dias\n\nparametros \"14 dias para clientes sem venda (campo)\":\n    da carteira(\"carteira campo\")\n    quando sem venda\n    frequencia de 14 dias\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\ntime \"time televendas\":\n    vendedores todostelevendas\n\ntime \"time campo\":\n    vendedores todosdecampo\n\ncarteira \"carteira televendas\":\n    clientes carteirafixa(\"time televendas\")\n\ncarteira \"carteira campo\":\n    clientes carteirafixa(\"time campo\")\n\n####\n## vendedora especifica (14 dias para ativos, inativos e sem venda)\n## ATENCAO: bloco nao gerado, pois o contexto nao mostra como identificar uma vendedora especifica.\n## Quando definido, ele deve vir ANTES dos blocos abaixo, para ter prioridade sobre as regras gerais.\n\n####\n## configuracao televendas\n\nparametros \"Nao agendar clientes inativos inadimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n\nparametros \"Nao agendar clientes sem venda (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando sem venda\n    nao agendar\n\nparametros \"14 dias para clientes ativos (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando ativos para o vendedor\n    frequencia de 14 dias\n\nparametros \"14 dias para clientes inativos adimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 14 dias\n\n####\n## configuracao campo\n\nparametros \"Nao agendar clientes inativos inadimplentes (campo)\":\n    da carteira(\"carteira campo\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n\nparametros \"14 dias para clientes ativos (campo)\":\n    da carteira(\"carteira campo\")\n    quando ativos para o vendedor\n    frequencia de 14 dias\n\nparametros \"14 dias para clientes inativos adimplentes (campo)\":\n    da carteira(\"carteira campo\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 14 dias\n\nparametros \"14 dias para clientes sem venda (campo)\":\n    da carteira(\"carteira campo\")\n    quando sem venda\n    frequencia de 14 dias\n",
+   "premissas": [
+    "O contexto não mostra sintaxe para escolher uma vendedora específica; deixei só um comentário no lugar do bloco dela, sem inventar palavra-chave.",
+    "O bloco da vendedora deve ficar antes dos demais para ter prioridade sobre as regras gerais.",
+    "Usei carteira fixa dos times todostelevendas e todosdecampo, como nos exemplos.",
+    "No campo, interpretei 'o resto' como ativos, inativos adimplentes e sem venda, todos a cada 14 dias.",
+    "No televendas, interpretei 'o restante' como ativos e inativos adimplentes, a cada 14 dias.",
+    "No televendas, 'quem nunca comprou' é o filtro 'sem venda' e não é agendado.",
+    "Sem preferência de dias da semana, pois a descrição não menciona.",
+    "Nomes de times e carteiras foram escolhidos por mim."
+   ],
+   "perguntas": [
+    "Quem é a vendedora específica (nome ou código) e em qual time ela atua: televendas, campo ou ambos?",
+    "A regra de 14 dias da vendedora vale para toda a carteira dela? Ela inclui clientes inativos inadimplentes?",
+    "Os clientes dela são uma carteira fixa própria ou vêm do time? Como identificá-la no GOBR?",
+    "No televendas, clientes ativos inadimplentes têm 14 dias? Assumi que sim, porque só inativos inadimplentes são bloqueados.",
+    "Clientes que não se enquadram em nenhum bloco devem manter a configuração anterior ou receber uma regra padrão?",
+    "Deseja preferência de dias úteis em algum dos blocos?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "4b07f0ee84285fd709e716db76dd7b8eddc99fedafa4512872c27dad5e647a8d",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [
+    {
+     "codigo": "sem_regra_final",
+     "texto": "Não há bloco final sem filtro para a fonte carteira(carteira televendas): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+    },
+    {
+     "codigo": "sem_regra_final",
+     "texto": "Não há bloco final sem filtro para a fonte carteira(carteira campo): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+    }
+   ],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

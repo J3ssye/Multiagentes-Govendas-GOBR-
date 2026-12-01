@@ -1,0 +1,45 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"time televendas GYN\\\":\\n    vendedores porid(\\\"101\\\",\\\"102\\\")\\n\\ntime \\\"time televendas DF\\\":\\n    vendedores porid(\\\"201\\\",\\\"202\\\")\\n\\n\\n## time televendas GYN\\nparametros \\\"Frequencia de 7 dias para clientes sem venda (televendas GYN)\\\":\\n    do time(\\\"time televendas GYN\\\")\\n    quando sem venda\\n    frequencia de 7 dias\\n\\nparametros \\\"Frequencia de 14 dias para os demais clientes (televendas GYN)\\\":\\n    do time(\\\"time televendas GYN\\\")\\n    frequencia de 14 dias\\n\\n\\n## time televendas DF\\nparametros \\\"Frequencia de 7 dias para clientes sem venda (televendas DF)\\\":\\n    do time(\\\"time televendas DF\\\")\\n    quando sem venda\\n    frequencia de 7 dias\\n\\nparametros \\\"Frequencia de 7 dias para clientes adimplentes (televendas DF)\\\":\\n    do time(\\\"time televendas DF\\\")\\n    quando adimplentes\\n    frequencia de 7 dias\\n\\nparametros \\\"Frequencia de 14 dias para clientes ativos inadimplentes (televendas DF)\\\":\\n    do time(\\\"time televendas DF\\\")\\n    quando ativos para o vendedor e inadimplentes\\n    frequencia de 14 dias\\n\\nparametros \\\"Nao agendar clientes inativos inadimplentes (televendas DF)\\\":\\n    do time(\\\"time televendas DF\\\")\\n    quando inativos para o vendedor e inadimplentes\\n    nao agendar\\n\", \"premissas\": [\"Os IDs dos vendedores de cada time são fictícios (GYN: 101 e 102; DF: 201 e 202); é preciso trocar pelos reais.\", \"Não usei um seletor de time por região, porque o contexto não mostra essa sintaxe. Os times são definidos por porid.\", \"GYN: cliente sem venda vem primeiro (7 dias). O bloco final sem filtro aplica 14 dias a todos os demais.\", \"DF: a ordem é sem venda, adimplentes, ativos inadimplentes e inativos inadimplentes. Quem nunca comprou fica sempre em 7 dias, seja adimplente ou não.\", \"Nos adimplentes do DF, entram ativos e inativos, todos a cada 7 dias.\", \"Não incluí preferência de dias da semana, porque a descrição não fala disso.\", \"Não criei blocos para o campo DF, porque a descrição não traz regra para ele.\"], \"perguntas\": [\"Quais regras valem para o campo DF? A equipe foi citada, mas nenhuma regra foi descrita.\", \"Quais são os IDs dos vendedores de televendas GYN, televendas DF e campo DF?\", \"No televendas DF, cliente sem venda é adimplente ou inadimplente? Mantive 7 dias nos dois casos.\", \"No GYN, os 14 dias valem também para inadimplentes e inativos inadimplentes, ou algum deles não deve ser agendado?\", \"Os times trabalham com carteira fixa ou com todos os clientes? Usei os clientes do time (fonte time).\", \"Os clientes ativos e inativos do GYN e do DF são medidos pelo histórico de compras com o próprio vendedor? Assumi que sim.\", \"Há preferência de dias da semana, como segunda a sexta, para algum time?\"]}",
+ "tokens_entrada": 6616,
+ "tokens_saida": 1820,
+ "tokens_raciocinio": null,
+ "tokens_total": 8436,
+ "segundos": 13.32,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:13:00-03:00",
+   "classe": "rede",
+   "codigo_http": null,
+   "mensagem": "RemoteProtocolError: Server disconnected without sending a response.",
+   "segundos": 193.567,
+   "espera_s": 67.983,
+   "retry_delay_s": null
+  },
+  {
+   "hora": "2026-12-01T18:23:41-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 13.322,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "7167b188fb8772347d2df82fc0366c6fbb5a74669a07cf67f5bee186c116ea65",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:23:55-03:00",
+ "chave": "ee235d328f8650fe5b03c161651e4914bee98563812fd062e9089dd899ce2707"
+}

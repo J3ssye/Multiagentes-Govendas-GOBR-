@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"time televendas\\\":\\n    vendedores todostelevendas\\n\\ntime \\\"time campo\\\":\\n    vendedores todosdecampo\\n\\ncarteira \\\"carteira televendas\\\":\\n    clientes carteirafixa(\\\"time televendas\\\")\\n\\ncarteira \\\"carteira campo\\\":\\n    clientes carteirafixa(\\\"time campo\\\")\\n\\n####\\n## configuracao televendas\\n\\nparametros \\\"Regra Padrao da Empresa Customizavel: 7 dias para clientes sem venda (televendas)\\\":\\n    da carteira(\\\"carteira televendas\\\")\\n    quando sem vendas\\n    frequencia de 7 dias\\n\\nparametros \\\"Regra Padrao da Empresa Customizavel: 30 dias para ativos inadimplentes (televendas)\\\":\\n    da carteira(\\\"carteira televendas\\\")\\n    quando ativos para o vendedor e inadimplentes\\n    frequencia de 30 dias\\n\\nparametros \\\"Regra Padrao da Empresa Customizavel: nao agendar inativos inadimplentes (televendas)\\\":\\n    da carteira(\\\"carteira televendas\\\")\\n    quando inativos para o vendedor e inadimplentes\\n    nao agendar\\n\\nparametros \\\"Regra Padrao da Empresa Customizavel: 7 dias para adimplentes (televendas)\\\":\\n    da carteira(\\\"carteira televendas\\\")\\n    quando adimplentes\\n    frequencia de 7 dias\\n\\n####\\n## configuracao campo\\n\\nparametros \\\"Regra Padrao da Empresa Customizavel: 30 dias para todos os clientes restantes (campo)\\\":\\n    da carteira(\\\"carteira campo\\\")\\n    frequencia de 30 dias\\n\", \"premissas\": [\"Televendas e campo usam carteira fixa dos times 'time televendas' (todostelevendas) e 'time campo' (todosdecampo), como nos exemplos.\", \"Ativo/inativo é avaliado segundo o histórico com o próprio vendedor ('para o vendedor').\", \"Os blocos são avaliados em ordem e o cliente fica no primeiro bloco em que se enquadra.\", \"'Sem venda' vem primeiro no televendas, então clientes sem venda ficam em 7 dias, sendo adimplentes ou não.\", \"'Adimplentes' (ativos e inativos) foi tratado em um único bloco de 7 dias, depois dos blocos de inadimplentes.\", \"No campo, 'todos os clientes restantes' foi tratado como todos os clientes da carteira, em um único bloco sem filtro de 30 dias, já que não há outras regras para o campo.\", \"Nomes dos times, das carteiras e dos blocos foram inventados seguindo o padrão dos exemplos.\"], \"perguntas\": [\"Clientes inadimplentes que não são ativos nem inativos para o vendedor e já têm venda (ex.: prospects) ficam sem regra no televendas e mantêm a parametrização anterior. Quer um bloco final para eles?\", \"Sem venda inadimplente no televendas deve ser 7 dias (como está) ou não agendar/30 dias, seguindo os inadimplentes?\", \"O time de campo usa carteira fixa, como no televendas? Ou outra fonte de clientes?\", \"O campo tem mesmo 30 dias para todos, inclusive inadimplentes e sem venda, ou algum grupo deve ter tratamento diferente?\", \"Qual é o critério de ativo e inativo (prazo sem compra)? Vale a definição padrão do sistema?\"]}",
+ "tokens_entrada": 5647,
+ "tokens_saida": 1645,
+ "tokens_raciocinio": null,
+ "tokens_total": 7292,
+ "segundos": 10.63,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:26:06-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 10.634,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "53aaabae988036b6b3321b4a6308390bebb6ec60f535755906b4576e7f54e47e",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:26:17-03:00",
+ "chave": "8f4942821c45e690818c18b88c371cde33560f7f7a66a939ee98ff9b96232f71"
+}

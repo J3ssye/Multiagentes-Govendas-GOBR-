@@ -1,0 +1,45 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"time televendas\\\":\\n    vendedores todostelevendas\\n\\ntime \\\"time campo\\\":\\n    vendedores todosdecampo\\n\\ncarteira \\\"carteira televendas\\\":\\n    clientes carteirafixa(\\\"time televendas\\\")\\n\\ncarteira \\\"carteira campo\\\":\\n    clientes carteirafixa(\\\"time campo\\\")\\n\\n####\\n## vendedora especifica (14 dias para ativos, inativos e sem venda)\\n## ATENCAO: bloco nao gerado, pois o contexto nao mostra como identificar uma vendedora especifica.\\n## Quando definido, ele deve vir ANTES dos blocos abaixo, para ter prioridade sobre as regras gerais.\\n\\n####\\n## configuracao televendas\\n\\nparametros \\\"Nao agendar clientes inativos inadimplentes (televendas)\\\":\\n    da carteira(\\\"carteira televendas\\\")\\n    quando inativos para o vendedor e inadimplentes\\n    nao agendar\\n\\nparametros \\\"Nao agendar clientes sem venda (televendas)\\\":\\n    da carteira(\\\"carteira televendas\\\")\\n    quando sem venda\\n    nao agendar\\n\\nparametros \\\"14 dias para clientes ativos (televendas)\\\":\\n    da carteira(\\\"carteira televendas\\\")\\n    quando ativos para o vendedor\\n    frequencia de 14 dias\\n\\nparametros \\\"14 dias para clientes inativos adimplentes (televendas)\\\":\\n    da carteira(\\\"carteira televendas\\\")\\n    quando inativos para o vendedor e adimplentes\\n    frequencia de 14 dias\\n\\n####\\n## configuracao campo\\n\\nparametros \\\"Nao agendar clientes inativos inadimplentes (campo)\\\":\\n    da carteira(\\\"carteira campo\\\")\\n    quando inativos para o vendedor e inadimplentes\\n    nao agendar\\n\\nparametros \\\"14 dias para clientes ativos (campo)\\\":\\n    da carteira(\\\"carteira campo\\\")\\n    quando ativos para o vendedor\\n    frequencia de 14 dias\\n\\nparametros \\\"14 dias para clientes inativos adimplentes (campo)\\\":\\n    da carteira(\\\"carteira campo\\\")\\n    quando inativos para o vendedor e adimplentes\\n    frequencia de 14 dias\\n\\nparametros \\\"14 dias para clientes sem venda (campo)\\\":\\n    da carteira(\\\"carteira campo\\\")\\n    quando sem venda\\n    frequencia de 14 dias\", \"premissas\": [\"O contexto não mostra sintaxe para escolher uma vendedora específica; deixei só um comentário no lugar do bloco dela, sem inventar palavra-chave.\", \"O bloco da vendedora deve ficar antes dos demais para ter prioridade sobre as regras gerais.\", \"Usei carteira fixa dos times todostelevendas e todosdecampo, como nos exemplos.\", \"No campo, interpretei 'o resto' como ativos, inativos adimplentes e sem venda, todos a cada 14 dias.\", \"No televendas, interpretei 'o restante' como ativos e inativos adimplentes, a cada 14 dias.\", \"No televendas, 'quem nunca comprou' é o filtro 'sem venda' e não é agendado.\", \"Sem preferência de dias da semana, pois a descrição não menciona.\", \"Nomes de times e carteiras foram escolhidos por mim.\"], \"perguntas\": [\"Quem é a vendedora específica (nome ou código) e em qual time ela atua: televendas, campo ou ambos?\", \"A regra de 14 dias da vendedora vale para toda a carteira dela? Ela inclui clientes inativos inadimplentes?\", \"Os clientes dela são uma carteira fixa própria ou vêm do time? Como identificá-la no GOBR?\", \"No televendas, clientes ativos inadimplentes têm 14 dias? Assumi que sim, porque só inativos inadimplentes são bloqueados.\", \"Clientes que não se enquadram em nenhum bloco devem manter a configuração anterior ou receber uma regra padrão?\", \"Deseja preferência de dias úteis em algum dos blocos?\"]}",
+ "tokens_entrada": 5959,
+ "tokens_saida": 2300,
+ "tokens_raciocinio": null,
+ "tokens_total": 8259,
+ "segundos": 15.39,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:24:22-03:00",
+   "classe": "rede",
+   "codigo_http": null,
+   "mensagem": "RemoteProtocolError: Server disconnected without sending a response.",
+   "segundos": 3.545,
+   "espera_s": 63.562,
+   "retry_delay_s": null
+  },
+  {
+   "hora": "2026-12-01T18:25:30-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 15.388,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "9fdff6da4d660b3981d12edf7c02e9e9ba8def037c1db6719f939dfffa7d727f",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:25:45-03:00",
+ "chave": "4b07f0ee84285fd709e716db76dd7b8eddc99fedafa4512872c27dad5e647a8d"
+}

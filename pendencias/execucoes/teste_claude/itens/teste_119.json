@@ -1,0 +1,71 @@
+{
+ "id": "teste_119",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 6,
+ "perguntas": 5,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_048.gobr",
+  "referencias/regra_091.gobr",
+  "referencias/regra_062.gobr"
+ ],
+ "tokens": {
+  "entrada": 6941,
+  "saida": 982,
+  "chamadas": 1
+ },
+ "segundos": 9.28,
+ "leitura": null,
+ "gobr": "version 1.0\n\ntime \"time televendas\":\n    vendedores todostelevendas\n\ncarteira \"carteira televendas\":\n    clientes carteirafixa(\"time televendas\")\n\nparametros \"Regra Customizavel: 15 dias para ativos adimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando ativos para o vendedor e adimplentes\n    frequencia de 15 dias\n\nparametros \"Regra Customizavel: 30 dias para ativos inadimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando ativos para o vendedor e inadimplentes\n    frequencia de 30 dias\n\nparametros \"Regra Customizavel: 7 dias para inativos adimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 7 dias\n\nparametros \"Regra Customizavel: Nao agendar inativos inadimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n\nparametros \"Regra Customizavel: 15 dias para clientes sem vendas (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando sem vendas\n    frequencia de 15 dias\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\ntime \"time televendas\":\n    vendedores todostelevendas\n\ncarteira \"carteira televendas\":\n    clientes carteirafixa(\"time televendas\")\n\nparametros \"Regra Customizavel: 15 dias para ativos adimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando ativos para o vendedor e adimplentes\n    frequencia de 15 dias\n\nparametros \"Regra Customizavel: 30 dias para ativos inadimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando ativos para o vendedor e inadimplentes\n    frequencia de 30 dias\n\nparametros \"Regra Customizavel: 7 dias para inativos adimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 7 dias\n\nparametros \"Regra Customizavel: Nao agendar inativos inadimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n\nparametros \"Regra Customizavel: 15 dias para clientes sem vendas (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando sem vendas\n    frequencia de 15 dias\n",
+   "premissas": [
+    "Fonte de clientes: carteira fixa do time de televendas (vendedores todostelevendas), como nas regras de exemplo.",
+    "Nomes de time e carteira ('time televendas', 'carteira televendas') são escolhidos por mim.",
+    "'Ativo' e 'inativo' são medidos pelo histórico do cliente com o próprio vendedor (ativos/inativos para o vendedor).",
+    "'Nunca comprou' foi modelado como 'sem vendas'.",
+    "Os blocos seguem a ordem da descrição; 'sem vendas' fica por último.",
+    "Não foi criado bloco final sem filtro, pois a descrição não pede."
+   ],
+   "perguntas": [
+    "Clientes que não se encaixam em nenhum bloco (ex.: prospects) mantêm a configuração anterior. Quer uma frequência padrão para eles?",
+    "Clientes sem vendas que sejam inadimplentes devem seguir 15 dias, ou também deveriam ser 'não agendar'/outra frequência?",
+    "A descrição cobre só televendas. Há regra para o time de campo?",
+    "Inativos adimplentes com 7 dias é mais frequente que ativos (15 dias). Isso é intencional?",
+    "Os 'inativos' e 'ativos' usam o critério padrão do sistema ou há um prazo específico de dias sem compra?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "afa6d8fd1acc452dbacbef3b6558094fe2a57e78ca138104bbe72bb81bcf4a1d",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [
+    {
+     "codigo": "sem_regra_final",
+     "texto": "Não há bloco final sem filtro para a fonte carteira(carteira televendas): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+    }
+   ],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

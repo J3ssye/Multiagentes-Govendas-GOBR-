@@ -1,0 +1,66 @@
+{
+ "id": "teste_038",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 7,
+ "perguntas": 4,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_082.gobr",
+  "referencias/regra_048.gobr",
+  "referencias/regra_046.gobr"
+ ],
+ "tokens": {
+  "entrada": 4827,
+  "saida": 761,
+  "chamadas": 1
+ },
+ "segundos": 7.87,
+ "leitura": null,
+ "gobr": "version 1.0\n\ntime \"time todos\":\n    vendedores todos\n\ncarteira \"carteira todos\":\n    clientes carteirafixa(\"time todos\")\n\nparametros \"Ativos: 7 dias\":\n    da carteira(\"carteira todos\")\n    quando ativos para o vendedor\n    frequencia de 7 dias\n\nparametros \"Inativos adimplentes: 14 dias\":\n    da carteira(\"carteira todos\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 14 dias\n\nparametros \"Inativos inadimplentes: 30 dias\":\n    da carteira(\"carteira todos\")\n    quando inativos para o vendedor e inadimplentes\n    frequencia de 30 dias\n\nparametros \"Demais clientes (sem vendas): 14 dias\":\n    da carteira(\"carteira todos\")\n    frequencia de 14 dias\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\ntime \"time todos\":\n    vendedores todos\n\ncarteira \"carteira todos\":\n    clientes carteirafixa(\"time todos\")\n\nparametros \"Ativos: 7 dias\":\n    da carteira(\"carteira todos\")\n    quando ativos para o vendedor\n    frequencia de 7 dias\n\nparametros \"Inativos adimplentes: 14 dias\":\n    da carteira(\"carteira todos\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 14 dias\n\nparametros \"Inativos inadimplentes: 30 dias\":\n    da carteira(\"carteira todos\")\n    quando inativos para o vendedor e inadimplentes\n    frequencia de 30 dias\n\nparametros \"Demais clientes (sem vendas): 14 dias\":\n    da carteira(\"carteira todos\")\n    frequencia de 14 dias\n",
+   "premissas": [
+    "Fonte de clientes: carteira fixa de todos os vendedores da empresa.",
+    "Nomes de time e carteira ('time todos', 'carteira todos') escolhidos por mim.",
+    "Ativo e inativo são avaliados em relação ao próprio vendedor.",
+    "Ativos têm 7 dias independentemente de adimplência, como na descrição.",
+    "O último bloco não tem filtro e pega todos os clientes restantes, incluindo quem nunca comprou.",
+    "Sem preferência de dias da semana, pois a descrição não menciona.",
+    "Blocos avaliados na ordem: ativos, inativos adimplentes, inativos inadimplentes, restante."
+   ],
+   "perguntas": [
+    "Ativos inadimplentes devem mesmo ter 7 dias, igual aos ativos adimplentes?",
+    "O restante (14 dias) deve ser só quem nunca comprou (`quando sem vendas`) ou todos os demais, inclusive prospects?",
+    "Quem nunca comprou e tem pendência financeira deve ter outro tratamento, como não agendar?",
+    "Deve haver preferência de dias (por exemplo, dias úteis)?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "4965a360bba7bd2eb201232df1799095dd248d4c362423b932ab31e85057f6c9",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

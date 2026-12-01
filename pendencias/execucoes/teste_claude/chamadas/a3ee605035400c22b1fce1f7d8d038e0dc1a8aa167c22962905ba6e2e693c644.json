@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\n## Definição de times\\n\\ntime \\\"televendas\\\":\\n    vendedores todostelevendas ativados\\n\\n## Parâmetros de planejamento\\n# Atenção: o filtro de frequência histórica de compra (0-30, 61-90, 91-180 dias) não foi modelado, pois não há sintaxe conhecida para ele. Os blocos usam apenas a recência do último pedido.\\n\\nparametros \\\"Freq. de 21d para último pedido entre 20 e 30 dias\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao entre 20 dias e 30 dias\\n    frequencia de 21 dias\\n\\nparametros \\\"Freq. de 15d para último pedido entre 61 e 90 dias\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao entre 61 dias e 90 dias\\n    frequencia de 15 dias\\n\\nparametros \\\"Freq. de 15d para último pedido entre 120 e 180 dias\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao entre 120 dias e 180 dias\\n    frequencia de 15 dias\", \"premissas\": [\"Time chamado \\\"televendas\\\", com vendedores todostelevendas ativados, como na regra 121.\", \"A frequência histórica de compra não virou filtro: não há sintaxe conhecida para isso no contexto. Só a recência do último pedido foi usada.\", \"A recência usa \\\"recencia de positivacao entre X dias e Y dias\\\", como na regra 190.\", \"A ordem dos blocos segue a da descrição. As faixas de recência não se sobrepõem, então a ordem não altera o resultado.\", \"Os prazos de 21 e 15 dias são frequências fixas de atendimento.\", \"Nenhum bloco final sem filtro foi criado, porque a descrição não o pede.\"], \"perguntas\": [\"Como filtrar pela frequência histórica de compra (0-30, 61-90, 91-180 dias)? Ela deve ser combinada com a recência, ou a recência basta?\", \"Quem tem último pedido entre 30 e 61 dias, entre 90 e 120 dias ou acima de 180 dias fica sem regra. Qual frequência esses clientes devem ter?\", \"Quem nunca comprou (prospect) ou tem última compra há menos de 20 dias fica sem regra. Qual frequência esses clientes devem ter?\", \"Deseja um bloco final sem filtro para os clientes restantes?\", \"A faixa de 91 a 180 dias de frequência com recência de 120 a 180 dias deixa o intervalo de 91 a 120 dias sem cobertura. É intencional?\", \"Os limites das faixas são inclusivos? Há sobreposição em 30, 90 e 120 dias, por exemplo.\", \"Há clientes que devem ficar fora do agendamento, como filiais ou CNPJ baixado, como na regra 121?\"]}",
+ "tokens_entrada": 5670,
+ "tokens_saida": 1546,
+ "tokens_raciocinio": null,
+ "tokens_total": 7216,
+ "segundos": 11.24,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:30:23-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 11.24,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "d0697f23affcd3545d5271df7a62bfeccab83406cf82af32c602ee963e654050",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:30:34-03:00",
+ "chave": "a3ee605035400c22b1fce1f7d8d038e0dc1a8aa167c22962905ba6e2e693c644"
+}

@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"televendas\\\":\\n    vendedores todostelevendas\\n\\ntime \\\"campo\\\":\\n    vendedores todosdecampo\\n\\nparametros \\\"Televendas: 14 dias para todos os clientes\\\":\\n    do time(\\\"televendas\\\")\\n    frequencia de 14 dias\\n    preferencia nos dias uteis\\n\\nparametros \\\"Campo: nao agendar clientes sem venda\\\":\\n    do time(\\\"campo\\\")\\n    quando sem venda\\n    nao agendar\\n\\nparametros \\\"Campo: 14 dias para os demais clientes\\\":\\n    do time(\\\"campo\\\")\\n    frequencia de 14 dias\\n    preferencia nos dias uteis\", \"premissas\": [\"Times definidos com todostelevendas e todosdecampo, como na Regra 102 e na Regra 116.\", \"'Segunda a sexta' foi modelado como 'preferencia nos dias uteis', como na Regra 102.\", \"'Nunca comprou' foi modelado com 'quando sem venda', como na Regra 116.\", \"O bloco de não agendar vem antes do bloco final do campo, que não tem filtro e pega o restante.\", \"Vendedores do time não foram filtrados por 'ativados'.\", \"Não foi usado 'sem choque' entre os times, porque a descrição não pede isso.\"], \"perguntas\": [\"Clientes sem venda no campo devem ficar sem agendamento, ou devem manter o agendamento que já tinham?\", \"Clientes que são filiais devem ser agendados ou bloqueados, em ambos os times?\", \"Só vendedores ativados devem entrar nos times?\", \"Um cliente atendido pelos dois times deve evitar choque de dias entre eles?\", \"Em 'segunda a sexta', a preferência por dias úteis basta, ou o agendamento deve ser restrito a esses dias?\", \"No televendas, clientes que nunca compraram (prospects) também entram nos 14 dias?\"]}",
+ "tokens_entrada": 4502,
+ "tokens_saida": 708,
+ "tokens_raciocinio": null,
+ "tokens_total": 5210,
+ "segundos": 6.11,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:12:50-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 6.11,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "ccaf2f3d5c9509c53a4fb89be891c9821214c404c19209172367831cf039f828",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:12:56-03:00",
+ "chave": "db355b70b7861f217bce978dfed2d40b01911ed7076bc491bb28e2d711604148"
+}

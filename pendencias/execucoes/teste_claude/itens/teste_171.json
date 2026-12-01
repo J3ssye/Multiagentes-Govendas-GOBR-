@@ -1,0 +1,70 @@
+{
+ "id": "teste_171",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 7,
+ "perguntas": 8,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_201.gobr",
+  "exemplos/RegraMaxlub.gobr",
+  "referencias/regra_203.gobr"
+ ],
+ "tokens": {
+  "entrada": 6139,
+  "saida": 2042,
+  "chamadas": 1
+ },
+ "segundos": 18.9,
+ "leitura": null,
+ "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Parâmetros de não agendamento\n\nparametros \"Não agendar baixados na receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Não agendar bloqueados\":\n    do time(\"televendas\")\n    quando bloqueados\n    nao agendar\n\nparametros \"Não agendar filiais\":\n    do time(\"televendas\")\n    quando e o cliente filial\n    nao agendar\n\n## Parâmetros de agendamento\n\nparametros \"Prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com o vendedor\n    frequencia de 14 dias\n\nparametros \"Ativados: uma única compra\":\n    do time(\"televendas\")\n    quando cadastrado faz 30 dias\n        e unica compra com o vendedor\n    frequencia de 10 dias\n\nparametros \"Ativo: Alta frequência de compra\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 30 dias\n        e frequencia historica menor que 14 dias\n    frequencia de 14 dias\n\nparametros \"Ativo: Compra regularmente\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n        e frequencia historica entre 14 dias e 28 dias\n    frequencia de 21 dias\n\n## REGRA FALLBACK\n\nparametros \"Clientes que não se enquadraram nas regras padrão\":\n    do time(\"televendas\")\n    nao agendar\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Parâmetros de não agendamento\n\nparametros \"Não agendar baixados na receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Não agendar bloqueados\":\n    do time(\"televendas\")\n    quando bloqueados\n    nao agendar\n\nparametros \"Não agendar filiais\":\n    do time(\"televendas\")\n    quando e o cliente filial\n    nao agendar\n\n## Parâmetros de agendamento\n\nparametros \"Prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com o vendedor\n    frequencia de 14 dias\n\nparametros \"Ativados: uma única compra\":\n    do time(\"televendas\")\n    quando cadastrado faz 30 dias\n        e unica compra com o vendedor\n    frequencia de 10 dias\n\nparametros \"Ativo: Alta frequência de compra\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 30 dias\n        e frequencia historica menor que 14 dias\n    frequencia de 14 dias\n\nparametros \"Ativo: Compra regularmente\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n        e frequencia historica entre 14 dias e 28 dias\n    frequencia de 21 dias\n\n## REGRA FALLBACK\n\nparametros \"Clientes que não se enquadraram nas regras padrão\":\n    do time(\"televendas\")\n    nao agendar\n",
+   "premissas": [
+    "Time 'televendas' com vendedores todostelevendas ativados, como nas regras de exemplo.",
+    "Blocos de não agendar (baixados, inadimplentes, bloqueados, filiais) vêm primeiro.",
+    "Prospect entendido como ciclo de vida prospect com o próprio vendedor.",
+    "Única compra usa 'unica compra com o vendedor' e 'cadastrado faz 30 dias'.",
+    "Alta frequência: compra nos últimos 30 dias e frequência histórica menor que 14 dias (limite assumido).",
+    "Ativos regulares: compra nos últimos 90 dias (assumido) e frequência histórica entre 14 e 28 dias, com frequência fixa de 21 dias (assumida).",
+    "Adicionei bloco final sem filtro com 'nao agendar' para os clientes restantes, seguindo os exemplos."
+   ],
+   "perguntas": [
+    "Qual é o critério exato de 'ativo de alta frequência'? Uso recência de 30 dias e frequência histórica menor que 14 dias.",
+    "Nos ativos regulares, 'pela frequência do histórico entre 14 e 28 dias' significa um valor fixo ou faixas? Ex.: 14-21 -> 14 dias e 22-28 -> 28 dias.",
+    "Qual a recência máxima para considerar um cliente ativo regular? Assumi 90 dias.",
+    "Clientes com frequência histórica acima de 28 dias, inativos ou sem compra recente ficam sem agendamento no bloco final. Está correto?",
+    "Clientes com uma única compra e cadastrados há menos de 30 dias ficam sem regra. O que fazer com eles?",
+    "Clientes com frequência histórica menor que 14 dias mas sem compra nos últimos 30 dias ficam sem regra. O que fazer com eles?",
+    "Os prospects são os que nunca compraram com o próprio vendedor ou com a empresa toda?",
+    "A única compra deve ser com o vendedor ou com a empresa?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "f95b5f71ae35c9f49ffeacb184227f8558cfbdb54dfef8581b6ca823999a8c20",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\n## Definição de times\\n\\ntime \\\"televendas\\\":\\n    vendedores todostelevendas ativados\\n\\n## Parâmetros de planejamento\\n# Atenção: o critério de frequência histórica de compra (0 a 30, 61 a 90 e 91 a 180 dias) não tem sintaxe conhecida nos exemplos e não foi aplicado como filtro. Cada bloco usa só a recência do último pedido.\\n\\nparametros \\\"Freq. histórica de 0 a 30d e último pedido entre 20 e 30d: freq. de 21d\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao entre 20 dias e 30 dias\\n    frequencia de 21 dias\\n\\nparametros \\\"Freq. histórica de 61 a 90d e último pedido entre 61 e 90d: freq. de 15d\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao entre 61 dias e 90 dias\\n    frequencia de 15 dias\\n\\nparametros \\\"Freq. histórica de 91 a 180d e último pedido entre 120 e 180d: freq. de 15d\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao entre 120 dias e 180 dias\\n    frequencia de 15 dias\", \"premissas\": [\"Time 'televendas' com todos os vendedores televendas ativados, como nos exemplos.\", \"Não há sintaxe conhecida para filtrar por frequência histórica de compra; os blocos filtram só pela recência do último pedido.\", \"As faixas de frequência histórica (0 a 30, 61 a 90, 91 a 180 dias) ficam registradas no nome dos blocos e em comentário, sem efeito na avaliação.\", \"Os intervalos de recência não se sobrepõem, então a ordem dos blocos não altera o resultado.\", \"Clientes fora dessas faixas ficam sem regra: não criei bloco final sem filtro, porque a descrição não pede.\"], \"perguntas\": [\"Existe um filtro de frequência histórica de compra no GOBR? Sem ele, a faixa de frequência não restringe nenhum bloco.\", \"O que fazer com clientes com último pedido em outras faixas (0 a 19, 31 a 60, 91 a 119 e mais de 180 dias) e com prospects sem pedido? Hoje ficam sem regra.\", \"Os limites 30/61 e 90/91 estão corretos? Os dias 31 a 60 ficam sem regra e o dia 90 pertence ao bloco de 61 a 90.\", \"A frequência histórica e a recência devem valer juntas (E) ou basta uma das duas?\", \"Quer um bloco final sem filtro para os clientes restantes? Se sim, com quantos dias?\"]}",
+ "tokens_entrada": 7324,
+ "tokens_saida": 1645,
+ "tokens_raciocinio": null,
+ "tokens_total": 8969,
+ "segundos": 12.5,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:30:42-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 12.501,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "427d9af12b7faf8ff4c9e9d9f5d4cee5ad454042cbe146a0d6513480d640ffcb",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:30:55-03:00",
+ "chave": "8c1e74803beb3ded8dff2af68b10f57a6bc499b872d2bc8bd36a3e7dc1bbb571"
+}

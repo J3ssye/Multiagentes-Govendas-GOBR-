@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"empresa toda\\\":\\n    vendedores todos\\n\\ncarteira \\\"empresa toda\\\":\\n    clientes carteirafixa(\\\"empresa toda\\\")\\n\\nparametros \\\"Frequencia dinamica: inativos\\\":\\n    da carteira(\\\"empresa toda\\\")\\n    quando inativos para o vendedor\\n    frequencia de inativos da empresa\\n\\nparametros \\\"Frequencia dinamica: ativos\\\":\\n    da carteira(\\\"empresa toda\\\")\\n    quando ativos para o vendedor\\n    frequencia de ativos da empresa\\n\\nparametros \\\"Frequencia dinamica: clientes sem vendas\\\":\\n    da carteira(\\\"empresa toda\\\")\\n    quando sem venda\\n    frequencia de inativos da empresa\", \"premissas\": [\"Aplicado à carteira fixa de todos os vendedores da empresa (time 'empresa toda').\", \"Atividade (ativo/inativo) calculada pelo histórico de compras com o próprio vendedor.\", \"Clientes que nunca compraram usam a frequência média dos inativos da empresa, como nas regras de exemplo.\", \"Ordem dos blocos: inativos, ativos, sem vendas.\", \"Preferência de dias do vendedor não foi incluída, pois a descrição não a menciona.\"], \"perguntas\": [\"Clientes sem vendas devem usar a média dos inativos ou outra frequência?\", \"Os vendedores de televendas entram nesta regra ou devem ter regra própria?\", \"Deve-se manter a preferência de dias do vendedor?\", \"Clientes que não se enquadrarem em nenhum bloco mantêm a configuração anterior. Isso é aceitável ou é necessário um bloco final?\", \"Clientes inadimplentes devem ter tratamento diferente (por exemplo, não agendar)?\"]}",
+ "tokens_entrada": 4142,
+ "tokens_saida": 671,
+ "tokens_raciocinio": null,
+ "tokens_total": 4813,
+ "segundos": 4.79,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:25:59-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 4.793,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "89dd699b84c1bf74cdb67f75f1b0efc2ce3055c0d972883a58e015001117ee60",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:26:04-03:00",
+ "chave": "138dc9a1226a0dd2fc904083997e6ec013f35a80af341aae3f963d542f9d5f16"
+}

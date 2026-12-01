@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\n## Definição de times:\\n\\ntime \\\"televendas\\\":\\n    vendedores todostelevendas\\n\\ntime \\\"campo\\\":\\n    vendedores todosdecampo\\n\\n## Regras de não agendamento:\\n\\nparametros \\\"Não agendar filiais (televendas)\\\":\\n    do time(\\\"televendas\\\")\\n    quando cliente filial\\n    nao agendar\\n\\nparametros \\\"Não agendar filiais (campo)\\\":\\n    do time(\\\"campo\\\")\\n    quando cliente filial\\n    nao agendar\\n\\n## Televendas:\\n\\nparametros \\\"Televendas: 7 dias\\\":\\n    do time(\\\"televendas\\\")\\n    frequencia de 7 dias\\n\\n## Campo:\\n\\nparametros \\\"Campo: 7 dias para ativos adimplentes\\\":\\n    do time(\\\"campo\\\")\\n    quando ativos para o vendedor e adimplentes\\n    frequencia de 7 dias\\n\\nparametros \\\"Campo: 14 dias para ativos inadimplentes\\\":\\n    do time(\\\"campo\\\")\\n    quando ativos para o vendedor e inadimplentes\\n    frequencia de 14 dias\\n\\nparametros \\\"Campo: 30 dias para inativos adimplentes\\\":\\n    do time(\\\"campo\\\")\\n    quando inativos para o vendedor e adimplentes\\n    frequencia de 30 dias\\n\\nparametros \\\"Campo: 60 dias para inativos inadimplentes\\\":\\n    do time(\\\"campo\\\")\\n    quando inativos para o vendedor e inadimplentes\\n    frequencia de 60 dias\", \"premissas\": [\"Dois times: 'televendas' (todostelevendas) e 'campo' (todosdecampo).\", \"Filiais são bloqueadas em um bloco por time, avaliados antes das demais regras.\", \"Televendas: todos os clientes não filiais recebem 7 dias, em bloco final sem filtro.\", \"Ativo/inativo é calculado em relação ao próprio vendedor.\", \"Frequência de 7 dias escrita como 'frequencia de 7 dias'.\", \"Usei fontes por time (sem carteira fixa), como na Regra 172.\"], \"perguntas\": [\"Televendas de segunda a sábado: só conheço a preferência por dias úteis (segunda a sexta). Como tratar o sábado? Deixei sem restrição de dias.\", \"Como impedir que televendas e campo agendem o mesmo cliente no mesmo dia? Não há sintaxe conhecida para isso, e a regra não foi aplicada.\", \"Se um cliente estiver nas carteiras de televendas e de campo, qual time tem prioridade?\", \"Clientes do campo sem nenhuma venda (nunca compraram) não são ativos nem inativos. Qual frequência devem ter, ou devem manter a parametrização atual?\", \"Televendas deve tratar inadimplentes como os demais (7 dias) ou deve bloqueá-los?\", \"Campo: devo manter a preferência de dias do vendedor?\", \"Vendedores que não pertencem a nenhum dos dois times ficam sem regra. Isso é esperado?\"]}",
+ "tokens_entrada": 4590,
+ "tokens_saida": 1723,
+ "tokens_raciocinio": null,
+ "tokens_total": 6313,
+ "segundos": 12.19,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:26:42-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 12.193,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "7923ae1a387352eba8f0ca57a89f8c2e46518ea807a4d24a4a876b8d138c48e9",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:26:54-03:00",
+ "chave": "0a1851af378c04cfa6a33a565b3299a0a5f29123b7cf5a2ee4b0b080f7d7b494"
+}

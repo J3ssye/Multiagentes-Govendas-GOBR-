@@ -1,0 +1,71 @@
+{
+ "id": "teste_074",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 5,
+ "perguntas": 6,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_113.gobr",
+  "referencias/regra_162.gobr",
+  "referencias/regra_105.gobr"
+ ],
+ "tokens": {
+  "entrada": 4267,
+  "saida": 1074,
+  "chamadas": 1
+ },
+ "segundos": 11.51,
+ "leitura": null,
+ "gobr": "version 1.0\n\ntime \"todos\":\n    vendedores todos\n\nparametros \"45 dias para clientes sem venda\":\n    do time(\"todos\")\n    quando sem venda\n    frequencia de 45 dias\n\nparametros \"21 dias para clientes ativos\":\n    do time(\"todos\")\n    quando ativos para o vendedor\n    frequencia de 21 dias\n\nparametros \"45 dias para clientes inativos\":\n    do time(\"todos\")\n    quando inativos para o vendedor\n    frequencia de 45 dias\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\ntime \"todos\":\n    vendedores todos\n\nparametros \"45 dias para clientes sem venda\":\n    do time(\"todos\")\n    quando sem venda\n    frequencia de 45 dias\n\nparametros \"21 dias para clientes ativos\":\n    do time(\"todos\")\n    quando ativos para o vendedor\n    frequencia de 21 dias\n\nparametros \"45 dias para clientes inativos\":\n    do time(\"todos\")\n    quando inativos para o vendedor\n    frequencia de 45 dias\n",
+   "premissas": [
+    "Time 'todos' com todos os vendedores (não só os ativados); a fonte de clientes é o time, não a carteira fixa.",
+    "Ativo e inativo seguem o conceito 'para o vendedor', como nas regras de exemplo.",
+    "Bloco 'sem venda' vem primeiro para que quem nunca comprou não caia em outro bloco.",
+    "Não há sintaxe conhecida para 'preferência de dias do vendedor'; não coloquei linha de preferência e assumi que o sistema usa a preferência cadastrada do vendedor.",
+    "Inadimplência não foi considerada: todos os clientes recebem frequência independentemente de pendências financeiras."
+   ],
+   "perguntas": [
+    "A preferência do vendedor deve ser respeitada como? Ou prefere fixar 'dias úteis' (segunda a sexta)?",
+    "Os clientes devem vir da carteira fixa de cada vendedor ou do time inteiro?",
+    "Clientes inadimplentes devem ter tratamento diferente, como não agendar ou frequência maior?",
+    "Clientes pessoa física ou sem carteira devem entrar na regra?",
+    "Qual é o critério de ativo e inativo? Vale o histórico de compras com o próprio vendedor, ou a recência de compra na empresa (por exemplo, 90 dias)?",
+    "A regra deve valer para todos os vendedores ou apenas para os ativados?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "9b79a05ebc6bae5ae31c5c8c81a08043f4a2da04cf23a0203f6960b91bc9eeaa",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [
+    {
+     "codigo": "sem_regra_final",
+     "texto": "Não há bloco final sem filtro para a fonte time(todos): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+    }
+   ],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

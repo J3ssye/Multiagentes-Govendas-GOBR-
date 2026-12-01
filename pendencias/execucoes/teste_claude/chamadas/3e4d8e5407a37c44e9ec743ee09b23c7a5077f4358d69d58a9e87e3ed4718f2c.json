@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\n## Definição de times\\n\\ntime \\\"televendas\\\":\\n    vendedores todostelevendas ativados\\n\\n## Regras de planejamento\\n\\nparametros \\\"Ative este cliente! (Nunca comprou)\\\":\\n    do time(\\\"televendas\\\")\\n    quando sem venda\\n    frequencia de 7 dias\\n\\nparametros \\\"Manter a regularidade de compra (comprou nos últimos 30d)\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao em 30 dias\\n    frequencia de 30 dias\\n\\nparametros \\\"Cliente sem pedido há mais de 30d (inclui sem pedido nos últimos 60d)\\\":\\n    do time(\\\"televendas\\\")\\n    frequencia de 7 dias\", \"premissas\": [\"Time \\\"televendas\\\" com vendedores todostelevendas ativados, como nos exemplos.\", \"\\\"Nunca comprou com o vendedor\\\" foi modelado com `sem venda`.\", \"Usei `recencia de positivacao` (não global), ou seja, compras com vendedores do grupo.\", \"A frequência \\\"pelo histórico, máximo 30 dias\\\" não tem sintaxe conhecida; usei frequência fixa de 30 dias para quem comprou nos últimos 30 dias.\", \"O bloco final sem filtro (7 dias) pega quem sobrou: sem pedido há mais de 30 dias, incluindo quem está sem pedido há mais de 60 dias.\", \"O bloco de \\\"uma única compra e sem pedido há 7 dias\\\" ficou fora, porque não conheço sintaxe para contar compras.\", \"Ordem dos blocos: nunca comprou, comprou em 30 dias, regra final.\"], \"perguntas\": [\"Como calcular a frequência \\\"pelo histórico\\\"? Pode ser a média de dias entre os pedidos do cliente. O GOBR do contexto não tem essa opção. Pode ser fixa em 30 dias?\", \"Quem comprou há 31 a 60 dias não foi citado. Pode cair na regra final de 7 dias ou ter regra própria?\", \"Como identificar o cliente com uma única compra? \\\"Sem pedido há 7 dias\\\" quer dizer que a compra única tem mais de 7 dias, ou que não houve pedido nos últimos 7 dias?\", \"Quem comprou nos últimos 7 dias, ou há pouco tempo, deve ser agendado? Hoje entra na frequência de 30 dias.\", \"Para quem nunca comprou, \\\"com o vendedor\\\" quer dizer só o grupo do televendas ou qualquer vendedor da empresa (global)?\", \"Um cliente com uma única compra nos últimos 30 dias entra no bloco de 30 dias ou no de compra única?\"]}",
+ "tokens_entrada": 4397,
+ "tokens_saida": 2030,
+ "tokens_raciocinio": null,
+ "tokens_total": 6427,
+ "segundos": 15.41,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:29:23-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 15.413,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "c67523597b699bdd7cc07c576fd716d57bbba3e9c1970cc21b1f518eaa511172",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:29:38-03:00",
+ "chave": "3e4d8e5407a37c44e9ec743ee09b23c7a5077f4358d69d58a9e87e3ed4718f2c"
+}

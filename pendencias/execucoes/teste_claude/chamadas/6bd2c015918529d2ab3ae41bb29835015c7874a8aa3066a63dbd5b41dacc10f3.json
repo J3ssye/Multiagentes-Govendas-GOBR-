@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"empresa toda\\\":\\n    vendedores todos\\n\\ncarteira \\\"empresa toda\\\":\\n    clientes carteirafixa(\\\"empresa toda\\\")\\n\\nparametros \\\"Regra Padrao da Empresa Customizavel: 15 dias para todos os clientes\\\":\\n    da carteira(\\\"empresa toda\\\")\\n    frequencia de 15 dias\\n    preferencia do vendedor\", \"premissas\": [\"Aplicado a todos os vendedores da empresa (time com 'vendedores todos').\", \"Carteira é a carteira fixa de todos os vendedores.\", \"Como todos os clientes (ativos, inativos e sem venda) recebem a mesma frequência, usei um único bloco sem filtro 'quando'.\", \"Frequência de 15 dias, conforme o texto, e não 14 dias.\", \"Nomes do time, da carteira e do bloco foram escolhidos por mim.\"], \"perguntas\": [\"Quinzenal significa 15 dias (como na descrição) ou 14 dias (como nas regras de exemplo)?\", \"A regra vale para todos os vendedores ou só para um time específico (por exemplo, só campo ou só alguns ids)?\", \"Clientes inadimplentes devem receber a mesma frequência ou algum tratamento diferente?\", \"Clientes fora da carteira fixa dos vendedores precisam de alguma regra?\"]}",
+ "tokens_entrada": 3910,
+ "tokens_saida": 535,
+ "tokens_raciocinio": null,
+ "tokens_total": 4445,
+ "segundos": 4.25,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:26:19-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 4.249,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "8a877ff4d19aba442226558fccae20f375fb24573ec04d24d4e34140601c2283",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:26:23-03:00",
+ "chave": "6bd2c015918529d2ab3ae41bb29835015c7874a8aa3066a63dbd5b41dacc10f3"
+}
