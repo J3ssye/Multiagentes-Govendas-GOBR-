@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"campo\\\":\\n    vendedores todosdecampo\\n\\ntime \\\"televendas\\\":\\n    vendedores todostelevendas\\n\\ncarteira \\\"carteira campo\\\":\\n    clientes carteirafixa(\\\"campo\\\")\\n\\n## Parametros campo\\nparametros \\\"30 dias para clientes sem venda (campo)\\\":\\n    do time(\\\"campo\\\")\\n    quando sem venda\\n    frequencia de 30 dias\\n    preferencia nos dias uteis\\n\\nparametros \\\"30 dias para todos os clientes (campo)\\\":\\n    do time(\\\"campo\\\")\\n    frequencia de 30 dias\\n    preferencia nos dias uteis\\n\\n## Parametros televendas\\nparametros \\\"30 dias para clientes sem venda (televendas) sem choque com campo\\\":\\n    do time(\\\"televendas\\\")\\n    quando sem venda\\n    frequencia de 30 dias\\n    preferencia nos dias uteis\\n    sem choque na carteira(\\\"carteira campo\\\")\\n\\nparametros \\\"30 dias para todos os clientes (televendas) sem choque com campo\\\":\\n    do time(\\\"televendas\\\")\\n    frequencia de 30 dias\\n    preferencia nos dias uteis\\n    sem choque na carteira(\\\"carteira campo\\\")\", \"premissas\": [\"Dias úteis interpretados como segunda a sexta (preferencia nos dias uteis).\", \"Clientes sem venda (nunca compraram) têm bloco próprio, com a mesma frequência de 30 dias.\", \"O bloco final sem filtro de cada time cobre os clientes ativos e inativos.\", \"A carteira de campo é a carteira fixa do time \\\"campo\\\", usada na cláusula de sem choque.\", \"Só o televendas evita choque; o campo é avaliado primeiro e não tem restrição.\", \"Os nomes dos times e da carteira são inventados (campo, televendas, carteira campo).\"], \"perguntas\": [\"O choque deve considerar só a carteira fixa do campo, ou também clientes de campo em outras carteiras e rotas?\", \"O que fazer se um cliente estiver nos dois times? Ele continua com a frequência de 30 dias e sem choque?\", \"Clientes inadimplentes devem ter tratamento diferente, ou entram nos 30 dias como os demais?\", \"O critério de choque deve ser por dia da semana ou por data exata de atendimento?\"]}",
+ "tokens_entrada": 5721,
+ "tokens_saida": 1479,
+ "tokens_raciocinio": null,
+ "tokens_total": 7200,
+ "segundos": 12.19,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:08:06-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 12.187,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "25d9431c9dead9e0c4ddadc965e1215fcb36217aac42f0c24153a5e71ddbc1c2",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:08:19-03:00",
+ "chave": "19c63d7f401800e219d1a58082c17a1927a231b65c7548de3c084bbf8757fbd2"
+}

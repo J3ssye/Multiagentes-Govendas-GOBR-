@@ -1,0 +1,63 @@
+{
+ "id": "teste_043",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 4,
+ "perguntas": 4,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_029.gobr",
+  "referencias/regra_091.gobr",
+  "referencias/regra_022.gobr"
+ ],
+ "tokens": {
+  "entrada": 4099,
+  "saida": 473,
+  "chamadas": 1
+ },
+ "segundos": 6.06,
+ "leitura": null,
+ "gobr": "version 1.0\n\ntime \"empresa toda\":\n    vendedores todos\n\ncarteira \"empresa toda\":\n    clientes carteirafixa(\"empresa toda\")\n\nparametros \"14 dias para todos os clientes\":\n    da carteira(\"empresa toda\")\n    frequencia de 14 dias\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\ntime \"empresa toda\":\n    vendedores todos\n\ncarteira \"empresa toda\":\n    clientes carteirafixa(\"empresa toda\")\n\nparametros \"14 dias para todos os clientes\":\n    da carteira(\"empresa toda\")\n    frequencia de 14 dias\n",
+   "premissas": [
+    "\"Carteira\" interpretada como carteira fixa de todos os vendedores da empresa.",
+    "Frequência de 14 dias corridos, sem preferência de dias da semana.",
+    "Nomes do time, da carteira e do bloco escolhidos por mim, seguindo o padrão dos exemplos.",
+    "Um único bloco sem filtro, já que não há separação por característica."
+   ],
+   "perguntas": [
+    "Clientes inativos ou inadimplentes também devem ser atendidos a cada 14 dias, ou algum grupo deve ficar fora da agenda?",
+    "Clientes que nunca compraram (sem vendas) entram na frequência de 14 dias?",
+    "Há preferência de dias da semana, como dias úteis?",
+    "Clientes fora da carteira fixa de algum vendedor, como carteira compartilhada ou temporária, devem ser incluídos?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "fea570f384f257ff25276d3d61bbf9b351aafde2420274cf7d142bc485f6f7df",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "id": "sint_bloqueios_rota_hoje",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 2,
+ "G1_forma_1a": true,
+ "E1_completa_1a": false,
+ "aceita_ao_fim": true,
+ "faltando_1a": [
+  "grupo rota de hoje (cliente com rota hoje e agendado para o dia seguinte, prospect a cada 7 dias, cliente de compra unica a cada 15 dias, quem compra regularmente segue a frequencia do historico com minimo de 5 e maximo de 30 dias, e quem esta em ruptura (31 a 90 dias) a cada 15 dias)"
+ ],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 8,
+ "perguntas": 7,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_139.gobr",
+  "referencias/regra_155.gobr",
+  "referencias/regra_199.gobr"
+ ],
+ "tokens": {
+  "entrada": 16134,
+  "saida": 4392,
+  "chamadas": 2
+ },
+ "segundos": 45.33,
+ "leitura": null,
+ "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas\n\n## Regras de não agendamento\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Não agendar bloqueados\":\n    do time(\"televendas\")\n    quando bloqueados\n    nao agendar\n\nparametros \"Não agendar clientes com compra em 20d\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 20 dias\n    nao agendar\n\n## Regras de agendamento\n\nparametros \"Agendar para o dia seguinte clientes com rota hoje\":\n    do time(\"televendas\")\n    quando data da rota hoje\n    frequencia de 1 dia\n\nparametros \"Freq. de 7d para 'Prospect'\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 7 dias\n\n## Não agendar inativos (após prospects, que nunca compraram)\n\nparametros \"Não agendar inativos para a empresa\":\n    do time(\"televendas\")\n    quando fora da recencia de positivacao global em 90 dias\n    nao agendar\n\nparametros \"Freq. de 15d para 'Compra única'\":\n    do time(\"televendas\")\n    quando unica compra com a empresa\n    frequencia de 15 dias\n\nparametros \"Freq. do histórico para 'Compra regularmente'\":\n    do time(\"televendas\")\n    quando frequencia historica menor que 31 dias\n    frequencia do historico ou no minimo de 5 dias e no maximo de 30 dias\n\nparametros \"Freq. de 15d para 'Em ruptura'\":\n    do time(\"televendas\")\n    quando recencia de positivacao global entre 31 dias e 90 dias\n    frequencia de 15 dias\n\n## Regra final\n\nparametros \"Não agendar demais clientes\":\n    do time(\"televendas\")\n    nao agendar\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas\n\n## Regras de não agendamento\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Não agendar bloqueados\":\n    do time(\"televendas\")\n    quando bloqueados\n    nao agendar\n\nparametros \"Não agendar clientes com compra em 20d\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 20 dias\n    nao agendar\n\n## Regras de agendamento\n\nparametros \"Freq. de 7d para 'Prospect'\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 7 dias\n\n## Não agendar inativos (após prospects, que nunca compraram)\n\nparametros \"Não agendar inativos para a empresa\":\n    do time(\"televendas\")\n    quando fora da recencia de positivacao global em 90 dias\n    nao agendar\n\nparametros \"Freq. de 15d para 'Compra única'\":\n    do time(\"televendas\")\n    quando unica compra com a empresa\n    frequencia de 15 dias\n\nparametros \"Freq. do histórico para 'Compra regularmente'\":\n    do time(\"televendas\")\n    quando frequencia historica menor que 31 dias\n    frequencia do historico ou no minimo de 5 dias e no maximo de 30 dias\n\nparametros \"Freq. de 15d para 'Em ruptura'\":\n    do time(\"televendas\")\n    quando recencia de positivacao global entre 31 dias e 90 dias\n    frequencia de 15 dias\n\n## Regra final\n\nparametros \"Não agendar demais clientes\":\n    do time(\"televendas\")\n    nao agendar\n",
+   "premissas": [
+    "Time único 'televendas' com todostelevendas, pois a descrição não cita vendedores.",
+    "Inativo para a empresa = fora da recência de positivação global em 90 dias (mesmo critério da regra 199).",
+    "Bloco de inativos colocado depois do de prospects, pois prospects nunca compraram e seriam barrados como inativos.",
+    "Compra única considerada com a empresa, não com o vendedor.",
+    "'Compra regularmente' = frequência histórica menor que 31 dias, com frequência do histórico limitada entre 5 e 30 dias.",
+    "Compra nos últimos 20 dias = recência de positivação em 20 dias (global).",
+    "O bloco 'cliente com rota hoje agendado para o dia seguinte' foi omitido: o contexto não traz sintaxe para rota nem agendamento para o dia seguinte.",
+    "Bloco final sem filtro com 'nao agendar' para cobrir o que sobrar."
+   ],
+   "perguntas": [
+    "Como expressar 'cliente com rota hoje agendado para o dia seguinte'? Não há sintaxe conhecida, e o bloco ficou de fora. Ele deve vir antes dos demais, inclusive dos de não agendar?",
+    "Qual o critério exato de 'compra regularmente'? Usei frequência histórica abaixo de 31 dias.",
+    "Qual a definição de inativo para a empresa? Usei 90 dias sem compra global.",
+    "Prospect inadimplente, bloqueado ou com compra em 20 dias deve ficar sem agenda? Pela ordem atual, sim.",
+    "A compra única é com a empresa ou com o vendedor?",
+    "A regra vale para quais vendedores/times? Assumi todos os televendas.",
+    "Quem comprou entre 21 e 30 dias atrás e tem frequência histórica longa, ou compra única já inativa, fica sem agenda pelo bloco final. É isso mesmo?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "323a38ef7e414761451a8d648dd0fbcf09840775f92f68aa51ca0d730fd63a16",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [],
+   "faltando": [
+    "grupo rota de hoje (cliente com rota hoje e agendado para o dia seguinte, prospect a cada 7 dias, cliente de compra unica a cada 15 dias, quem compra regularmente segue a frequencia do historico com minimo de 5 e maximo de 30 dias, e quem esta em ruptura (31 a 90 dias) a cada 15 dias)"
+   ],
+   "nao_conferiveis": [],
+   "aceita": false,
+   "para_correcao": [
+    {
+     "codigo": "exigencia_faltando",
+     "linha": null,
+     "texto": "a mensagem pede grupo rota de hoje (cliente com rota hoje e agendado para o dia seguinte, prospect a cada 7 dias, cliente de compra unica a cada 15 dias, quem compra regularmente segue a frequencia do historico com minimo de 5 e maximo de 30 dias, e quem esta em ruptura (31 a 90 dias) a cada 15 dias)"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas\n\n## Regras de não agendamento\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Não agendar bloqueados\":\n    do time(\"televendas\")\n    quando bloqueados\n    nao agendar\n\nparametros \"Não agendar clientes com compra em 20d\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 20 dias\n    nao agendar\n\n## Regras de agendamento\n\nparametros \"Agendar para o dia seguinte clientes com rota hoje\":\n    do time(\"televendas\")\n    quando data da rota hoje\n    frequencia de 1 dia\n\nparametros \"Freq. de 7d para 'Prospect'\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 7 dias\n\n## Não agendar inativos (após prospects, que nunca compraram)\n\nparametros \"Não agendar inativos para a empresa\":\n    do time(\"televendas\")\n    quando fora da recencia de positivacao global em 90 dias\n    nao agendar\n\nparametros \"Freq. de 15d para 'Compra única'\":\n    do time(\"televendas\")\n    quando unica compra com a empresa\n    frequencia de 15 dias\n\nparametros \"Freq. do histórico para 'Compra regularmente'\":\n    do time(\"televendas\")\n    quando frequencia historica menor que 31 dias\n    frequencia do historico ou no minimo de 5 dias e no maximo de 30 dias\n\nparametros \"Freq. de 15d para 'Em ruptura'\":\n    do time(\"televendas\")\n    quando recencia de positivacao global entre 31 dias e 90 dias\n    frequencia de 15 dias\n\n## Regra final\n\nparametros \"Não agendar demais clientes\":\n    do time(\"televendas\")\n    nao agendar\n",
+   "premissas": [
+    "Adicionado bloco para cliente com rota hoje, usando o filtro 'data da rota hoje' (por analogia a 'data da rota no mês anterior').",
+    "'Agendado para o dia seguinte' modelado como frequencia de 1 dia, pois não há ação específica no contexto.",
+    "Time único 'televendas' com todostelevendas.",
+    "Bloco de rota hoje fica depois dos bloqueios e antes de prospect, compra única, regular e ruptura.",
+    "Inativo para a empresa modelado como sem compra global há mais de 90 dias, posicionado após prospects.",
+    "Compra regular entendida como frequência histórica menor que 31 dias.",
+    "Bloco final sem filtro com 'nao agendar' para o que sobrar."
+   ],
+   "perguntas": [
+    "Cliente com rota hoje e compra nos últimos 20 dias, inadimplente ou bloqueado deve continuar sem agendar? Hoje os bloqueios vêm antes.",
+    "Cliente com rota hoje que é inativo ou prospect deve ser agendado para amanhã? Hoje a regra de rota vem antes e vale para todos.",
+    "'Dia seguinte' deve ser o próximo dia útil ou o dia corrido? Frequência de 1 dia pode não refletir isso.",
+    "Quem comprou entre 21 e 30 dias e tem frequência histórica baixa segue o histórico ou entra em ruptura (31 a 90)? Há lacuna entre 21 e 30 dias sem histórico regular.",
+    "Inativo para a empresa significa sem compra global há mais de 90 dias, ou outro critério?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "a41515d33830e17543f5034e047b9842733195fe138dc573693ddf514fb579f8",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

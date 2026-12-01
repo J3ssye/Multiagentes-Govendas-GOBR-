@@ -1,0 +1,108 @@
+{
+ "id": "teste_107",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 2,
+ "G1_forma_1a": true,
+ "E1_completa_1a": false,
+ "aceita_ao_fim": true,
+ "faltando_1a": [
+  "grupo nunca comprou (todos os clientes, inativos, ativos ou sem venda, atendidos de forma quinzenal (15 dias), com a preferencia de dias configurada pelo vendedor)"
+ ],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 5,
+ "perguntas": 4,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_078.gobr",
+  "referencias/regra_074.gobr",
+  "referencias/regra_008.gobr"
+ ],
+ "tokens": {
+  "entrada": 9695,
+  "saida": 1411,
+  "chamadas": 2
+ },
+ "segundos": 21.64,
+ "leitura": null,
+ "gobr": "version 1.0\n\ntime \"empresa toda\":\n    vendedores todos\n\ncarteira \"empresa toda\":\n    clientes carteirafixa(\"empresa toda\")\n\nparametros \"Regra Padrao da Empresa Customizavel: 15 dias para inativos\":\n    da carteira(\"empresa toda\")\n    quando inativos para o vendedor\n    frequencia de 15 dias\n    preferencia do vendedor\n\nparametros \"Regra Padrao da Empresa Customizavel: 15 dias para ativos\":\n    da carteira(\"empresa toda\")\n    quando ativos para o vendedor\n    frequencia de 15 dias\n    preferencia do vendedor\n\nparametros \"Regra Padrao da Empresa Customizavel: 15 dias quando sem vendas\":\n    da carteira(\"empresa toda\")\n    quando sem vendas\n    frequencia de 15 dias\n    preferencia do vendedor\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\ntime \"empresa toda\":\n    vendedores todos\n\ncarteira \"empresa toda\":\n    clientes carteirafixa(\"empresa toda\")\n\nparametros \"Regra Padrao da Empresa Customizavel: 15 dias para todos os clientes\":\n    da carteira(\"empresa toda\")\n    frequencia de 15 dias\n    preferencia do vendedor\n",
+   "premissas": [
+    "Aplicado a todos os vendedores da empresa (time com 'vendedores todos').",
+    "Carteira é a carteira fixa de todos os vendedores.",
+    "Como todos os clientes (ativos, inativos e sem venda) recebem a mesma frequência, usei um único bloco sem filtro 'quando'.",
+    "Frequência de 15 dias, conforme o texto, e não 14 dias.",
+    "Nomes do time, da carteira e do bloco foram escolhidos por mim."
+   ],
+   "perguntas": [
+    "Quinzenal significa 15 dias (como na descrição) ou 14 dias (como nas regras de exemplo)?",
+    "A regra vale para todos os vendedores ou só para um time específico (por exemplo, só campo ou só alguns ids)?",
+    "Clientes inadimplentes devem receber a mesma frequência ou algum tratamento diferente?",
+    "Clientes fora da carteira fixa dos vendedores precisam de alguma regra?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "6bd2c015918529d2ab3ae41bb29835015c7874a8aa3066a63dbd5b41dacc10f3",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [],
+   "faltando": [
+    "grupo nunca comprou (todos os clientes, inativos, ativos ou sem venda, atendidos de forma quinzenal (15 dias), com a preferencia de dias configurada pelo vendedor)"
+   ],
+   "nao_conferiveis": [],
+   "aceita": false,
+   "para_correcao": [
+    {
+     "codigo": "exigencia_faltando",
+     "linha": null,
+     "texto": "a mensagem pede grupo nunca comprou (todos os clientes, inativos, ativos ou sem venda, atendidos de forma quinzenal (15 dias), com a preferencia de dias configurada pelo vendedor)"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "gobr": "version 1.0\n\ntime \"empresa toda\":\n    vendedores todos\n\ncarteira \"empresa toda\":\n    clientes carteirafixa(\"empresa toda\")\n\nparametros \"Regra Padrao da Empresa Customizavel: 15 dias para inativos\":\n    da carteira(\"empresa toda\")\n    quando inativos para o vendedor\n    frequencia de 15 dias\n    preferencia do vendedor\n\nparametros \"Regra Padrao da Empresa Customizavel: 15 dias para ativos\":\n    da carteira(\"empresa toda\")\n    quando ativos para o vendedor\n    frequencia de 15 dias\n    preferencia do vendedor\n\nparametros \"Regra Padrao da Empresa Customizavel: 15 dias quando sem vendas\":\n    da carteira(\"empresa toda\")\n    quando sem vendas\n    frequencia de 15 dias\n    preferencia do vendedor\n",
+   "premissas": [
+    "Time 'empresa toda' com todos os vendedores e carteira fixa deles.",
+    "Um bloco para cada grupo citado: inativos, ativos e sem vendas (nunca compraram).",
+    "Frequência de 15 dias em todos os blocos, como pedido (quinzenal).",
+    "Preferência de dias do vendedor em todos os blocos.",
+    "Ordem dos blocos: inativos, ativos, sem vendas, igual à regra 074."
+   ],
+   "perguntas": [
+    "Quinzenal é 15 dias ou 14 dias (como na regra 078)? Assumi 15, conforme a descrição.",
+    "Clientes que não se encaixam em inativo, ativo ou sem vendas (por exemplo, com perfil bloqueado ou excluídos) ficam sem parametrização nova. Isso é aceitável?",
+    "Os clientes que o vendedor já parametrizou manualmente no Govendas continuam com a parametrização manual. Isso é esperado?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "07b31fe18dcb85a3dd0ffe6e69c79a60b3ef700607c5f0928afa61f038f70ae6",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [
+    {
+     "codigo": "sem_regra_final",
+     "texto": "Não há bloco final sem filtro para a fonte carteira(empresa toda): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+    }
+   ],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

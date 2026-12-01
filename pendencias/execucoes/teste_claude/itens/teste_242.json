@@ -1,0 +1,119 @@
+{
+ "id": "teste_242",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 2,
+ "G1_forma_1a": true,
+ "E1_completa_1a": false,
+ "aceita_ao_fim": true,
+ "faltando_1a": [
+  "número 91 (frequencia de 91 a 180 e ultimo pedido entre 120 e 180 dias atras, 15 dias)"
+ ],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 6,
+ "perguntas": 7,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_190.gobr",
+  "referencias/regra_218.gobr",
+  "referencias/regra_121.gobr"
+ ],
+ "tokens": {
+  "entrada": 12994,
+  "saida": 3191,
+  "chamadas": 2
+ },
+ "segundos": 37.12,
+ "leitura": null,
+ "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Parâmetros de planejamento\n# Atenção: o critério de frequência histórica de compra (0 a 30, 61 a 90 e 91 a 180 dias) não tem sintaxe conhecida nos exemplos e não foi aplicado como filtro. Cada bloco usa só a recência do último pedido.\n\nparametros \"Freq. histórica de 0 a 30d e último pedido entre 20 e 30d: freq. de 21d\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 20 dias e 30 dias\n    frequencia de 21 dias\n\nparametros \"Freq. histórica de 61 a 90d e último pedido entre 61 e 90d: freq. de 15d\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 61 dias e 90 dias\n    frequencia de 15 dias\n\nparametros \"Freq. histórica de 91 a 180d e último pedido entre 120 e 180d: freq. de 15d\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 120 dias e 180 dias\n    frequencia de 15 dias\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Parâmetros de planejamento\n# Atenção: o filtro de frequência histórica de compra (0-30, 61-90, 91-180 dias) não foi modelado, pois não há sintaxe conhecida para ele. Os blocos usam apenas a recência do último pedido.\n\nparametros \"Freq. de 21d para último pedido entre 20 e 30 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 20 dias e 30 dias\n    frequencia de 21 dias\n\nparametros \"Freq. de 15d para último pedido entre 61 e 90 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 61 dias e 90 dias\n    frequencia de 15 dias\n\nparametros \"Freq. de 15d para último pedido entre 120 e 180 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 120 dias e 180 dias\n    frequencia de 15 dias\n",
+   "premissas": [
+    "Time chamado \"televendas\", com vendedores todostelevendas ativados, como na regra 121.",
+    "A frequência histórica de compra não virou filtro: não há sintaxe conhecida para isso no contexto. Só a recência do último pedido foi usada.",
+    "A recência usa \"recencia de positivacao entre X dias e Y dias\", como na regra 190.",
+    "A ordem dos blocos segue a da descrição. As faixas de recência não se sobrepõem, então a ordem não altera o resultado.",
+    "Os prazos de 21 e 15 dias são frequências fixas de atendimento.",
+    "Nenhum bloco final sem filtro foi criado, porque a descrição não o pede."
+   ],
+   "perguntas": [
+    "Como filtrar pela frequência histórica de compra (0-30, 61-90, 91-180 dias)? Ela deve ser combinada com a recência, ou a recência basta?",
+    "Quem tem último pedido entre 30 e 61 dias, entre 90 e 120 dias ou acima de 180 dias fica sem regra. Qual frequência esses clientes devem ter?",
+    "Quem nunca comprou (prospect) ou tem última compra há menos de 20 dias fica sem regra. Qual frequência esses clientes devem ter?",
+    "Deseja um bloco final sem filtro para os clientes restantes?",
+    "A faixa de 91 a 180 dias de frequência com recência de 120 a 180 dias deixa o intervalo de 91 a 120 dias sem cobertura. É intencional?",
+    "Os limites das faixas são inclusivos? Há sobreposição em 30, 90 e 120 dias, por exemplo.",
+    "Há clientes que devem ficar fora do agendamento, como filiais ou CNPJ baixado, como na regra 121?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "a3ee605035400c22b1fce1f7d8d038e0dc1a8aa167c22962905ba6e2e693c644",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [
+    {
+     "codigo": "sem_regra_final",
+     "texto": "Não há bloco final sem filtro para a fonte time(televendas): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+    }
+   ],
+   "faltando": [
+    "número 91 (frequencia de 91 a 180 e ultimo pedido entre 120 e 180 dias atras, 15 dias)"
+   ],
+   "nao_conferiveis": [],
+   "aceita": false,
+   "para_correcao": [
+    {
+     "codigo": "exigencia_faltando",
+     "linha": null,
+     "texto": "a mensagem pede número 91 (frequencia de 91 a 180 e ultimo pedido entre 120 e 180 dias atras, 15 dias)"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Parâmetros de planejamento\n# Atenção: o critério de frequência histórica de compra (0 a 30, 61 a 90 e 91 a 180 dias) não tem sintaxe conhecida nos exemplos e não foi aplicado como filtro. Cada bloco usa só a recência do último pedido.\n\nparametros \"Freq. histórica de 0 a 30d e último pedido entre 20 e 30d: freq. de 21d\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 20 dias e 30 dias\n    frequencia de 21 dias\n\nparametros \"Freq. histórica de 61 a 90d e último pedido entre 61 e 90d: freq. de 15d\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 61 dias e 90 dias\n    frequencia de 15 dias\n\nparametros \"Freq. histórica de 91 a 180d e último pedido entre 120 e 180d: freq. de 15d\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 120 dias e 180 dias\n    frequencia de 15 dias\n",
+   "premissas": [
+    "Time 'televendas' com todos os vendedores televendas ativados, como nos exemplos.",
+    "Não há sintaxe conhecida para filtrar por frequência histórica de compra; os blocos filtram só pela recência do último pedido.",
+    "As faixas de frequência histórica (0 a 30, 61 a 90, 91 a 180 dias) ficam registradas no nome dos blocos e em comentário, sem efeito na avaliação.",
+    "Os intervalos de recência não se sobrepõem, então a ordem dos blocos não altera o resultado.",
+    "Clientes fora dessas faixas ficam sem regra: não criei bloco final sem filtro, porque a descrição não pede."
+   ],
+   "perguntas": [
+    "Existe um filtro de frequência histórica de compra no GOBR? Sem ele, a faixa de frequência não restringe nenhum bloco.",
+    "O que fazer com clientes com último pedido em outras faixas (0 a 19, 31 a 60, 91 a 119 e mais de 180 dias) e com prospects sem pedido? Hoje ficam sem regra.",
+    "Os limites 30/61 e 90/91 estão corretos? Os dias 31 a 60 ficam sem regra e o dia 90 pertence ao bloco de 61 a 90.",
+    "A frequência histórica e a recência devem valer juntas (E) ou basta uma das duas?",
+    "Quer um bloco final sem filtro para os clientes restantes? Se sim, com quantos dias?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "8c1e74803beb3ded8dff2af68b10f57a6bc499b872d2bc8bd36a3e7dc1bbb571",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [
+    {
+     "codigo": "sem_regra_final",
+     "texto": "Não há bloco final sem filtro para a fonte time(televendas): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+    }
+   ],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

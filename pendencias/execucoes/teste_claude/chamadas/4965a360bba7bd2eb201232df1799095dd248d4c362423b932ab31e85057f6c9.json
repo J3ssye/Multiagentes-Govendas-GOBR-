@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"time todos\\\":\\n    vendedores todos\\n\\ncarteira \\\"carteira todos\\\":\\n    clientes carteirafixa(\\\"time todos\\\")\\n\\nparametros \\\"Ativos: 7 dias\\\":\\n    da carteira(\\\"carteira todos\\\")\\n    quando ativos para o vendedor\\n    frequencia de 7 dias\\n\\nparametros \\\"Inativos adimplentes: 14 dias\\\":\\n    da carteira(\\\"carteira todos\\\")\\n    quando inativos para o vendedor e adimplentes\\n    frequencia de 14 dias\\n\\nparametros \\\"Inativos inadimplentes: 30 dias\\\":\\n    da carteira(\\\"carteira todos\\\")\\n    quando inativos para o vendedor e inadimplentes\\n    frequencia de 30 dias\\n\\nparametros \\\"Demais clientes (sem vendas): 14 dias\\\":\\n    da carteira(\\\"carteira todos\\\")\\n    frequencia de 14 dias\", \"premissas\": [\"Fonte de clientes: carteira fixa de todos os vendedores da empresa.\", \"Nomes de time e carteira ('time todos', 'carteira todos') escolhidos por mim.\", \"Ativo e inativo são avaliados em relação ao próprio vendedor.\", \"Ativos têm 7 dias independentemente de adimplência, como na descrição.\", \"O último bloco não tem filtro e pega todos os clientes restantes, incluindo quem nunca comprou.\", \"Sem preferência de dias da semana, pois a descrição não menciona.\", \"Blocos avaliados na ordem: ativos, inativos adimplentes, inativos inadimplentes, restante.\"], \"perguntas\": [\"Ativos inadimplentes devem mesmo ter 7 dias, igual aos ativos adimplentes?\", \"O restante (14 dias) deve ser só quem nunca comprou (`quando sem vendas`) ou todos os demais, inclusive prospects?\", \"Quem nunca comprou e tem pendência financeira deve ter outro tratamento, como não agendar?\", \"Deve haver preferência de dias (por exemplo, dias úteis)?\"]}",
+ "tokens_entrada": 4827,
+ "tokens_saida": 761,
+ "tokens_raciocinio": null,
+ "tokens_total": 5588,
+ "segundos": 5.05,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:23:58-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 5.05,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "d936af9dcc467082420f16ae132706a096a3149c451db673e19c74bdf1c934b4",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:24:03-03:00",
+ "chave": "4965a360bba7bd2eb201232df1799095dd248d4c362423b932ab31e85057f6c9"
+}

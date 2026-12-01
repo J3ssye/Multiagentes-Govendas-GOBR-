@@ -1,0 +1,44 @@
+{
+ "id": "img_v1vidros",
+ "rota": "regras",
+ "status": "erro_infra",
+ "erro": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+ "n_tentativas": 0,
+ "aceita_na_1a": false,
+ "aceita_ao_fim": false,
+ "retentativa_consultou_manual": false,
+ "consulta_manual": null,
+ "tokens": {
+  "entrada": 0,
+  "saida": 0,
+  "raciocinio": 0,
+  "total": 0,
+  "chamadas": 0
+ },
+ "tempos_s": {
+  "rotear": 0.0,
+  "buscar_regras": 3.137,
+  "montar_contexto": 0.006,
+  "gerar": 21.389,
+  "busca": 3.137,
+  "turno": 24.532
+ },
+ "regras": [
+  {
+   "regra_id": "referencias/regra_192.gobr",
+   "nota": 9.335082054138184
+  },
+  {
+   "regra_id": "exemplos/RegraInfinittoDesign.gobr",
+   "nota": 8.865806579589844
+  },
+  {
+   "regra_id": "referencias/regra_207.gobr",
+   "nota": 8.627034187316895
+  }
+ ],
+ "manual": [],
+ "g8": null,
+ "g9": null,
+ "tentativas": []
+}

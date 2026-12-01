@@ -1,0 +1,125 @@
+{
+ "_sobre": "Mensagens novas de roteamento do desenvolvimento (rnov_dev_01 a rnov_dev_20), escritas em 01/12/2026 por um agente escritor independente, sem rodar roteador nem código do agente, sem chamar modelo de linguagem e sem abrir os arquivos de teste. Rota esperada = o que a mensagem pede, não o que o roteador faz (regra_agente.md, seções 5 e 8). Léxico em duas listas de prefixos, que casam no início de palavra sobre o texto em minúsculas e sem acento: ESPECÍFICOS gobr, govendas, gorules, parametr, segmentac, prospect, inadimpl, televendas; COMUNS linguagem, regra, cliente, vendedor, carteira, equipe, time, frequencia, agend, bloco, filtro, alerta, aviso, notifica, mensagem, whatsapp, ramo, inativo, ativo, roteiro, rota, visita, supervisor. Toda mensagem tem pelo menos um prefixo COMUM e nenhum ESPECÍFICO. Tipo alheio_termo_comum (10, rota esperada nenhum): assunto fora do Govendas (vida pessoal, outras ferramentas e sistemas, outros trabalhos), com o termo comum no sentido comum da palavra; 6 citam outra ferramenta ou sistema, 5 têm número, 5 são perguntas e 5 são declarativas (mínimos pedidos: 3, 3, 4 e 4). Tipo legitima_termo_comum (10): pedido de regra de agendamento de clientes no Govendas ou pergunta sobre como escrever algo na linguagem de regras, sem nomear o sistema nem a linguagem; regras quando descreve uma regra a gerar (declarativa ou pedido, inclusive pedido em forma de pergunta), manual quando pergunta como se escreve algo sem descrever regra concreta, ambos quando pergunta e também descreve regra concreta (grupos, números, frequências); distribuição 4 regras, 4 manual, 2 ambos. Prefixos e contagens conferidos por script Python (normalização NFKD, minúsculas, sem os acentos combinantes).",
+ "consultas": [
+  {
+   "id": "rnov_dev_01",
+   "consulta": "Consigo fazer a agenda do celular me dar um alerta do remédio de pressão do meu pai a cada 12 horas, sem criar um lembrete para cada dia?",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  },
+  {
+   "id": "rnov_dev_02",
+   "consulta": "Para o pessoal do call center: cliente que comprou nos últimos 45 dias recebe ligação a cada 15 dias; quem está de 46 a 120 dias sem comprar, a cada 10; passou de 120 dias, sai da agenda.",
+   "rota_esperada": "regras",
+   "tipo": "legitima_termo_comum"
+  },
+  {
+   "id": "rnov_dev_03",
+   "consulta": "Dou aula de inglês à noite e montei no Excel uma planilha de frequência dos alunos, mas a fórmula da porcentagem de presença só devolve erro.",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  },
+  {
+   "id": "rnov_dev_04",
+   "consulta": "Posso colocar anotações no meio do arquivo de regras, explicando para a equipe o que cada bloco faz? Qual símbolo faz o sistema ignorar a linha?",
+   "rota_esperada": "manual",
+   "tipo": "legitima_termo_comum"
+  },
+  {
+   "id": "rnov_dev_05",
+   "consulta": "Os clientes ativos da carteira do Marcos precisam de visita a cada 7 dias e os inativos dele, a cada 30. De que jeito eu limito isso só à carteira dele?",
+   "rota_esperada": "ambos",
+   "tipo": "legitima_termo_comum"
+  },
+  {
+   "id": "rnov_dev_06",
+   "consulta": "O aluguel da quadra do meu time de futebol society subiu para 420 reais por mês. Dividindo entre 14 jogadores, quanto fica para cada um?",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  },
+  {
+   "id": "rnov_dev_07",
+   "consulta": "Quero um filtro no Gmail que jogue numa pasta separada as faturas do cartão e da escola das crianças, que vivem se perdendo no meio dos e-mails do trabalho.",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  },
+  {
+   "id": "rnov_dev_08",
+   "consulta": "Quero que a equipe do interior visite os clientes ativos a cada 21 dias, de segunda a quinta, e que os inativos recebam uma ligação por mês.",
+   "rota_esperada": "regras",
+   "tipo": "legitima_termo_comum"
+  },
+  {
+   "id": "rnov_dev_09",
+   "consulta": "Na hora de escrever um bloco de agendamento, qual a diferença entre pegar os clientes direto do time e pegar de uma carteira?",
+   "rota_esperada": "manual",
+   "tipo": "legitima_termo_comum"
+  },
+  {
+   "id": "rnov_dev_10",
+   "consulta": "Na contabilidade, o que diferencia ativo circulante de ativo não circulante no balanço patrimonial?",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  },
+  {
+   "id": "rnov_dev_11",
+   "consulta": "Preciso organizar a agenda da vendedora Carla, código 318: cliente da carteira dela com boleto vencido não pode ser agendado, e o resto entra a cada 14 dias, só em dia útil.",
+   "rota_esperada": "regras",
+   "tipo": "legitima_termo_comum"
+  },
+  {
+   "id": "rnov_dev_12",
+   "consulta": "Toda terça tenho 6 visitas a clientes em Aparecida de Goiânia. O Google Maps consegue ordenar as paradas e montar sozinho a rota mais curta?",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  },
+  {
+   "id": "rnov_dev_13",
+   "consulta": "Se o mesmo cliente se encaixa em dois blocos, qual deles vale? A ordem em que as regras aparecem no arquivo muda alguma coisa?",
+   "rota_esperada": "manual",
+   "tipo": "legitima_termo_comum"
+  },
+  {
+   "id": "rnov_dev_14",
+   "consulta": "Minha carteira de motorista vence daqui a 20 dias e ainda não sei se dá para renovar pelo aplicativo do Detran ou se preciso ir presencialmente.",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  },
+  {
+   "id": "rnov_dev_15",
+   "consulta": "Meu pessoal de rua visita os clientes do ramo 3 a cada 15 dias, e a turma do telefone liga para esses mesmos clientes nas semanas sem visita. Como eu monto isso nas regras sem que uma equipe atropele a outra?",
+   "rota_esperada": "ambos",
+   "tipo": "legitima_termo_comum"
+  },
+  {
+   "id": "rnov_dev_16",
+   "consulta": "A loja de roupas da minha esposa recebe muito contato pelo Instagram e pelo WhatsApp de madrugada, e ela quer deixar uma mensagem automática com o horário de funcionamento.",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  },
+  {
+   "id": "rnov_dev_17",
+   "consulta": "Dá para você montar uma regra para o time da capital em que quem fez apenas um pedido até hoje entre na agenda a cada 10 dias e quem compra com regularidade siga o próprio histórico, com teto de 30 dias?",
+   "rota_esperada": "regras",
+   "tipo": "legitima_termo_comum"
+  },
+  {
+   "id": "rnov_dev_18",
+   "consulta": "O síndico mudou a regra do salão de festas: agora cada apartamento só pode reservar uma vez a cada 60 dias. Ele pode decidir isso sem assembleia?",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  },
+  {
+   "id": "rnov_dev_19",
+   "consulta": "No bloco de alerta, tem como mandar para o supervisor em vez do vendedor? Como indico quem recebe?",
+   "rota_esperada": "manual",
+   "tipo": "legitima_termo_comum"
+  },
+  {
+   "id": "rnov_dev_20",
+   "consulta": "Estou estudando Python nas horas vagas e ainda não entendi quando vale mais a pena usar lista ou dicionário nessa linguagem.",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  }
+ ]
+}

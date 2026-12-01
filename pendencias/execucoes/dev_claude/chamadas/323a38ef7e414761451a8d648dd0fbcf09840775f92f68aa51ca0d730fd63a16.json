@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\n## Definição de times\\n\\ntime \\\"televendas\\\":\\n    vendedores todostelevendas\\n\\n## Regras de não agendamento\\n\\nparametros \\\"Não agendar inadimplentes\\\":\\n    do time(\\\"televendas\\\")\\n    quando inadimplentes\\n    nao agendar\\n\\nparametros \\\"Não agendar bloqueados\\\":\\n    do time(\\\"televendas\\\")\\n    quando bloqueados\\n    nao agendar\\n\\nparametros \\\"Não agendar clientes com compra em 20d\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao em 20 dias\\n    nao agendar\\n\\n## Regras de agendamento\\n\\nparametros \\\"Freq. de 7d para 'Prospect'\\\":\\n    do time(\\\"televendas\\\")\\n    quando no ciclo de vida prospect com a empresa\\n    frequencia de 7 dias\\n\\n## Não agendar inativos (após prospects, que nunca compraram)\\n\\nparametros \\\"Não agendar inativos para a empresa\\\":\\n    do time(\\\"televendas\\\")\\n    quando fora da recencia de positivacao global em 90 dias\\n    nao agendar\\n\\nparametros \\\"Freq. de 15d para 'Compra única'\\\":\\n    do time(\\\"televendas\\\")\\n    quando unica compra com a empresa\\n    frequencia de 15 dias\\n\\nparametros \\\"Freq. do histórico para 'Compra regularmente'\\\":\\n    do time(\\\"televendas\\\")\\n    quando frequencia historica menor que 31 dias\\n    frequencia do historico ou no minimo de 5 dias e no maximo de 30 dias\\n\\nparametros \\\"Freq. de 15d para 'Em ruptura'\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao global entre 31 dias e 90 dias\\n    frequencia de 15 dias\\n\\n## Regra final\\n\\nparametros \\\"Não agendar demais clientes\\\":\\n    do time(\\\"televendas\\\")\\n    nao agendar\", \"premissas\": [\"Time único 'televendas' com todostelevendas, pois a descrição não cita vendedores.\", \"Inativo para a empresa = fora da recência de positivação global em 90 dias (mesmo critério da regra 199).\", \"Bloco de inativos colocado depois do de prospects, pois prospects nunca compraram e seriam barrados como inativos.\", \"Compra única considerada com a empresa, não com o vendedor.\", \"'Compra regularmente' = frequência histórica menor que 31 dias, com frequência do histórico limitada entre 5 e 30 dias.\", \"Compra nos últimos 20 dias = recência de positivação em 20 dias (global).\", \"O bloco 'cliente com rota hoje agendado para o dia seguinte' foi omitido: o contexto não traz sintaxe para rota nem agendamento para o dia seguinte.\", \"Bloco final sem filtro com 'nao agendar' para cobrir o que sobrar.\"], \"perguntas\": [\"Como expressar 'cliente com rota hoje agendado para o dia seguinte'? Não há sintaxe conhecida, e o bloco ficou de fora. Ele deve vir antes dos demais, inclusive dos de não agendar?\", \"Qual o critério exato de 'compra regularmente'? Usei frequência histórica abaixo de 31 dias.\", \"Qual a definição de inativo para a empresa? Usei 90 dias sem compra global.\", \"Prospect inadimplente, bloqueado ou com compra em 20 dias deve ficar sem agenda? Pela ordem atual, sim.\", \"A compra única é com a empresa ou com o vendedor?\", \"A regra vale para quais vendedores/times? Assumi todos os televendas.\", \"Quem comprou entre 21 e 30 dias atrás e tem frequência histórica longa, ou compra única já inativa, fica sem agenda pelo bloco final. É isso mesmo?\"]}",
+ "tokens_entrada": 6797,
+ "tokens_saida": 2454,
+ "tokens_raciocinio": null,
+ "tokens_total": 9251,
+ "segundos": 16.93,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:05:28-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 16.931,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "d25338be776170a1fd3ab0df837abeb98c8e7a59191988634dae26b4feedcbba",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:05:45-03:00",
+ "chave": "323a38ef7e414761451a8d648dd0fbcf09840775f92f68aa51ca0d730fd63a16"
+}

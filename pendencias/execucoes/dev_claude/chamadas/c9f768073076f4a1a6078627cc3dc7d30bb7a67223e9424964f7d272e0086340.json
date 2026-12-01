@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"televendas\\\":\\n    vendedores todostelevendas ativados\\n\\nparametros \\\"Ativos dos ramos 2 e 12\\\":\\n    do time(\\\"televendas\\\")\\n    quando ativos para o vendedor e ramo de atividade igual(\\\"2\\\", \\\"12\\\")\\n    frequencia de 5 dias\\n\\nparametros \\\"Ativos dos ramos 10, 11, 14 e 19\\\":\\n    do time(\\\"televendas\\\")\\n    quando ativos para o vendedor e ramo de atividade igual(\\\"10\\\", \\\"11\\\", \\\"14\\\", \\\"19\\\")\\n    frequencia de 7 dias\\n\\nparametros \\\"Inativos dos ramos 11 e 19\\\":\\n    do time(\\\"televendas\\\")\\n    quando ramo de atividade igual(\\\"11\\\", \\\"19\\\")\\n    frequencia de 10 dias\\n\\nparametros \\\"Demais inativos dos ramos prioritários\\\":\\n    do time(\\\"televendas\\\")\\n    quando ramo de atividade igual(\\\"2\\\", \\\"10\\\", \\\"12\\\", \\\"14\\\")\\n    frequencia de 5 dias\\n\\nparametros \\\"Bloquear ramos que não são prioridade\\\":\\n    do time(\\\"televendas\\\")\\n    nao agendar\", \"premissas\": [\"A descrição não cita o time; assumi o time televendas (todostelevendas ativados).\", \"Ramos prioritários = 2, 10, 11, 12, 14 e 19; os demais ramos são os 'não prioritários'.\", \"'Ativo' = ativos para o vendedor (histórico de compras com o próprio vendedor), como na regra 123.\", \"Os blocos são avaliados em ordem; quem já casou num bloco anterior não entra nos seguintes.\", \"'Inativos restantes a cada 5 dias' foi lido como inativos dos ramos prioritários que sobram (2, 10, 12 e 14).\", \"O bloqueio dos ramos não prioritários é um bloco final sem filtro (nao agendar), pois não há sintaxe de 'ramo diferente de'.\", \"Os códigos de ramo ('2', '12' etc.) foram usados como códigos literais, sem zeros à esquerda nem prefixos.\"], \"perguntas\": [\"Qual time ou carteira recebe esta regra? Assumi televendas.\", \"Quais ramos são 'não prioridade'? Assumi todos que não estão na lista (2, 10, 11, 12, 14, 19). Está correto?\", \"Os inativos de ramos não prioritários também ficam bloqueados, ou entram nos 'inativos restantes' a cada 5 dias?\", \"'Ativo' significa compra com o próprio vendedor ou recência de positivação (ex.: pedido em X dias)? Qual o prazo, se for recência?\", \"Prospects (ciclo de vida) entram em alguma frequência? Hoje caem em 'inativos' dos ramos prioritários ou ficam bloqueados.\", \"Filiais, inadimplentes e CNPJ baixado devem ser bloqueados antes das frequências?\", \"Os ramos 2 e 12 inativos usam 5 dias, e o 10 e o 14 inativos também. Confirma?\"]}",
+ "tokens_entrada": 9324,
+ "tokens_saida": 1919,
+ "tokens_raciocinio": null,
+ "tokens_total": 11243,
+ "segundos": 13.77,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:06:38-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 13.772,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "a294adb07abd89d829211b598ec123ef414ca374c9576f4294e71f1b7f809e5c",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:06:52-03:00",
+ "chave": "c9f768073076f4a1a6078627cc3dc7d30bb7a67223e9424964f7d272e0086340"
+}

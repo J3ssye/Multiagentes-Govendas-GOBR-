@@ -1,0 +1,121 @@
+{
+ "id": "img_maxlub",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 2,
+ "G1_forma_1a": true,
+ "E1_completa_1a": false,
+ "aceita_ao_fim": true,
+ "faltando_1a": [
+  "não agendar inadimplentes (nao agendar inadimplentes)"
+ ],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 1,
+ "premissas": 9,
+ "perguntas": 8,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_160.gobr",
+  "referencias/regra_194.gobr",
+  "referencias/regra_239.gobr"
+ ],
+ "tokens": {
+  "entrada": 15483,
+  "saida": 3954,
+  "chamadas": 2
+ },
+ "segundos": 37.65,
+ "leitura": null,
+ "gobr": "version 1.0\n\n### Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n### Bloqueios\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Não agendar clientes com data da rota na semana\":\n    do time(\"televendas\")\n    quando data da rota na semana\n    nao agendar\n\n### Frequência por perfil\n\nparametros \"Prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 14 dias\n\nparametros \"Ativos (compra de 0 a 60 dias)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 60 dias\n    frequencia de 14 dias\n\nparametros \"Risco de inatividade (60 a 90 dias sem comprar)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n    frequencia de 7 dias\n\nparametros \"Inativos 90 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 120 dias\n    frequencia de 14 dias\n\nparametros \"Inativos 120 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 150 dias\n    frequencia de 21 dias\n\nparametros \"Inativos 150 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 180 dias\n    frequencia de 28 dias\n\n### Regra final\n\nparametros \"Clientes não mapeados nas regras\":\n    do time(\"televendas\")\n    nao agendar\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\n### Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n### Bloqueios\n\nparametros \"Não agendar clientes com data da rota na semana\":\n    do time(\"televendas\")\n    quando data da rota na semana\n    nao agendar\n\n### Frequência por perfil\n\nparametros \"Prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 14 dias\n\nparametros \"Ativos (compra de 0 a 60 dias)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 60 dias\n    frequencia de 14 dias\n\nparametros \"Risco de inatividade (60 a 90 dias sem comprar)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n    frequencia de 7 dias\n\nparametros \"Inativos 90 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 120 dias\n    frequencia de 14 dias\n\nparametros \"Inativos 120 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 150 dias\n    frequencia de 21 dias\n\nparametros \"Inativos 150 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 180 dias\n    frequencia de 28 dias\n\n### Regra final\n\nparametros \"Clientes não mapeados nas regras\":\n    do time(\"televendas\")\n    nao agendar\n",
+   "premissas": [
+    "O time é 'televendas' (todos os televendas ativados), como nas regras 194 e 239.",
+    "O bloqueio de rota na semana vem primeiro, para valer sobre todos os perfis (inclusive prospects).",
+    "Prospects (nunca compraram) vêm antes dos blocos de recência, com frequência de 14 dias.",
+    "Usei recencia de positivacao do vendedor do mesmo grupo (sem 'global'), como na regra 239.",
+    "Interpretei as faixas de inativos como na regra 239: 90 a 120 dias = 14 dias; 120 a 150 dias = 21 dias; 150 a 180 dias = 28 dias.",
+    "Os blocos de recência são excludentes pela ordem: cada cliente fica no primeiro bloco em que se encaixa.",
+    "Incluí um bloco final sem filtro com 'nao agendar' para quem sobrou (por exemplo, sem compra há mais de 180 dias), seguindo a regra 239.",
+    "A regra de 'rota de visita do externo na mesma semana' foi tratada como 'data da rota na semana'.",
+    "Não escrevi bloco para inadimplentes nem para a capacidade de 35 clientes por dia, porque não há sintaxe para isso no contexto e não quis inventar palavras-chave."
+   ],
+   "perguntas": [
+    "Como identificar inadimplentes no GOBR? Não achei filtro para isso no contexto. Existe palavra-chave ou campo para esse status?",
+    "Como configurar a capacidade de 35 clientes por dia? Não há comando para isso nos exemplos. Isso é feito fora do GOBR?",
+    "Clientes sem compra há mais de 180 dias devem ficar sem agendamento (como pus) ou receber uma frequência, por exemplo 28 dias?",
+    "Os clientes com CNPJ baixado na Receita Federal também devem ser bloqueados, como nas regras 194 e 239?",
+    "As faixas de inativos são 90-120, 120-150 e 150-180 dias, como na regra 239? Ou 'de 90 dias' significa outro corte?",
+    "A compra considerada é só com vendedores do mesmo grupo ou com qualquer vendedor da empresa (global)? Quem comprou só com outro grupo cai em inativo.",
+    "Prospects na rota da semana devem ficar sem agendamento, como pus, ou o prospect ignora o bloqueio de rota?",
+    "A frequência de 14 dias vale para prospects e para ativos, que têm a mesma frequência. É isso mesmo?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "450604b879e47c2d3457d8475b7bdfc52b3e53ee6f6564d40ccb30564b2ff14e",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [],
+   "faltando": [
+    "não agendar inadimplentes (nao agendar inadimplentes)"
+   ],
+   "nao_conferiveis": [
+    "capacidade de atendimento de 35 clientes por dia"
+   ],
+   "aceita": false,
+   "para_correcao": [
+    {
+     "codigo": "exigencia_faltando",
+     "linha": null,
+     "texto": "a mensagem pede não agendar inadimplentes (nao agendar inadimplentes)"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "gobr": "version 1.0\n\n### Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n### Bloqueios\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Não agendar clientes com data da rota na semana\":\n    do time(\"televendas\")\n    quando data da rota na semana\n    nao agendar\n\n### Frequência por perfil\n\nparametros \"Prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 14 dias\n\nparametros \"Ativos (compra de 0 a 60 dias)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 60 dias\n    frequencia de 14 dias\n\nparametros \"Risco de inatividade (60 a 90 dias sem comprar)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n    frequencia de 7 dias\n\nparametros \"Inativos 90 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 120 dias\n    frequencia de 14 dias\n\nparametros \"Inativos 120 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 150 dias\n    frequencia de 21 dias\n\nparametros \"Inativos 150 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 180 dias\n    frequencia de 28 dias\n\n### Regra final\n\nparametros \"Clientes não mapeados nas regras\":\n    do time(\"televendas\")\n    nao agendar\n",
+   "premissas": [
+    "Adicionado bloco 'Não agendar inadimplentes' com o filtro 'inadimplentes', como pedido pela validação; o filtro não aparece nos exemplos, então a sintaxe exata deve ser conferida.",
+    "Inadimplentes e clientes com rota na semana ficam nos primeiros blocos. Assim não recebem frequência e as frequências valem só para quem está fora da rota da semana.",
+    "Time 'televendas' = vendedores todostelevendas ativados.",
+    "Faixas de inatividade tratadas como janelas sucessivas: 90 a 120 dias a cada 14 dias, 120 a 150 dias a cada 21 dias e 150 a 180 dias a cada 28 dias.",
+    "Prospect é quem nunca comprou (ciclo de vida prospect) e vem antes dos blocos de recência.",
+    "Mantido o bloco final que não agenda quem sobrou, ou seja, quem está sem compra há mais de 180 dias.",
+    "A capacidade de 35 clientes por dia não tem sintaxe nos exemplos do GOBR e ficou fora do arquivo.",
+    "Não incluí bloco para baixados na Receita Federal, porque a descrição não pede."
+   ],
+   "perguntas": [
+    "Como o limite de 35 clientes por dia deve ser aplicado? Ele provavelmente é configurado fora das regras de parametrização.",
+    "Clientes sem compra há mais de 180 dias não são agendados. É isso mesmo, ou devem seguir os 28 dias do 'Inativo 150 dias'?",
+    "Clientes baixados na Receita Federal também devem ficar sem agendamento?",
+    "Inadimplente é definido por qual critério no sistema? O filtro 'inadimplentes' existe na empresa?",
+    "Clientes com rota na semana ficam sem ligação mesmo que sejam prospects ou estejam no risco de inatividade. Confirma?",
+    "Os blocos 'Ativos' e 'Risco de inatividade' consideram compras com qualquer vendedor ou só do mesmo grupo?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "21601b38a0791e305a64d46e3c1d9795bcfb98b2b09ad90283a2ebf448565f31",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [],
+   "faltando": [],
+   "nao_conferiveis": [
+    "capacidade de atendimento de 35 clientes por dia"
+   ],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

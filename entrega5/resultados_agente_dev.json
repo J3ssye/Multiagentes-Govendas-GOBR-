@@ -1,0 +1,2065 @@
+{
+ "gerado_em": "2026-11-16T21:34:20-03:00",
+ "conjunto": "dev",
+ "regra_sha256": "77c0529959f7a09bf707aa14ba063dde0a979d136b5e42e9570b1f828868a203",
+ "git": {
+  "commitado": true,
+  "commit": "0c681b59acbbb4fed265604b0ebf78f196d96fe1",
+  "data": "2026-11-14T01:55:26-03:00",
+  "erro": null
+ },
+ "modelo": "gemini-3.8-flash",
+ "escolhida": "R4",
+ "config": {
+  "id": "R4",
+  "n": 20,
+  "modelo": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "max_length": 512,
+  "chars": 0,
+  "nome": "R4",
+  "descricao": "híbrido + cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 (N=20, max_length=512)"
+ },
+ "config_sha256": "c6625c44b1654ca2e59753e62d08e66cae84f217b2314a6fb796e3099ca49c05",
+ "medidas": {
+  "M": {
+   "config": {
+    "indice": "manual",
+    "fase1": "vetor",
+    "n": 5,
+    "max_length": 2048,
+    "nome": "manual_vetor_N5_L2048"
+   },
+   "excluida": false,
+   "excluida_por": null,
+   "n_consultas": 15,
+   "metricas": {
+    "n": 15,
+    "hit@1": 0.7333333333333333,
+    "hit@3": 0.9333333333333333,
+    "hit@5": 0.9333333333333333,
+    "hit@10": 1.0,
+    "MRR": 0.8333333333333334
+   },
+   "hit3_frac": "14/15",
+   "mrr_frac": "5/6",
+   "latencia_s": 7.655,
+   "por_consulta": [
+    {
+     "id": "mdev_01",
+     "posicao": 2,
+     "tempos_s": [
+      6.315,
+      6.278
+     ],
+     "min_s": 6.278
+    },
+    {
+     "id": "mdev_02",
+     "posicao": 1,
+     "tempos_s": [
+      3.939,
+      4.031
+     ],
+     "min_s": 3.939
+    },
+    {
+     "id": "mdev_03",
+     "posicao": 1,
+     "tempos_s": [
+      4.979,
+      4.75
+     ],
+     "min_s": 4.75
+    },
+    {
+     "id": "mdev_04",
+     "posicao": 1,
+     "tempos_s": [
+      4.965,
+      4.85
+     ],
+     "min_s": 4.85
+    },
+    {
+     "id": "mdev_05",
+     "posicao": 1,
+     "tempos_s": [
+      7.492,
+      8.653
+     ],
+     "min_s": 7.492
+    },
+    {
+     "id": "mdev_06",
+     "posicao": 3,
+     "tempos_s": [
+      3.11,
+      2.973
+     ],
+     "min_s": 2.973
+    },
+    {
+     "id": "mdev_07",
+     "posicao": 1,
+     "tempos_s": [
+      7.655,
+      7.807
+     ],
+     "min_s": 7.655
+    },
+    {
+     "id": "mdev_08",
+     "posicao": 6,
+     "tempos_s": [
+      5.999,
+      6.175
+     ],
+     "min_s": 5.999
+    },
+    {
+     "id": "mdev_09",
+     "posicao": 2,
+     "tempos_s": [
+      2.862,
+      2.94
+     ],
+     "min_s": 2.862
+    },
+    {
+     "id": "mdev_10",
+     "posicao": 1,
+     "tempos_s": [
+      7.608,
+      7.536
+     ],
+     "min_s": 7.536
+    },
+    {
+     "id": "mdev_11",
+     "posicao": 1,
+     "tempos_s": [
+      6.478,
+      6.513
+     ],
+     "min_s": 6.478
+    },
+    {
+     "id": "mdev_12",
+     "posicao": 1,
+     "tempos_s": [
+      7.675,
+      7.452
+     ],
+     "min_s": 7.452
+    },
+    {
+     "id": "mdev_13",
+     "posicao": 1,
+     "tempos_s": [
+      7.766,
+      7.332
+     ],
+     "min_s": 7.332
+    },
+    {
+     "id": "mdev_14",
+     "posicao": 1,
+     "tempos_s": [
+      7.456,
+      7.333
+     ],
+     "min_s": 7.333
+    },
+    {
+     "id": "mdev_15",
+     "posicao": 1,
+     "tempos_s": [
+      3.011,
+      2.915
+     ],
+     "min_s": 2.915
+    }
+   ],
+   "divergencias": [],
+   "medido_em": "2026-11-16T20:44:29-03:00"
+  },
+  "R0": {
+   "config": {
+    "id": "R0",
+    "n": 0,
+    "modelo": "",
+    "max_length": 0,
+    "chars": 0,
+    "nome": "R0",
+    "descricao": "híbrido, sem reranker"
+   },
+   "excluida": false,
+   "excluida_por": null,
+   "n_consultas": 14,
+   "metricas": {
+    "n": 14,
+    "hit@1": 0.42857142857142855,
+    "hit@3": 0.7142857142857143,
+    "hit@5": 0.8571428571428571,
+    "hit@10": 0.9285714285714286,
+    "MRR": 0.6060966810966811
+   },
+   "hit3_frac": "5/7",
+   "mrr_frac": "16801/27720",
+   "latencia_s": 0.378,
+   "por_consulta": [
+    {
+     "id": "img_infinitto",
+     "posicao": 9,
+     "tempos_s": [
+      0.323,
+      0.273
+     ],
+     "min_s": 0.273
+    },
+    {
+     "id": "img_maxlub",
+     "posicao": 1,
+     "tempos_s": [
+      0.423,
+      0.378
+     ],
+     "min_s": 0.378
+    },
+    {
+     "id": "img_v1vidros",
+     "posicao": 2,
+     "tempos_s": [
+      0.377,
+      0.353
+     ],
+     "min_s": 0.353
+    },
+    {
+     "id": "sint_ramos_12_19",
+     "posicao": 1,
+     "tempos_s": [
+      0.3,
+      0.273
+     ],
+     "min_s": 0.273
+    },
+    {
+     "id": "sint_vendedora_sandra",
+     "posicao": 1,
+     "tempos_s": [
+      0.339,
+      0.296
+     ],
+     "min_s": 0.296
+    },
+    {
+     "id": "sint_prospeccao_50_53",
+     "posicao": 1,
+     "tempos_s": [
+      0.346,
+      0.371
+     ],
+     "min_s": 0.346
+    },
+    {
+     "id": "sint_quinzenal_mensal",
+     "posicao": 11,
+     "tempos_s": [
+      0.301,
+      0.264
+     ],
+     "min_s": 0.264
+    },
+    {
+     "id": "sint_bloqueios_rota_hoje",
+     "posicao": 2,
+     "tempos_s": [
+      0.411,
+      0.306
+     ],
+     "min_s": 0.306
+    },
+    {
+     "id": "sint_bloqueio_30d_prospect_14_ativo_7",
+     "posicao": 1,
+     "tempos_s": [
+      0.291,
+      0.249
+     ],
+     "min_s": 0.249
+    },
+    {
+     "id": "sint_televendas_x_campo",
+     "posicao": 3,
+     "tempos_s": [
+      0.306,
+      0.263
+     ],
+     "min_s": 0.263
+    },
+    {
+     "id": "sint_ramo_e_ciclo_de_vida",
+     "posicao": 2,
+     "tempos_s": [
+      0.414,
+      0.289
+     ],
+     "min_s": 0.289
+    },
+    {
+     "id": "sint_campo_pf_ramo17",
+     "posicao": 4,
+     "tempos_s": [
+      0.296,
+      0.315
+     ],
+     "min_s": 0.296
+    },
+    {
+     "id": "sint_30_dias_sem_choque",
+     "posicao": 1,
+     "tempos_s": [
+      0.286,
+      0.268
+     ],
+     "min_s": 0.268
+    },
+    {
+     "id": "sint_regra_grande_regioes",
+     "posicao": 5,
+     "tempos_s": [
+      0.325,
+      0.298
+     ],
+     "min_s": 0.298
+    }
+   ],
+   "divergencias": [],
+   "medido_em": "2026-11-16T20:44:40-03:00"
+  },
+  "R1": {
+   "config": {
+    "id": "R1",
+    "n": 5,
+    "modelo": "BAAI/bge-reranker-v2-m3",
+    "max_length": 2048,
+    "chars": 1000,
+    "nome": "R1",
+    "descricao": "híbrido + BAAI/bge-reranker-v2-m3 (N=5, texto curto (1000 caracteres))"
+   },
+   "excluida": false,
+   "excluida_por": null,
+   "n_consultas": 14,
+   "metricas": {
+    "n": 14,
+    "hit@1": 0.6428571428571429,
+    "hit@3": 0.7857142857142857,
+    "hit@5": 0.8571428571428571,
+    "hit@10": 0.9285714285714286,
+    "MRR": 0.7227633477633477
+   },
+   "hit3_frac": "11/14",
+   "mrr_frac": "4007/5544",
+   "latencia_s": 8.937,
+   "por_consulta": [
+    {
+     "id": "img_infinitto",
+     "posicao": 9,
+     "tempos_s": [
+      5.073,
+      5.317
+     ],
+     "min_s": 5.073
+    },
+    {
+     "id": "img_maxlub",
+     "posicao": 3,
+     "tempos_s": [
+      7.414,
+      8.987
+     ],
+     "min_s": 7.414
+    },
+    {
+     "id": "img_v1vidros",
+     "posicao": 4,
+     "tempos_s": [
+      7.465,
+      7.205
+     ],
+     "min_s": 7.205
+    },
+    {
+     "id": "sint_ramos_12_19",
+     "posicao": 1,
+     "tempos_s": [
+      6.764,
+      5.899
+     ],
+     "min_s": 5.899
+    },
+    {
+     "id": "sint_vendedora_sandra",
+     "posicao": 1,
+     "tempos_s": [
+      6.016,
+      7.442
+     ],
+     "min_s": 6.016
+    },
+    {
+     "id": "sint_prospeccao_50_53",
+     "posicao": 1,
+     "tempos_s": [
+      8.593,
+      16.386
+     ],
+     "min_s": 8.593
+    },
+    {
+     "id": "sint_quinzenal_mensal",
+     "posicao": 11,
+     "tempos_s": [
+      9.495,
+      8.937
+     ],
+     "min_s": 8.937
+    },
+    {
+     "id": "sint_bloqueios_rota_hoje",
+     "posicao": 1,
+     "tempos_s": [
+      10.496,
+      7.477
+     ],
+     "min_s": 7.477
+    },
+    {
+     "id": "sint_bloqueio_30d_prospect_14_ativo_7",
+     "posicao": 1,
+     "tempos_s": [
+      4.93,
+      5.247
+     ],
+     "min_s": 4.93
+    },
+    {
+     "id": "sint_televendas_x_campo",
+     "posicao": 1,
+     "tempos_s": [
+      7.169,
+      5.964
+     ],
+     "min_s": 5.964
+    },
+    {
+     "id": "sint_ramo_e_ciclo_de_vida",
+     "posicao": 1,
+     "tempos_s": [
+      5.943,
+      5.887
+     ],
+     "min_s": 5.887
+    },
+    {
+     "id": "sint_campo_pf_ramo17",
+     "posicao": 1,
+     "tempos_s": [
+      5.31,
+      5.524
+     ],
+     "min_s": 5.31
+    },
+    {
+     "id": "sint_30_dias_sem_choque",
+     "posicao": 3,
+     "tempos_s": [
+      5.078,
+      5.115
+     ],
+     "min_s": 5.078
+    },
+    {
+     "id": "sint_regra_grande_regioes",
+     "posicao": 1,
+     "tempos_s": [
+      5.895,
+      5.434
+     ],
+     "min_s": 5.434
+    }
+   ],
+   "divergencias": [],
+   "medido_em": "2026-11-16T20:47:58-03:00"
+  },
+  "R2": {
+   "config": {
+    "id": "R2",
+    "n": 10,
+    "modelo": "BAAI/bge-reranker-v2-m3",
+    "max_length": 2048,
+    "chars": 1000,
+    "nome": "R2",
+    "descricao": "híbrido + BAAI/bge-reranker-v2-m3 (N=10, texto curto (1000 caracteres))"
+   },
+   "excluida": true,
+   "excluida_por": {
+    "consulta": "sint_televendas_x_campo",
+    "tempos_s": [
+     14.104,
+     14.413
+    ],
+    "limite_s": 12.345
+   },
+   "n_consultas": 14,
+   "consultas_medidas": 9,
+   "divergencias": [],
+   "medido_em": "2026-11-16T20:51:46-03:00"
+  },
+  "R3": {
+   "config": {
+    "id": "R3",
+    "n": 10,
+    "modelo": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "max_length": 512,
+    "chars": 0,
+    "nome": "R3",
+    "descricao": "híbrido + cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 (N=10, max_length=512)"
+   },
+   "excluida": false,
+   "excluida_por": null,
+   "n_consultas": 14,
+   "metricas": {
+    "n": 14,
+    "hit@1": 0.7142857142857143,
+    "hit@3": 0.7857142857142857,
+    "hit@5": 0.9285714285714286,
+    "hit@10": 0.9285714285714286,
+    "MRR": 0.7886363636363637
+   },
+   "hit3_frac": "11/14",
+   "mrr_frac": "347/440",
+   "latencia_s": 1.824,
+   "por_consulta": [
+    {
+     "id": "img_infinitto",
+     "posicao": 1,
+     "tempos_s": [
+      1.531,
+      1.404
+     ],
+     "min_s": 1.404
+    },
+    {
+     "id": "img_maxlub",
+     "posicao": 5,
+     "tempos_s": [
+      1.735,
+      1.736
+     ],
+     "min_s": 1.735
+    },
+    {
+     "id": "img_v1vidros",
+     "posicao": 4,
+     "tempos_s": [
+      1.578,
+      1.705
+     ],
+     "min_s": 1.578
+    },
+    {
+     "id": "sint_ramos_12_19",
+     "posicao": 1,
+     "tempos_s": [
+      1.447,
+      1.48
+     ],
+     "min_s": 1.447
+    },
+    {
+     "id": "sint_vendedora_sandra",
+     "posicao": 1,
+     "tempos_s": [
+      1.347,
+      1.414
+     ],
+     "min_s": 1.347
+    },
+    {
+     "id": "sint_prospeccao_50_53",
+     "posicao": 1,
+     "tempos_s": [
+      1.631,
+      1.433
+     ],
+     "min_s": 1.433
+    },
+    {
+     "id": "sint_quinzenal_mensal",
+     "posicao": 11,
+     "tempos_s": [
+      1.524,
+      1.543
+     ],
+     "min_s": 1.524
+    },
+    {
+     "id": "sint_bloqueios_rota_hoje",
+     "posicao": 1,
+     "tempos_s": [
+      1.83,
+      1.824
+     ],
+     "min_s": 1.824
+    },
+    {
+     "id": "sint_bloqueio_30d_prospect_14_ativo_7",
+     "posicao": 1,
+     "tempos_s": [
+      1.5,
+      1.448
+     ],
+     "min_s": 1.448
+    },
+    {
+     "id": "sint_televendas_x_campo",
+     "posicao": 1,
+     "tempos_s": [
+      1.822,
+      1.641
+     ],
+     "min_s": 1.641
+    },
+    {
+     "id": "sint_ramo_e_ciclo_de_vida",
+     "posicao": 1,
+     "tempos_s": [
+      1.656,
+      1.566
+     ],
+     "min_s": 1.566
+    },
+    {
+     "id": "sint_campo_pf_ramo17",
+     "posicao": 1,
+     "tempos_s": [
+      1.692,
+      1.673
+     ],
+     "min_s": 1.673
+    },
+    {
+     "id": "sint_30_dias_sem_choque",
+     "posicao": 2,
+     "tempos_s": [
+      1.767,
+      1.63
+     ],
+     "min_s": 1.63
+    },
+    {
+     "id": "sint_regra_grande_regioes",
+     "posicao": 1,
+     "tempos_s": [
+      1.784,
+      1.74
+     ],
+     "min_s": 1.74
+    }
+   ],
+   "divergencias": [],
+   "medido_em": "2026-11-16T20:53:55-03:00"
+  },
+  "R4": {
+   "config": {
+    "id": "R4",
+    "n": 20,
+    "modelo": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "max_length": 512,
+    "chars": 0,
+    "nome": "R4",
+    "descricao": "híbrido + cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 (N=20, max_length=512)"
+   },
+   "excluida": false,
+   "excluida_por": null,
+   "n_consultas": 14,
+   "metricas": {
+    "n": 14,
+    "hit@1": 0.7857142857142857,
+    "hit@3": 0.8571428571428571,
+    "hit@5": 0.9285714285714286,
+    "hit@10": 1.0,
+    "MRR": 0.8446428571428571
+   },
+   "hit3_frac": "6/7",
+   "mrr_frac": "473/560",
+   "latencia_s": 3.551,
+   "por_consulta": [
+    {
+     "id": "img_infinitto",
+     "posicao": 1,
+     "tempos_s": [
+      2.811,
+      2.871
+     ],
+     "min_s": 2.811
+    },
+    {
+     "id": "img_maxlub",
+     "posicao": 5,
+     "tempos_s": [
+      3.054,
+      2.972
+     ],
+     "min_s": 2.972
+    },
+    {
+     "id": "img_v1vidros",
+     "posicao": 8,
+     "tempos_s": [
+      2.685,
+      2.687
+     ],
+     "min_s": 2.685
+    },
+    {
+     "id": "sint_ramos_12_19",
+     "posicao": 1,
+     "tempos_s": [
+      2.547,
+      2.636
+     ],
+     "min_s": 2.547
+    },
+    {
+     "id": "sint_vendedora_sandra",
+     "posicao": 1,
+     "tempos_s": [
+      2.552,
+      2.432
+     ],
+     "min_s": 2.432
+    },
+    {
+     "id": "sint_prospeccao_50_53",
+     "posicao": 1,
+     "tempos_s": [
+      2.823,
+      2.888
+     ],
+     "min_s": 2.823
+    },
+    {
+     "id": "sint_quinzenal_mensal",
+     "posicao": 1,
+     "tempos_s": [
+      3.025,
+      3.168
+     ],
+     "min_s": 3.025
+    },
+    {
+     "id": "sint_bloqueios_rota_hoje",
+     "posicao": 1,
+     "tempos_s": [
+      3.551,
+      3.6
+     ],
+     "min_s": 3.551
+    },
+    {
+     "id": "sint_bloqueio_30d_prospect_14_ativo_7",
+     "posicao": 1,
+     "tempos_s": [
+      3.09,
+      2.993
+     ],
+     "min_s": 2.993
+    },
+    {
+     "id": "sint_televendas_x_campo",
+     "posicao": 1,
+     "tempos_s": [
+      3.321,
+      3.188
+     ],
+     "min_s": 3.188
+    },
+    {
+     "id": "sint_ramo_e_ciclo_de_vida",
+     "posicao": 1,
+     "tempos_s": [
+      3.106,
+      3.454
+     ],
+     "min_s": 3.106
+    },
+    {
+     "id": "sint_campo_pf_ramo17",
+     "posicao": 1,
+     "tempos_s": [
+      3.129,
+      3.119
+     ],
+     "min_s": 3.119
+    },
+    {
+     "id": "sint_30_dias_sem_choque",
+     "posicao": 2,
+     "tempos_s": [
+      3.277,
+      3.432
+     ],
+     "min_s": 3.277
+    },
+    {
+     "id": "sint_regra_grande_regioes",
+     "posicao": 1,
+     "tempos_s": [
+      3.3,
+      3.461
+     ],
+     "min_s": 3.3
+    }
+   ],
+   "divergencias": [],
+   "medido_em": "2026-11-16T20:55:21-03:00"
+  }
+ },
+ "situacao": {
+  "R0": "linha de base",
+  "R1": "supera R0",
+  "R2": "excluída por latência",
+  "R3": "supera R0",
+  "R4": "supera R0"
+ },
+ "decidido_por": "maior hit@3",
+ "roteamento": {
+  "n": 44,
+  "acertos": 40,
+  "acertos_desfecho": 42,
+  "por_origem": {
+   "entrega2": {
+    "n": 14,
+    "acertos": 14,
+    "acertos_desfecho": 14
+   },
+   "entrega3": {
+    "n": 15,
+    "acertos": 15,
+    "acertos_desfecho": 15
+   },
+   "entrega5": {
+    "n": 15,
+    "acertos": 11,
+    "acertos_desfecho": 13
+   }
+  },
+  "confusao": {
+   "ambos->ambos": 3,
+   "manual->ambos": 1,
+   "manual->manual": 15,
+   "nenhum->manual": 1,
+   "nenhum->nenhum": 5,
+   "regras->ambos": 2,
+   "regras->regras": 17
+  },
+  "manual_sem_precisar": 3,
+  "erros": [
+   {
+    "id": "rdev_06",
+    "origem": "entrega5",
+    "esperada": "nenhum",
+    "obtida": "manual",
+    "acerto": false,
+    "acerto_desfecho": false
+   },
+   {
+    "id": "rdev_12",
+    "origem": "entrega5",
+    "esperada": "regras",
+    "obtida": "ambos",
+    "acerto": false,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "rdev_13",
+    "origem": "entrega5",
+    "esperada": "regras",
+    "obtida": "ambos",
+    "acerto": false,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "rdev_15",
+    "origem": "entrega5",
+    "esperada": "manual",
+    "obtida": "ambos",
+    "acerto": false,
+    "acerto_desfecho": false
+   }
+  ],
+  "itens": [
+   {
+    "id": "img_infinitto",
+    "origem": "entrega2",
+    "esperada": "regras",
+    "obtida": "regras",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "img_maxlub",
+    "origem": "entrega2",
+    "esperada": "regras",
+    "obtida": "regras",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "img_v1vidros",
+    "origem": "entrega2",
+    "esperada": "regras",
+    "obtida": "regras",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "sint_ramos_12_19",
+    "origem": "entrega2",
+    "esperada": "regras",
+    "obtida": "regras",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "sint_vendedora_sandra",
+    "origem": "entrega2",
+    "esperada": "regras",
+    "obtida": "regras",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "sint_prospeccao_50_53",
+    "origem": "entrega2",
+    "esperada": "regras",
+    "obtida": "regras",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "sint_quinzenal_mensal",
+    "origem": "entrega2",
+    "esperada": "regras",
+    "obtida": "regras",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "sint_bloqueios_rota_hoje",
+    "origem": "entrega2",
+    "esperada": "regras",
+    "obtida": "regras",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "sint_bloqueio_30d_prospect_14_ativo_7",
+    "origem": "entrega2",
+    "esperada": "regras",
+    "obtida": "regras",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "sint_televendas_x_campo",
+    "origem": "entrega2",
+    "esperada": "regras",
+    "obtida": "regras",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "sint_ramo_e_ciclo_de_vida",
+    "origem": "entrega2",
+    "esperada": "regras",
+    "obtida": "regras",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "sint_campo_pf_ramo17",
+    "origem": "entrega2",
+    "esperada": "regras",
+    "obtida": "regras",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "sint_30_dias_sem_choque",
+    "origem": "entrega2",
+    "esperada": "regras",
+    "obtida": "regras",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "sint_regra_grande_regioes",
+    "origem": "entrega2",
+    "esperada": "regras",
+    "obtida": "regras",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "mdev_01",
+    "origem": "entrega3",
+    "esperada": "manual",
+    "obtida": "manual",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "mdev_02",
+    "origem": "entrega3",
+    "esperada": "manual",
+    "obtida": "manual",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "mdev_03",
+    "origem": "entrega3",
+    "esperada": "manual",
+    "obtida": "manual",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "mdev_04",
+    "origem": "entrega3",
+    "esperada": "manual",
+    "obtida": "manual",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "mdev_05",
+    "origem": "entrega3",
+    "esperada": "manual",
+    "obtida": "manual",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "mdev_06",
+    "origem": "entrega3",
+    "esperada": "manual",
+    "obtida": "manual",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "mdev_07",
+    "origem": "entrega3",
+    "esperada": "manual",
+    "obtida": "manual",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "mdev_08",
+    "origem": "entrega3",
+    "esperada": "manual",
+    "obtida": "manual",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "mdev_09",
+    "origem": "entrega3",
+    "esperada": "manual",
+    "obtida": "manual",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "mdev_10",
+    "origem": "entrega3",
+    "esperada": "manual",
+    "obtida": "manual",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "mdev_11",
+    "origem": "entrega3",
+    "esperada": "manual",
+    "obtida": "manual",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "mdev_12",
+    "origem": "entrega3",
+    "esperada": "manual",
+    "obtida": "manual",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "mdev_13",
+    "origem": "entrega3",
+    "esperada": "manual",
+    "obtida": "manual",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "mdev_14",
+    "origem": "entrega3",
+    "esperada": "manual",
+    "obtida": "manual",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "mdev_15",
+    "origem": "entrega3",
+    "esperada": "manual",
+    "obtida": "manual",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "rdev_01",
+    "origem": "entrega5",
+    "esperada": "nenhum",
+    "obtida": "nenhum",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "rdev_02",
+    "origem": "entrega5",
+    "esperada": "nenhum",
+    "obtida": "nenhum",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "rdev_03",
+    "origem": "entrega5",
+    "esperada": "nenhum",
+    "obtida": "nenhum",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "rdev_04",
+    "origem": "entrega5",
+    "esperada": "nenhum",
+    "obtida": "nenhum",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "rdev_05",
+    "origem": "entrega5",
+    "esperada": "nenhum",
+    "obtida": "nenhum",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "rdev_06",
+    "origem": "entrega5",
+    "esperada": "nenhum",
+    "obtida": "manual",
+    "acerto": false,
+    "acerto_desfecho": false
+   },
+   {
+    "id": "rdev_07",
+    "origem": "entrega5",
+    "esperada": "ambos",
+    "obtida": "ambos",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "rdev_08",
+    "origem": "entrega5",
+    "esperada": "ambos",
+    "obtida": "ambos",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "rdev_09",
+    "origem": "entrega5",
+    "esperada": "regras",
+    "obtida": "regras",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "rdev_10",
+    "origem": "entrega5",
+    "esperada": "ambos",
+    "obtida": "ambos",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "rdev_11",
+    "origem": "entrega5",
+    "esperada": "regras",
+    "obtida": "regras",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "rdev_12",
+    "origem": "entrega5",
+    "esperada": "regras",
+    "obtida": "ambos",
+    "acerto": false,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "rdev_13",
+    "origem": "entrega5",
+    "esperada": "regras",
+    "obtida": "ambos",
+    "acerto": false,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "rdev_14",
+    "origem": "entrega5",
+    "esperada": "regras",
+    "obtida": "regras",
+    "acerto": true,
+    "acerto_desfecho": true
+   },
+   {
+    "id": "rdev_15",
+    "origem": "entrega5",
+    "esperada": "manual",
+    "obtida": "ambos",
+    "acerto": false,
+    "acerto_desfecho": false
+   }
+  ]
+ },
+ "geracao": {
+  "n": 14,
+  "erro_infra": 13,
+  "denominador": 1,
+  "G1_aceita_na_1a": 1,
+  "G2_aceita_ao_fim": 1,
+  "G3_tentativas": {
+   "1": 1
+  },
+  "G4_retentativas_com_manual": 0,
+  "G5_tokens": {
+   "entrada": {
+    "mediana": 4280,
+    "maximo": 4280,
+    "n": 1,
+    "total": 4280
+   },
+   "saida": {
+    "mediana": 575,
+    "maximo": 575,
+    "n": 1,
+    "total": 575
+   },
+   "raciocinio": {
+    "mediana": 4575,
+    "maximo": 4575,
+    "n": 1,
+    "total": 4575
+   },
+   "total": {
+    "mediana": 9430,
+    "maximo": 9430,
+    "n": 1,
+    "total": 9430
+   },
+   "chamadas": {
+    "mediana": 1,
+    "maximo": 1,
+    "n": 1,
+    "total": 1
+   }
+  },
+  "G6_tempos_s": {
+   "busca": {
+    "mediana": 3.619,
+    "maximo": 3.619,
+    "n": 1
+   },
+   "buscar_regras": {
+    "mediana": 3.619,
+    "maximo": 3.619,
+    "n": 1
+   },
+   "gerar": {
+    "mediana": 215.757,
+    "maximo": 215.757,
+    "n": 1
+   },
+   "montar_contexto": {
+    "mediana": 0.01,
+    "maximo": 0.01,
+    "n": 1
+   },
+   "rotear": {
+    "mediana": 0.0,
+    "maximo": 0.0,
+    "n": 1
+   },
+   "turno": {
+    "mediana": 219.388,
+    "maximo": 219.388,
+    "n": 1
+   },
+   "validar": {
+    "mediana": 0.002,
+    "maximo": 0.002,
+    "n": 1
+   }
+  },
+  "G7_busca_regras_acima_do_teto": 0,
+  "G8_estrutura": {
+   "comparadas": 1,
+   "mesmo_n_blocos": 0,
+   "mesmos_tipos_de_acao": 1,
+   "mesmas_frequencias": 1
+  },
+  "G9_pontos_de_atencao": {
+   "respostas_com_gobr": 1,
+   "com_premissa_ou_pergunta": 1,
+   "premissas": {
+    "mediana": 3,
+    "maximo": 3,
+    "n": 1
+   },
+   "perguntas": {
+    "mediana": 3,
+    "maximo": 3,
+    "n": 1
+   },
+   "avisos": {
+    "mediana": 0,
+    "maximo": 0,
+    "n": 1
+   }
+  },
+  "status": {
+   "aceita": 1,
+   "erro_infra": 13
+  },
+  "rotas": {
+   "regras": 14
+  }
+ },
+ "itens_geracao": [
+  {
+   "id": "img_infinitto",
+   "rota": "regras",
+   "status": "erro_infra",
+   "erro": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+   "n_tentativas": 0,
+   "aceita_na_1a": false,
+   "aceita_ao_fim": false,
+   "retentativa_consultou_manual": false,
+   "consulta_manual": null,
+   "tokens": {
+    "entrada": 0,
+    "saida": 0,
+    "raciocinio": 0,
+    "total": 0,
+    "chamadas": 0
+   },
+   "tempos_s": {
+    "rotear": 0.0,
+    "buscar_regras": 2.751,
+    "montar_contexto": 0.007,
+    "gerar": 610.666,
+    "busca": 2.751,
+    "turno": 613.424
+   },
+   "regras": [
+    {
+     "regra_id": "exemplos/RegraMaxlub.gobr",
+     "nota": 8.922683715820312
+    },
+    {
+     "regra_id": "referencias/regra_149.gobr",
+     "nota": 8.858098983764648
+    },
+    {
+     "regra_id": "referencias/regra_224.gobr",
+     "nota": 8.770203590393066
+    }
+   ],
+   "manual": [],
+   "g8": null,
+   "g9": null,
+   "tentativas": []
+  },
+  {
+   "id": "img_maxlub",
+   "rota": "regras",
+   "status": "aceita",
+   "erro": null,
+   "n_tentativas": 1,
+   "aceita_na_1a": true,
+   "aceita_ao_fim": true,
+   "retentativa_consultou_manual": false,
+   "consulta_manual": null,
+   "tokens": {
+    "entrada": 4280,
+    "saida": 575,
+    "raciocinio": 4575,
+    "total": 9430,
+    "chamadas": 1
+   },
+   "tempos_s": {
+    "rotear": 0.0,
+    "buscar_regras": 3.619,
+    "montar_contexto": 0.01,
+    "gerar": 215.757,
+    "validar": 0.002,
+    "busca": 3.619,
+    "turno": 219.388
+   },
+   "regras": [
+    {
+     "regra_id": "referencias/regra_160.gobr",
+     "nota": 7.454185485839844
+    },
+    {
+     "regra_id": "referencias/regra_194.gobr",
+     "nota": 6.049581050872803
+    },
+    {
+     "regra_id": "referencias/regra_239.gobr",
+     "nota": 5.981627941131592
+    }
+   ],
+   "manual": [],
+   "g8": {
+    "mesmo_n_blocos": false,
+    "mesmos_tipos_de_acao": true,
+    "mesmas_frequencias": true,
+    "gerada": {
+     "blocos_parametros": 8,
+     "tipos_de_acao": [
+      "frequencia",
+      "nao_agendar"
+     ],
+     "frequencias": [
+      7,
+      14,
+      21,
+      28
+     ]
+    },
+    "referencia": {
+     "blocos_parametros": 10,
+     "tipos_de_acao": [
+      "frequencia",
+      "nao_agendar"
+     ],
+     "frequencias": [
+      7,
+      14,
+      21,
+      28
+     ]
+    }
+   },
+   "g9": {
+    "premissas": 3,
+    "perguntas": 3,
+    "avisos": 0
+   },
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Não agendar clientes com data da rota na semana\":\n    do time(\"televendas\")\n    quando data da rota na semana\n    nao agendar\n\nparametros \"Prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 14 dias\n\nparametros \"Ativos\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 60 dias\n    frequencia de 14 dias\n\nparametros \"Risco de inatividade\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n    frequencia de 7 dias\n\nparametros \"Inativos 90 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 120 dias\n    frequencia de 14 dias\n\nparametros \"Inativos 120 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 150 dias\n    frequencia de 21 dias\n\nparametros \"Inativos 150 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 180 dias\n    frequencia de 28 dias\n\nparametros \"Clientes não mapeados\":\n    do time(\"televendas\")\n    nao agendar\n",
+     "premissas": [
+      "Definido o time 'televendas' com vendedores todostelevendas ativados.",
+      "Prospects avaliados antes das faixas de inatividade utilizando o ciclo de vida prospect.",
+      "Clientes sem compras há mais de 180 dias caem no bloco final e não são agendados."
+     ],
+     "perguntas": [
+      "Como parametrizar o bloqueio de clientes inadimplentes, visto que a sintaxe correspondente não consta no contexto?",
+      "Como configurar a capacidade de 35 clientes por dia, já que não há parâmetro de capacidade disponível no contexto?",
+      "Clientes sem compras há mais de 180 dias devem de fato ficar sem agendamento?"
+     ],
+     "saida_valida": true,
+     "recusas": [],
+     "avisos": [],
+     "aceita": true,
+     "consultou_manual": false,
+     "tokens": {
+      "tokens_entrada": 4280,
+      "tokens_saida": 575,
+      "tokens_raciocinio": 4575,
+      "tokens_total": 9430
+     },
+     "segundos": 215.76,
+     "resumo": {
+      "blocos_parametros": 8,
+      "tipos_de_acao": [
+       "frequencia",
+       "nao_agendar"
+      ],
+      "frequencias": [
+       7,
+       14,
+       21,
+       28
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "img_v1vidros",
+   "rota": "regras",
+   "status": "erro_infra",
+   "erro": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+   "n_tentativas": 0,
+   "aceita_na_1a": false,
+   "aceita_ao_fim": false,
+   "retentativa_consultou_manual": false,
+   "consulta_manual": null,
+   "tokens": {
+    "entrada": 0,
+    "saida": 0,
+    "raciocinio": 0,
+    "total": 0,
+    "chamadas": 0
+   },
+   "tempos_s": {
+    "rotear": 0.0,
+    "buscar_regras": 3.137,
+    "montar_contexto": 0.006,
+    "gerar": 21.389,
+    "busca": 3.137,
+    "turno": 24.532
+   },
+   "regras": [
+    {
+     "regra_id": "referencias/regra_192.gobr",
+     "nota": 9.335082054138184
+    },
+    {
+     "regra_id": "exemplos/RegraInfinittoDesign.gobr",
+     "nota": 8.865806579589844
+    },
+    {
+     "regra_id": "referencias/regra_207.gobr",
+     "nota": 8.627034187316895
+    }
+   ],
+   "manual": [],
+   "g8": null,
+   "g9": null,
+   "tentativas": []
+  },
+  {
+   "id": "sint_ramos_12_19",
+   "rota": "regras",
+   "status": "erro_infra",
+   "erro": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+   "n_tentativas": 0,
+   "aceita_na_1a": false,
+   "aceita_ao_fim": false,
+   "retentativa_consultou_manual": false,
+   "consulta_manual": null,
+   "tokens": {
+    "entrada": 0,
+    "saida": 0,
+    "raciocinio": 0,
+    "total": 0,
+    "chamadas": 0
+   },
+   "tempos_s": {
+    "rotear": 0.0,
+    "buscar_regras": 2.511,
+    "montar_contexto": 0.008,
+    "gerar": 34.697,
+    "busca": 2.511,
+    "turno": 37.216
+   },
+   "regras": [
+    {
+     "regra_id": "referencias/regra_059.gobr",
+     "nota": 5.951788425445557
+    },
+    {
+     "regra_id": "referencias/regra_136.gobr",
+     "nota": 5.342245578765869
+    },
+    {
+     "regra_id": "referencias/regra_206.gobr",
+     "nota": 3.83178973197937
+    }
+   ],
+   "manual": [],
+   "g8": null,
+   "g9": null,
+   "tentativas": []
+  },
+  {
+   "id": "sint_vendedora_sandra",
+   "rota": "regras",
+   "status": "erro_infra",
+   "erro": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+   "n_tentativas": 0,
+   "aceita_na_1a": false,
+   "aceita_ao_fim": false,
+   "retentativa_consultou_manual": false,
+   "consulta_manual": null,
+   "tokens": {
+    "entrada": 0,
+    "saida": 0,
+    "raciocinio": 0,
+    "total": 0,
+    "chamadas": 0
+   },
+   "tempos_s": {
+    "rotear": 0.0,
+    "buscar_regras": 2.438,
+    "montar_contexto": 0.006,
+    "gerar": 26.955,
+    "busca": 2.438,
+    "turno": 29.399
+   },
+   "regras": [
+    {
+     "regra_id": "referencias/regra_081.gobr",
+     "nota": -1.3765640258789062
+    },
+    {
+     "regra_id": "referencias/regra_211.gobr",
+     "nota": -2.1036837100982666
+    },
+    {
+     "regra_id": "referencias/regra_062.gobr",
+     "nota": -2.3169686794281006
+    }
+   ],
+   "manual": [],
+   "g8": null,
+   "g9": null,
+   "tentativas": []
+  },
+  {
+   "id": "sint_prospeccao_50_53",
+   "rota": "regras",
+   "status": "erro_infra",
+   "erro": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+   "n_tentativas": 0,
+   "aceita_na_1a": false,
+   "aceita_ao_fim": false,
+   "retentativa_consultou_manual": false,
+   "consulta_manual": null,
+   "tokens": {
+    "entrada": 0,
+    "saida": 0,
+    "raciocinio": 0,
+    "total": 0,
+    "chamadas": 0
+   },
+   "tempos_s": {
+    "rotear": 0.0,
+    "buscar_regras": 2.456,
+    "montar_contexto": 0.006,
+    "gerar": 323.713,
+    "busca": 2.456,
+    "turno": 326.175
+   },
+   "regras": [
+    {
+     "regra_id": "referencias/regra_106.gobr",
+     "nota": 0.15994015336036682
+    },
+    {
+     "regra_id": "referencias/regra_062.gobr",
+     "nota": -0.4302166700363159
+    },
+    {
+     "regra_id": "referencias/regra_087.gobr",
+     "nota": -0.5839839577674866
+    }
+   ],
+   "manual": [],
+   "g8": null,
+   "g9": null,
+   "tentativas": []
+  },
+  {
+   "id": "sint_quinzenal_mensal",
+   "rota": "regras",
+   "status": "erro_infra",
+   "erro": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+   "n_tentativas": 0,
+   "aceita_na_1a": false,
+   "aceita_ao_fim": false,
+   "retentativa_consultou_manual": false,
+   "consulta_manual": null,
+   "tokens": {
+    "entrada": 0,
+    "saida": 0,
+    "raciocinio": 0,
+    "total": 0,
+    "chamadas": 0
+   },
+   "tempos_s": {
+    "rotear": 0.0,
+    "buscar_regras": 2.705,
+    "montar_contexto": 0.008,
+    "gerar": 317.9,
+    "busca": 2.705,
+    "turno": 320.613
+   },
+   "regras": [
+    {
+     "regra_id": "referencias/regra_149.gobr",
+     "nota": 8.078232765197754
+    },
+    {
+     "regra_id": "referencias/regra_143.gobr",
+     "nota": 8.066462516784668
+    },
+    {
+     "regra_id": "referencias/regra_221.gobr",
+     "nota": 7.708146572113037
+    }
+   ],
+   "manual": [],
+   "g8": null,
+   "g9": null,
+   "tentativas": []
+  },
+  {
+   "id": "sint_bloqueios_rota_hoje",
+   "rota": "regras",
+   "status": "erro_infra",
+   "erro": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 7h38m1.41676954s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.8-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '27481s'}]}}",
+   "n_tentativas": 0,
+   "aceita_na_1a": false,
+   "aceita_ao_fim": false,
+   "retentativa_consultou_manual": false,
+   "consulta_manual": null,
+   "tokens": {
+    "entrada": 0,
+    "saida": 0,
+    "raciocinio": 0,
+    "total": 0,
+    "chamadas": 0
+   },
+   "tempos_s": {
+    "rotear": 0.0,
+    "buscar_regras": 3.55,
+    "montar_contexto": 0.008,
+    "gerar": 17.306,
+    "busca": 3.55,
+    "turno": 20.864
+   },
+   "regras": [
+    {
+     "regra_id": "referencias/regra_139.gobr",
+     "nota": 8.166030883789062
+    },
+    {
+     "regra_id": "referencias/regra_155.gobr",
+     "nota": 7.778880596160889
+    },
+    {
+     "regra_id": "referencias/regra_199.gobr",
+     "nota": 7.732263565063477
+    }
+   ],
+   "manual": [],
+   "g8": null,
+   "g9": null,
+   "tentativas": []
+  },
+  {
+   "id": "sint_bloqueio_30d_prospect_14_ativo_7",
+   "rota": "regras",
+   "status": "erro_infra",
+   "erro": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 7h37m51.536205275s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '27471s'}]}}",
+   "n_tentativas": 0,
+   "aceita_na_1a": false,
+   "aceita_ao_fim": false,
+   "retentativa_consultou_manual": false,
+   "consulta_manual": null,
+   "tokens": {
+    "entrada": 0,
+    "saida": 0,
+    "raciocinio": 0,
+    "total": 0,
+    "chamadas": 0
+   },
+   "tempos_s": {
+    "rotear": 0.0,
+    "buscar_regras": 2.527,
+    "montar_contexto": 0.007,
+    "gerar": 7.331,
+    "busca": 2.527,
+    "turno": 9.865
+   },
+   "regras": [
+    {
+     "regra_id": "referencias/regra_076.gobr",
+     "nota": 8.15218448638916
+    },
+    {
+     "regra_id": "referencias/regra_208.gobr",
+     "nota": 7.459072589874268
+    },
+    {
+     "regra_id": "referencias/regra_155.gobr",
+     "nota": 7.299432277679443
+    }
+   ],
+   "manual": [],
+   "g8": null,
+   "g9": null,
+   "tentativas": []
+  },
+  {
+   "id": "sint_televendas_x_campo",
+   "rota": "regras",
+   "status": "erro_infra",
+   "erro": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+   "n_tentativas": 0,
+   "aceita_na_1a": false,
+   "aceita_ao_fim": false,
+   "retentativa_consultou_manual": false,
+   "consulta_manual": null,
+   "tokens": {
+    "entrada": 0,
+    "saida": 0,
+    "raciocinio": 0,
+    "total": 0,
+    "chamadas": 0
+   },
+   "tempos_s": {
+    "rotear": 0.0,
+    "buscar_regras": 2.943,
+    "montar_contexto": 0.005,
+    "gerar": 687.485,
+    "busca": 2.943,
+    "turno": 690.433
+   },
+   "regras": [
+    {
+     "regra_id": "referencias/regra_058.gobr",
+     "nota": 9.294917106628418
+    },
+    {
+     "regra_id": "referencias/regra_048.gobr",
+     "nota": 8.466073036193848
+    },
+    {
+     "regra_id": "referencias/regra_122.gobr",
+     "nota": 8.289031028747559
+    }
+   ],
+   "manual": [],
+   "g8": null,
+   "g9": null,
+   "tentativas": []
+  },
+  {
+   "id": "sint_ramo_e_ciclo_de_vida",
+   "rota": "regras",
+   "status": "erro_infra",
+   "erro": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 7h26m10.706014312s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.8-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '26770s'}]}}",
+   "n_tentativas": 0,
+   "aceita_na_1a": false,
+   "aceita_ao_fim": false,
+   "retentativa_consultou_manual": false,
+   "consulta_manual": null,
+   "tokens": {
+    "entrada": 0,
+    "saida": 0,
+    "raciocinio": 0,
+    "total": 0,
+    "chamadas": 0
+   },
+   "tempos_s": {
+    "rotear": 0.0,
+    "buscar_regras": 3.154,
+    "montar_contexto": 0.025,
+    "gerar": 7.178,
+    "busca": 3.154,
+    "turno": 10.357
+   },
+   "regras": [
+    {
+     "regra_id": "referencias/regra_206.gobr",
+     "nota": 5.335038661956787
+    },
+    {
+     "regra_id": "referencias/regra_246.gobr",
+     "nota": 4.732057094573975
+    },
+    {
+     "regra_id": "referencias/regra_123.gobr",
+     "nota": 4.688297271728516
+    }
+   ],
+   "manual": [],
+   "g8": null,
+   "g9": null,
+   "tentativas": []
+  },
+  {
+   "id": "sint_campo_pf_ramo17",
+   "rota": "regras",
+   "status": "erro_infra",
+   "erro": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 7h25m59.878296247s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '26759s'}]}}",
+   "n_tentativas": 0,
+   "aceita_na_1a": false,
+   "aceita_ao_fim": false,
+   "retentativa_consultou_manual": false,
+   "consulta_manual": null,
+   "tokens": {
+    "entrada": 0,
+    "saida": 0,
+    "raciocinio": 0,
+    "total": 0,
+    "chamadas": 0
+   },
+   "tempos_s": {
+    "rotear": 0.0,
+    "buscar_regras": 2.831,
+    "montar_contexto": 0.009,
+    "gerar": 7.972,
+    "busca": 2.831,
+    "turno": 10.812
+   },
+   "regras": [
+    {
+     "regra_id": "referencias/regra_011.gobr",
+     "nota": 3.223785161972046
+    },
+    {
+     "regra_id": "referencias/regra_106.gobr",
+     "nota": 2.8398337364196777
+    },
+    {
+     "regra_id": "referencias/regra_070.gobr",
+     "nota": 2.827204942703247
+    }
+   ],
+   "manual": [],
+   "g8": null,
+   "g9": null,
+   "tentativas": []
+  },
+  {
+   "id": "sint_30_dias_sem_choque",
+   "rota": "regras",
+   "status": "erro_infra",
+   "erro": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 7h25m49.710317335s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '26749s'}]}}",
+   "n_tentativas": 0,
+   "aceita_na_1a": false,
+   "aceita_ao_fim": false,
+   "retentativa_consultou_manual": false,
+   "consulta_manual": null,
+   "tokens": {
+    "entrada": 0,
+    "saida": 0,
+    "raciocinio": 0,
+    "total": 0,
+    "chamadas": 0
+   },
+   "tempos_s": {
+    "rotear": 0.0,
+    "buscar_regras": 3.155,
+    "montar_contexto": 0.005,
+    "gerar": 6.989,
+    "busca": 3.155,
+    "turno": 10.149
+   },
+   "regras": [
+    {
+     "regra_id": "referencias/regra_022.gobr",
+     "nota": 8.887215614318848
+    },
+    {
+     "regra_id": "referencias/regra_102.gobr",
+     "nota": 8.669421195983887
+    },
+    {
+     "regra_id": "referencias/regra_070.gobr",
+     "nota": 7.809596538543701
+    }
+   ],
+   "manual": [],
+   "g8": null,
+   "g9": null,
+   "tentativas": []
+  },
+  {
+   "id": "sint_regra_grande_regioes",
+   "rota": "regras",
+   "status": "erro_infra",
+   "erro": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 7h25m39.464046108s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.8-flash'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '26739s'}]}}",
+   "n_tentativas": 0,
+   "aceita_na_1a": false,
+   "aceita_ao_fim": false,
+   "retentativa_consultou_manual": false,
+   "consulta_manual": null,
+   "tokens": {
+    "entrada": 0,
+    "saida": 0,
+    "raciocinio": 0,
+    "total": 0,
+    "chamadas": 0
+   },
+   "tempos_s": {
+    "rotear": 0.0,
+    "buscar_regras": 3.009,
+    "montar_contexto": 0.009,
+    "gerar": 7.22,
+    "busca": 3.009,
+    "turno": 10.238
+   },
+   "regras": [
+    {
+     "regra_id": "referencias/regra_246.gobr",
+     "nota": 2.068310022354126
+    },
+    {
+     "regra_id": "referencias/regra_174.gobr",
+     "nota": 0.2526898980140686
+    },
+    {
+     "regra_id": "referencias/regra_173.gobr",
+     "nota": -0.009060144424438477
+    }
+   ],
+   "manual": [],
+   "g8": null,
+   "g9": null,
+   "tentativas": []
+  }
+ ]
+}

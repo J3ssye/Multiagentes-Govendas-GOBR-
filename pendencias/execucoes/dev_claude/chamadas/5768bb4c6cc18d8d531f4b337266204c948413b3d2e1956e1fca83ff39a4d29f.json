@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"sandra\\\":\\n    vendedores porid(\\\"945\\\")\\n\\ntime \\\"empresa toda\\\":\\n    vendedores todos\\n\\ncarteira \\\"empresa toda\\\":\\n    clientes carteirafixa(\\\"empresa toda\\\")\\n\\nparametros \\\"Sandra: semanal em dias uteis\\\":\\n    do time(\\\"sandra\\\")\\n    frequencia semanal()\\n    preferencia nos dias uteis\\n\\nparametros \\\"Demais vendedores: 30 dias para inativos e inadimplentes\\\":\\n    da carteira(\\\"empresa toda\\\")\\n    quando inativos para o vendedor e inadimplentes\\n    frequencia de 30 dias\\n    preferencia nos dias uteis\\n\\nparametros \\\"Demais vendedores: 7 dias para inativos adimplentes\\\":\\n    da carteira(\\\"empresa toda\\\")\\n    quando inativos para o vendedor\\n    frequencia de 7 dias\\n    preferencia nos dias uteis\\n\\nparametros \\\"Demais vendedores: 14 dias para o restante\\\":\\n    da carteira(\\\"empresa toda\\\")\\n    frequencia de 14 dias\\n    preferencia nos dias uteis\", \"premissas\": [\"Sandra tem o time \\\"sandra\\\" com porid(\\\"945\\\"); o bloco dela vem primeiro e captura todos os clientes dela, sem filtro.\", \"Os demais vendedores são avaliados depois, na carteira fixa de toda a empresa; os clientes da Sandra já foram capturados pelo primeiro bloco.\", \"\\\"Sempre em dia útil\\\" vale para todos os blocos (preferencia nos dias uteis).\", \"\\\"Clientes dela\\\" são os clientes que pertencem ao time da Sandra.\", \"\\\"Inativo\\\" e \\\"ativo\\\" são avaliados em relação ao próprio vendedor.\", \"\\\"Inativo adimplente\\\" vem depois de \\\"inativo e inadimplente\\\"; o bloco só com \\\"inativos\\\" pega os adimplentes.\", \"O \\\"restante\\\" (ativos e sem vendas, adimplentes ou não) fica no último bloco, sem filtro, com 14 dias.\", \"\\\"Toda semana\\\" é frequencia semanal().\"], \"perguntas\": [\"Os clientes sem vendas dos demais vendedores devem ficar em 14 dias (restante), ou ter outra regra?\", \"Os ativos inadimplentes devem ser agendados em 14 dias, ou ter tratamento especial?\", \"A Sandra deve ter regra semanal também para clientes inadimplentes ou inativos? Hoje ela atende todos toda semana.\", \"A carteira da Sandra é a carteira fixa dela, ou todos os clientes ligados a ela por qualquer critério?\", \"Os clientes de outros vendedores que não estão em carteira fixa devem entrar na regra de 14 dias?\"]}",
+ "tokens_entrada": 5287,
+ "tokens_saida": 1654,
+ "tokens_raciocinio": null,
+ "tokens_total": 6941,
+ "segundos": 12.97,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:04:37-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 12.973,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "4d2f3bf757bba3fa927d573cc3427de8bcb8be6418f21140e75476a9043dbf11",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:04:50-03:00",
+ "chave": "5768bb4c6cc18d8d531f4b337266204c948413b3d2e1956e1fca83ff39a4d29f"
+}

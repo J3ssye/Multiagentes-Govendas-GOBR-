@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\n## Definição de times\\n\\ntime \\\"televendas\\\":\\n    vendedores todostelevendas ativados\\n\\n## Parâmetros de planejamento\\n\\nparametros \\\"Não agendar clientes baixados na Receita\\\":\\n    do time(\\\"televendas\\\")\\n    quando status na receita federal definido como baixada\\n    nao agendar\\n\\nparametros \\\"Regra 04 - Prospects\\\":\\n    do time(\\\"televendas\\\")\\n    quando no ciclo de vida prospect com a empresa\\n    frequencia de 7 dias\\n\\nparametros \\\"Regra 01 - Clientes Ativos\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao em 30 dias\\n    frequencia de 14 dias\\n\\nparametros \\\"Regra 02 - Risco de Inatividade\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao em 45 dias\\n    frequencia de 7 dias\\n\\nparametros \\\"Regra 03 - Inativos\\\":\\n    do time(\\\"televendas\\\")\\n    frequencia de 14 dias\", \"premissas\": [\"Assumi o time \\\"televendas\\\" (vendedores todostelevendas ativados), como nos exemplos; a descrição não citou o time.\", \"Os blocos são avaliados em ordem e o cliente fica no primeiro em que se enquadra. Por isso o bloco de risco (45 dias) pega só quem comprou entre 30 e 45 dias atrás.\", \"Ordem adotada: baixados na Receita, prospects, ativos, risco de inatividade e inativos.\", \"Os baixados na Receita vêm primeiro, para nenhuma outra regra agendá-los.\", \"O último bloco não tem filtro e atua como regra final. Ele pega quem está sem pedido há mais de 45 dias, com frequência de 14 dias.\", \"Não incluí nenhuma regra para inadimplentes: o contexto não traz sintaxe GOBR para isso e não quis inventar palavras-chave.\", \"Usei \\\"recencia de positivacao\\\" sem \\\"global\\\", ou seja, só a compra com vendedores do mesmo grupo. A descrição não especificou.\"], \"perguntas\": [\"Como identificar inadimplentes autorizados para agendamento? Existe um filtro ou cadastro para isso? Sem ele não consigo escrever essa regra.\", \"Os inadimplentes não autorizados devem ficar sem agendamento (nao agendar)? Ou só os autorizados entram nas regras normais?\", \"Um cliente baixado na Receita que também seja inadimplente autorizado deve ser agendado ou não?\", \"A recência deve considerar compras com qualquer vendedor da empresa (global) ou só com vendedores do mesmo grupo?\", \"Clientes pessoa física (CPF) devem ser agendados normalmente? A descrição não diz nada sobre eles.\", \"O prospect deve ter prioridade sobre as regras de recência? Assumi que sim, e prospects ficam a cada 7 dias.\", \"O limite de 30 dias da Regra 01 e o de 45 dias da Regra 02 incluem o dia exato (30 e 45)? Assumi o comportamento padrão de \\\"em N dias\\\".\"]}",
+ "tokens_entrada": 3929,
+ "tokens_saida": 1434,
+ "tokens_raciocinio": null,
+ "tokens_total": 5363,
+ "segundos": 10.53,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:04:10-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 10.53,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "c4ad7e8379e3247d3c76228cf7c006e149a4482f90c6328f9b839199f0ad9d3b",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:04:21-03:00",
+ "chave": "c57a32478bbeb436cfb22b06e688b19c1c2e438b4e52e806c48e52c85b5653d6"
+}

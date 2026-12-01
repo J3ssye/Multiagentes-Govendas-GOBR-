@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\n## Definição de times\\n\\ntime \\\"televendas\\\":\\n    vendedores todostelevendas ativados\\n\\n## Regras de agendamento\\n\\nparametros \\\"Compra nos últimos 30 dias\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao em 30 dias\\n    frequencia de 14 dias\\n    preferencia nos dias uteis\\n\\nparametros \\\"Sem compra há mais de 30 dias ou nunca comprou\\\":\\n    do time(\\\"televendas\\\")\\n    frequencia de 28 dias\\n    preferencia nos dias uteis\", \"premissas\": [\"Time 'televendas' com vendedores todostelevendas ativados, como nos exemplos.\", \"'Comprou nos últimos 30 dias' foi modelado como recencia de positivacao em 30 dias (compra com o vendedor, não global).\", \"'Segunda a sexta' foi modelado como 'preferencia nos dias uteis' (sem sábado), por analogia com 'dias uteis e no sabado' dos exemplos.\", \"O segundo bloco não tem filtro e funciona como regra final: capta quem não compra há mais de 30 dias e prospects/quem nunca comprou.\", \"A ordem dos blocos é: primeiro quem comprou em 30 dias, depois o restante.\", \"Não foi criado bloco de 'nao agendar'; todos os clientes do time recebem frequência.\"], \"perguntas\": [\"A compra dos últimos 30 dias vale só com o próprio vendedor ou com qualquer vendedor da empresa (recência global)?\", \"Filiais ou clientes bloqueados devem ficar sem agendamento?\", \"A preferência 'segunda a sexta' deve ser rígida (nunca sábado) ou só uma preferência?\", \"Clientes inativos há muito tempo (ex.: mais de 360 dias) também devem ser ligados a cada 28 dias?\"]}",
+ "tokens_entrada": 5240,
+ "tokens_saida": 1044,
+ "tokens_raciocinio": null,
+ "tokens_total": 6284,
+ "segundos": 7.93,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:05:16-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 7.932,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "17ba504e721ae78f093c5d966e675d5fbf8cb0155dc32eb6999abf9012dcea0b",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:05:24-03:00",
+ "chave": "f143e4859c4f7282806c029f7e2a009faccb8af1dc2fda8cbd6075d86c9d2449"
+}

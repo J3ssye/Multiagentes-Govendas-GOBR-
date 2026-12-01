@@ -1,0 +1,1959 @@
+{
+ "conjunto": "teste",
+ "redator": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "gerado_em": "2026-12-01T18:30:55-03:00",
+ "regra_sha256": "33199c3a9199f51d329a988bb53a44734909d85db5c173609972d3f826865c8d",
+ "versao": {
+  "commit": "d008c6f4904397c1bcb14c4327956bfd12f12b42",
+  "arquivos": {
+   "pendencias/comum_v2.py": "2cb2a192aa4bbb6517bea9796d4f159477a11b30c86fc11328bd537af8df2e53",
+   "pendencias/llm.py": "80944e83897bf36ecc8b3ddb3318ccc8ea9cb0af04eed6c6efe95830e2b8b5da",
+   "pendencias/exigencias.py": "e569a2fe1b1a534e393a24cdec73cc3f7864cae663f43d725e80b643a71e7c4b",
+   "pendencias/roteador_v2.py": "16d41e359b3e67f7a79c7d2148e96f4a77750a30f8d114cde8e60458dea61370",
+   "pendencias/memoria_v2.py": null,
+   "pendencias/imagem.py": "0b0563bd0ef5f8d03c82b32f1faaab7aea59457f81306dce4580f615225bd8be",
+   "pendencias/agente_v2.py": "b4b1b8ad6f57049c4b19b680693f5303c1599b48972444045f758e8610d9adb0",
+   "pendencias/avaliar_v2.py": "11e4685397d0d648ffa2f2bc3824baa5c4170c4723c2327f57bcfc0a783db1a5",
+   "pendencias/reranker_diag.py": null,
+   "pendencias/auditar_ponte.py": "3bc2e9cb1599444fc41d5f8751e39ff60a8c7eaff764db1dbdbb7808644c5055",
+   "entrega5/comum_agente.py": "6eb7debffd170125ecaa41e85b98bec4d4e5e60cc782a62afd95a6b2f876b00d",
+   "entrega5/agente.py": "2580c5d0807a1fea84fc39de14fc5696827af9ebab39c8e6e1889cffbcb4c286",
+   "entrega6/memoria.py": "e0233003b4f8367e8a0d67f7f02b2ce2c2b1c55a434bfb19674659963541ad29",
+   "entrega4/comum_fluxo.py": "5f6be266e18bc6ea01caff93470833c673b8d92c91255a19e5ba3bedf71b184a",
+   "entrega1/gobr_parser.py": "bd2d781ddc92b8558c318288ca017b561eb824dc0eea192fc788a7b080006048"
+  }
+ },
+ "geracao": {
+  "n": 20,
+  "concluidos": 20,
+  "pendentes": 0,
+  "com_gobr": 20,
+  "G1_forma_na_1a": 20,
+  "E1_forma_e_exigencias_na_1a": 15,
+  "esquecidas_que_a_E5_aceitaria": 5,
+  "G2_aceita_ao_fim": 19,
+  "nao_validado": 1,
+  "status": {
+   "aceita": 19,
+   "invalida": 1
+  },
+  "tentativas": {
+   "1": 15,
+   "2": 5
+  },
+  "tokens_entrada": 156565,
+  "tokens_saida": 37502,
+  "chamadas": 25,
+  "segundos_mediana": 14.285,
+  "segundos_max": 658.83
+ },
+ "roteamento": {
+  "E5": {
+   "originais": {
+    "n": 55,
+    "rota": 48,
+    "desfecho": 49,
+    "erros": [
+     {
+      "id": "mteste_12",
+      "esperada": "manual",
+      "obtida": "ambos",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "mteste_13",
+      "esperada": "manual",
+      "obtida": "nenhum",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rtest_05",
+      "esperada": "nenhum",
+      "obtida": "manual",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rtest_06",
+      "esperada": "nenhum",
+      "obtida": "regras",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rtest_08",
+      "esperada": "ambos",
+      "obtida": "manual",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rtest_13",
+      "esperada": "regras",
+      "obtida": "ambos",
+      "acerto": false,
+      "acerto_desfecho": true
+     },
+     {
+      "id": "rtest_15",
+      "esperada": "manual",
+      "obtida": "ambos",
+      "acerto": false,
+      "acerto_desfecho": false
+     }
+    ]
+   },
+   "novas": {
+    "n": 20,
+    "rota": 10,
+    "desfecho": 10,
+    "erros": [
+     {
+      "id": "rnov_teste_01",
+      "esperada": "nenhum",
+      "obtida": "manual",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rnov_teste_02",
+      "esperada": "nenhum",
+      "obtida": "manual",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rnov_teste_03",
+      "esperada": "nenhum",
+      "obtida": "regras",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rnov_teste_04",
+      "esperada": "nenhum",
+      "obtida": "regras",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rnov_teste_05",
+      "esperada": "nenhum",
+      "obtida": "regras",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rnov_teste_06",
+      "esperada": "nenhum",
+      "obtida": "manual",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rnov_teste_07",
+      "esperada": "nenhum",
+      "obtida": "manual",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rnov_teste_08",
+      "esperada": "nenhum",
+      "obtida": "regras",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rnov_teste_09",
+      "esperada": "nenhum",
+      "obtida": "regras",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rnov_teste_10",
+      "esperada": "nenhum",
+      "obtida": "ambos",
+      "acerto": false,
+      "acerto_desfecho": false
+     }
+    ]
+   }
+  },
+  "V1": {
+   "originais": {
+    "n": 55,
+    "rota": 48,
+    "desfecho": 49,
+    "erros": [
+     {
+      "id": "mteste_12",
+      "esperada": "manual",
+      "obtida": "ambos",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "mteste_13",
+      "esperada": "manual",
+      "obtida": "nenhum",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rtest_05",
+      "esperada": "nenhum",
+      "obtida": "manual",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rtest_06",
+      "esperada": "nenhum",
+      "obtida": "regras",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rtest_08",
+      "esperada": "ambos",
+      "obtida": "manual",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rtest_13",
+      "esperada": "regras",
+      "obtida": "ambos",
+      "acerto": false,
+      "acerto_desfecho": true
+     },
+     {
+      "id": "rtest_15",
+      "esperada": "manual",
+      "obtida": "ambos",
+      "acerto": false,
+      "acerto_desfecho": false
+     }
+    ]
+   },
+   "novas": {
+    "n": 20,
+    "rota": 18,
+    "desfecho": 18,
+    "erros": [
+     {
+      "id": "rnov_teste_03",
+      "esperada": "nenhum",
+      "obtida": "regras",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rnov_teste_07",
+      "esperada": "nenhum",
+      "obtida": "manual",
+      "acerto": false,
+      "acerto_desfecho": false
+     }
+    ]
+   }
+  }
+ },
+ "itens": [
+  {
+   "id": "teste_022",
+   "rota": "regras",
+   "status": "aceita",
+   "n_tentativas": 1,
+   "G1_forma_1a": true,
+   "E1_completa_1a": true,
+   "aceita_ao_fim": true,
+   "faltando_1a": [],
+   "faltando_fim": [],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 6,
+   "perguntas": 6,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_102.gobr",
+    "referencias/regra_149.gobr",
+    "referencias/regra_116.gobr"
+   ],
+   "tokens": {
+    "entrada": 4502,
+    "saida": 708,
+    "chamadas": 1
+   },
+   "segundos": 10.21,
+   "leitura": null,
+   "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas\n\ntime \"campo\":\n    vendedores todosdecampo\n\nparametros \"Televendas: 14 dias para todos os clientes\":\n    do time(\"televendas\")\n    frequencia de 14 dias\n    preferencia nos dias uteis\n\nparametros \"Campo: nao agendar clientes sem venda\":\n    do time(\"campo\")\n    quando sem venda\n    nao agendar\n\nparametros \"Campo: 14 dias para os demais clientes\":\n    do time(\"campo\")\n    frequencia de 14 dias\n    preferencia nos dias uteis\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas\n\ntime \"campo\":\n    vendedores todosdecampo\n\nparametros \"Televendas: 14 dias para todos os clientes\":\n    do time(\"televendas\")\n    frequencia de 14 dias\n    preferencia nos dias uteis\n\nparametros \"Campo: nao agendar clientes sem venda\":\n    do time(\"campo\")\n    quando sem venda\n    nao agendar\n\nparametros \"Campo: 14 dias para os demais clientes\":\n    do time(\"campo\")\n    frequencia de 14 dias\n    preferencia nos dias uteis\n",
+     "premissas": [
+      "Times definidos com todostelevendas e todosdecampo, como na Regra 102 e na Regra 116.",
+      "'Segunda a sexta' foi modelado como 'preferencia nos dias uteis', como na Regra 102.",
+      "'Nunca comprou' foi modelado com 'quando sem venda', como na Regra 116.",
+      "O bloco de não agendar vem antes do bloco final do campo, que não tem filtro e pega o restante.",
+      "Vendedores do time não foram filtrados por 'ativados'.",
+      "Não foi usado 'sem choque' entre os times, porque a descrição não pede isso."
+     ],
+     "perguntas": [
+      "Clientes sem venda no campo devem ficar sem agendamento, ou devem manter o agendamento que já tinham?",
+      "Clientes que são filiais devem ser agendados ou bloqueados, em ambos os times?",
+      "Só vendedores ativados devem entrar nos times?",
+      "Um cliente atendido pelos dois times deve evitar choque de dias entre eles?",
+      "Em 'segunda a sexta', a preferência por dias úteis basta, ou o agendamento deve ser restrito a esses dias?",
+      "No televendas, clientes que nunca compraram (prospects) também entram nos 14 dias?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "db355b70b7861f217bce978dfed2d40b01911ed7076bc491bb28e2d711604148",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [],
+     "faltando": [],
+     "nao_conferiveis": [],
+     "aceita": true,
+     "para_correcao": []
+    }
+   ]
+  },
+  {
+   "id": "teste_023",
+   "rota": "regras",
+   "status": "aceita",
+   "n_tentativas": 1,
+   "G1_forma_1a": true,
+   "E1_completa_1a": true,
+   "aceita_ao_fim": true,
+   "faltando_1a": [],
+   "faltando_fim": [],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 7,
+   "perguntas": 7,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_101.gobr",
+    "referencias/regra_087.gobr",
+    "referencias/regra_011.gobr"
+   ],
+   "tokens": {
+    "entrada": 6616,
+    "saida": 1820,
+    "chamadas": 1
+   },
+   "segundos": 658.83,
+   "leitura": null,
+   "gobr": "version 1.0\n\ntime \"time televendas GYN\":\n    vendedores porid(\"101\",\"102\")\n\ntime \"time televendas DF\":\n    vendedores porid(\"201\",\"202\")\n\n\n## time televendas GYN\nparametros \"Frequencia de 7 dias para clientes sem venda (televendas GYN)\":\n    do time(\"time televendas GYN\")\n    quando sem venda\n    frequencia de 7 dias\n\nparametros \"Frequencia de 14 dias para os demais clientes (televendas GYN)\":\n    do time(\"time televendas GYN\")\n    frequencia de 14 dias\n\n\n## time televendas DF\nparametros \"Frequencia de 7 dias para clientes sem venda (televendas DF)\":\n    do time(\"time televendas DF\")\n    quando sem venda\n    frequencia de 7 dias\n\nparametros \"Frequencia de 7 dias para clientes adimplentes (televendas DF)\":\n    do time(\"time televendas DF\")\n    quando adimplentes\n    frequencia de 7 dias\n\nparametros \"Frequencia de 14 dias para clientes ativos inadimplentes (televendas DF)\":\n    do time(\"time televendas DF\")\n    quando ativos para o vendedor e inadimplentes\n    frequencia de 14 dias\n\nparametros \"Nao agendar clientes inativos inadimplentes (televendas DF)\":\n    do time(\"time televendas DF\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\ntime \"time televendas GYN\":\n    vendedores porid(\"101\",\"102\")\n\ntime \"time televendas DF\":\n    vendedores porid(\"201\",\"202\")\n\n\n## time televendas GYN\nparametros \"Frequencia de 7 dias para clientes sem venda (televendas GYN)\":\n    do time(\"time televendas GYN\")\n    quando sem venda\n    frequencia de 7 dias\n\nparametros \"Frequencia de 14 dias para os demais clientes (televendas GYN)\":\n    do time(\"time televendas GYN\")\n    frequencia de 14 dias\n\n\n## time televendas DF\nparametros \"Frequencia de 7 dias para clientes sem venda (televendas DF)\":\n    do time(\"time televendas DF\")\n    quando sem venda\n    frequencia de 7 dias\n\nparametros \"Frequencia de 7 dias para clientes adimplentes (televendas DF)\":\n    do time(\"time televendas DF\")\n    quando adimplentes\n    frequencia de 7 dias\n\nparametros \"Frequencia de 14 dias para clientes ativos inadimplentes (televendas DF)\":\n    do time(\"time televendas DF\")\n    quando ativos para o vendedor e inadimplentes\n    frequencia de 14 dias\n\nparametros \"Nao agendar clientes inativos inadimplentes (televendas DF)\":\n    do time(\"time televendas DF\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n",
+     "premissas": [
+      "Os IDs dos vendedores de cada time são fictícios (GYN: 101 e 102; DF: 201 e 202); é preciso trocar pelos reais.",
+      "Não usei um seletor de time por região, porque o contexto não mostra essa sintaxe. Os times são definidos por porid.",
+      "GYN: cliente sem venda vem primeiro (7 dias). O bloco final sem filtro aplica 14 dias a todos os demais.",
+      "DF: a ordem é sem venda, adimplentes, ativos inadimplentes e inativos inadimplentes. Quem nunca comprou fica sempre em 7 dias, seja adimplente ou não.",
+      "Nos adimplentes do DF, entram ativos e inativos, todos a cada 7 dias.",
+      "Não incluí preferência de dias da semana, porque a descrição não fala disso.",
+      "Não criei blocos para o campo DF, porque a descrição não traz regra para ele."
+     ],
+     "perguntas": [
+      "Quais regras valem para o campo DF? A equipe foi citada, mas nenhuma regra foi descrita.",
+      "Quais são os IDs dos vendedores de televendas GYN, televendas DF e campo DF?",
+      "No televendas DF, cliente sem venda é adimplente ou inadimplente? Mantive 7 dias nos dois casos.",
+      "No GYN, os 14 dias valem também para inadimplentes e inativos inadimplentes, ou algum deles não deve ser agendado?",
+      "Os times trabalham com carteira fixa ou com todos os clientes? Usei os clientes do time (fonte time).",
+      "Os clientes ativos e inativos do GYN e do DF são medidos pelo histórico de compras com o próprio vendedor? Assumi que sim.",
+      "Há preferência de dias da semana, como segunda a sexta, para algum time?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "ee235d328f8650fe5b03c161651e4914bee98563812fd062e9089dd899ce2707",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [
+      {
+       "codigo": "sem_regra_final",
+       "texto": "Não há bloco final sem filtro para a fonte time(time televendas DF): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+      }
+     ],
+     "faltando": [],
+     "nao_conferiveis": [],
+     "aceita": true,
+     "para_correcao": []
+    }
+   ]
+  },
+  {
+   "id": "teste_038",
+   "rota": "regras",
+   "status": "aceita",
+   "n_tentativas": 1,
+   "G1_forma_1a": true,
+   "E1_completa_1a": true,
+   "aceita_ao_fim": true,
+   "faltando_1a": [],
+   "faltando_fim": [],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 7,
+   "perguntas": 4,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_082.gobr",
+    "referencias/regra_048.gobr",
+    "referencias/regra_046.gobr"
+   ],
+   "tokens": {
+    "entrada": 4827,
+    "saida": 761,
+    "chamadas": 1
+   },
+   "segundos": 7.87,
+   "leitura": null,
+   "gobr": "version 1.0\n\ntime \"time todos\":\n    vendedores todos\n\ncarteira \"carteira todos\":\n    clientes carteirafixa(\"time todos\")\n\nparametros \"Ativos: 7 dias\":\n    da carteira(\"carteira todos\")\n    quando ativos para o vendedor\n    frequencia de 7 dias\n\nparametros \"Inativos adimplentes: 14 dias\":\n    da carteira(\"carteira todos\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 14 dias\n\nparametros \"Inativos inadimplentes: 30 dias\":\n    da carteira(\"carteira todos\")\n    quando inativos para o vendedor e inadimplentes\n    frequencia de 30 dias\n\nparametros \"Demais clientes (sem vendas): 14 dias\":\n    da carteira(\"carteira todos\")\n    frequencia de 14 dias\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\ntime \"time todos\":\n    vendedores todos\n\ncarteira \"carteira todos\":\n    clientes carteirafixa(\"time todos\")\n\nparametros \"Ativos: 7 dias\":\n    da carteira(\"carteira todos\")\n    quando ativos para o vendedor\n    frequencia de 7 dias\n\nparametros \"Inativos adimplentes: 14 dias\":\n    da carteira(\"carteira todos\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 14 dias\n\nparametros \"Inativos inadimplentes: 30 dias\":\n    da carteira(\"carteira todos\")\n    quando inativos para o vendedor e inadimplentes\n    frequencia de 30 dias\n\nparametros \"Demais clientes (sem vendas): 14 dias\":\n    da carteira(\"carteira todos\")\n    frequencia de 14 dias\n",
+     "premissas": [
+      "Fonte de clientes: carteira fixa de todos os vendedores da empresa.",
+      "Nomes de time e carteira ('time todos', 'carteira todos') escolhidos por mim.",
+      "Ativo e inativo são avaliados em relação ao próprio vendedor.",
+      "Ativos têm 7 dias independentemente de adimplência, como na descrição.",
+      "O último bloco não tem filtro e pega todos os clientes restantes, incluindo quem nunca comprou.",
+      "Sem preferência de dias da semana, pois a descrição não menciona.",
+      "Blocos avaliados na ordem: ativos, inativos adimplentes, inativos inadimplentes, restante."
+     ],
+     "perguntas": [
+      "Ativos inadimplentes devem mesmo ter 7 dias, igual aos ativos adimplentes?",
+      "O restante (14 dias) deve ser só quem nunca comprou (`quando sem vendas`) ou todos os demais, inclusive prospects?",
+      "Quem nunca comprou e tem pendência financeira deve ter outro tratamento, como não agendar?",
+      "Deve haver preferência de dias (por exemplo, dias úteis)?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "4965a360bba7bd2eb201232df1799095dd248d4c362423b932ab31e85057f6c9",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [],
+     "faltando": [],
+     "nao_conferiveis": [],
+     "aceita": true,
+     "para_correcao": []
+    }
+   ]
+  },
+  {
+   "id": "teste_043",
+   "rota": "regras",
+   "status": "aceita",
+   "n_tentativas": 1,
+   "G1_forma_1a": true,
+   "E1_completa_1a": true,
+   "aceita_ao_fim": true,
+   "faltando_1a": [],
+   "faltando_fim": [],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 4,
+   "perguntas": 4,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_029.gobr",
+    "referencias/regra_091.gobr",
+    "referencias/regra_022.gobr"
+   ],
+   "tokens": {
+    "entrada": 4099,
+    "saida": 473,
+    "chamadas": 1
+   },
+   "segundos": 6.06,
+   "leitura": null,
+   "gobr": "version 1.0\n\ntime \"empresa toda\":\n    vendedores todos\n\ncarteira \"empresa toda\":\n    clientes carteirafixa(\"empresa toda\")\n\nparametros \"14 dias para todos os clientes\":\n    da carteira(\"empresa toda\")\n    frequencia de 14 dias\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\ntime \"empresa toda\":\n    vendedores todos\n\ncarteira \"empresa toda\":\n    clientes carteirafixa(\"empresa toda\")\n\nparametros \"14 dias para todos os clientes\":\n    da carteira(\"empresa toda\")\n    frequencia de 14 dias\n",
+     "premissas": [
+      "\"Carteira\" interpretada como carteira fixa de todos os vendedores da empresa.",
+      "Frequência de 14 dias corridos, sem preferência de dias da semana.",
+      "Nomes do time, da carteira e do bloco escolhidos por mim, seguindo o padrão dos exemplos.",
+      "Um único bloco sem filtro, já que não há separação por característica."
+     ],
+     "perguntas": [
+      "Clientes inativos ou inadimplentes também devem ser atendidos a cada 14 dias, ou algum grupo deve ficar fora da agenda?",
+      "Clientes que nunca compraram (sem vendas) entram na frequência de 14 dias?",
+      "Há preferência de dias da semana, como dias úteis?",
+      "Clientes fora da carteira fixa de algum vendedor, como carteira compartilhada ou temporária, devem ser incluídos?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "fea570f384f257ff25276d3d61bbf9b351aafde2420274cf7d142bc485f6f7df",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [],
+     "faltando": [],
+     "nao_conferiveis": [],
+     "aceita": true,
+     "para_correcao": []
+    }
+   ]
+  },
+  {
+   "id": "teste_054",
+   "rota": "regras",
+   "status": "aceita",
+   "n_tentativas": 1,
+   "G1_forma_1a": true,
+   "E1_completa_1a": true,
+   "aceita_ao_fim": true,
+   "faltando_1a": [],
+   "faltando_fim": [],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 5,
+   "perguntas": 5,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_008.gobr",
+    "referencias/regra_122.gobr",
+    "referencias/regra_082.gobr"
+   ],
+   "tokens": {
+    "entrada": 3849,
+    "saida": 904,
+    "chamadas": 1
+   },
+   "segundos": 9.73,
+   "leitura": null,
+   "gobr": "version 1.0\n\ntime \"empresa toda\":\n    vendedores todos\n\ncarteira \"empresa toda\":\n    clientes carteirafixa(\"empresa toda\")\n\nparametros \"Regra Customizavel: 14 dias para clientes sem vendas\":\n    da carteira(\"empresa toda\")\n    quando sem vendas\n    frequencia de 14 dias\n\nparametros \"Regra Customizavel: 30 dias para clientes adimplentes\":\n    da carteira(\"empresa toda\")\n    quando adimplentes\n    frequencia de 30 dias\n\nparametros \"Regra Customizavel: nao agendar inadimplentes\":\n    da carteira(\"empresa toda\")\n    quando inadimplentes\n    nao agendar\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\ntime \"empresa toda\":\n    vendedores todos\n\ncarteira \"empresa toda\":\n    clientes carteirafixa(\"empresa toda\")\n\nparametros \"Regra Customizavel: 14 dias para clientes sem vendas\":\n    da carteira(\"empresa toda\")\n    quando sem vendas\n    frequencia de 14 dias\n\nparametros \"Regra Customizavel: 30 dias para clientes adimplentes\":\n    da carteira(\"empresa toda\")\n    quando adimplentes\n    frequencia de 30 dias\n\nparametros \"Regra Customizavel: nao agendar inadimplentes\":\n    da carteira(\"empresa toda\")\n    quando inadimplentes\n    nao agendar\n",
+     "premissas": [
+      "Todos os vendedores da empresa (vendedores todos), usando a carteira fixa de cada um.",
+      "Bloco de clientes sem vendas vem primeiro, para que quem nunca comprou receba 14 dias e não caia na regra de adimplentes.",
+      "Assumi que 'adimplentes' inclui clientes ativos e inativos, sem distinção de atividade.",
+      "Sem preferência de dias da semana, pois a descrição não menciona.",
+      "Nomes de time, carteira e blocos escolhidos por mim."
+     ],
+     "perguntas": [
+      "Cliente que nunca comprou e está inadimplente: deve ser agendado a cada 14 dias ou não agendado?",
+      "Cliente sem vendas é considerado adimplente? Se não houver pendência financeira, ele fica no bloco de 14 dias.",
+      "Clientes ativos e inativos adimplentes têm mesma frequência de 30 dias mesmo?",
+      "Deseja preferência de dias úteis (segunda a sexta) nos agendamentos?",
+      "Clientes que não se enquadrem em nenhum bloco mantêm a parametrização anterior; é isso mesmo ou deseja um bloco final sem filtro?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "067b59f7a1bc5c10b4c529d9cd61bb12c4fc1e3497228757e1c973515b24b84d",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [
+      {
+       "codigo": "sem_regra_final",
+       "texto": "Não há bloco final sem filtro para a fonte carteira(empresa toda): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+      }
+     ],
+     "faltando": [],
+     "nao_conferiveis": [],
+     "aceita": true,
+     "para_correcao": []
+    }
+   ]
+  },
+  {
+   "id": "teste_061",
+   "rota": "regras",
+   "status": "aceita",
+   "n_tentativas": 1,
+   "G1_forma_1a": true,
+   "E1_completa_1a": true,
+   "aceita_ao_fim": true,
+   "faltando_1a": [],
+   "faltando_fim": [],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 8,
+   "perguntas": 6,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_091.gobr",
+    "referencias/regra_070.gobr",
+    "referencias/regra_011.gobr"
+   ],
+   "tokens": {
+    "entrada": 5959,
+    "saida": 2300,
+    "chamadas": 1
+   },
+   "segundos": 86.53,
+   "leitura": null,
+   "gobr": "version 1.0\n\ntime \"time televendas\":\n    vendedores todostelevendas\n\ntime \"time campo\":\n    vendedores todosdecampo\n\ncarteira \"carteira televendas\":\n    clientes carteirafixa(\"time televendas\")\n\ncarteira \"carteira campo\":\n    clientes carteirafixa(\"time campo\")\n\n####\n## vendedora especifica (14 dias para ativos, inativos e sem venda)\n## ATENCAO: bloco nao gerado, pois o contexto nao mostra como identificar uma vendedora especifica.\n## Quando definido, ele deve vir ANTES dos blocos abaixo, para ter prioridade sobre as regras gerais.\n\n####\n## configuracao televendas\n\nparametros \"Nao agendar clientes inativos inadimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n\nparametros \"Nao agendar clientes sem venda (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando sem venda\n    nao agendar\n\nparametros \"14 dias para clientes ativos (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando ativos para o vendedor\n    frequencia de 14 dias\n\nparametros \"14 dias para clientes inativos adimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 14 dias\n\n####\n## configuracao campo\n\nparametros \"Nao agendar clientes inativos inadimplentes (campo)\":\n    da carteira(\"carteira campo\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n\nparametros \"14 dias para clientes ativos (campo)\":\n    da carteira(\"carteira campo\")\n    quando ativos para o vendedor\n    frequencia de 14 dias\n\nparametros \"14 dias para clientes inativos adimplentes (campo)\":\n    da carteira(\"carteira campo\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 14 dias\n\nparametros \"14 dias para clientes sem venda (campo)\":\n    da carteira(\"carteira campo\")\n    quando sem venda\n    frequencia de 14 dias\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\ntime \"time televendas\":\n    vendedores todostelevendas\n\ntime \"time campo\":\n    vendedores todosdecampo\n\ncarteira \"carteira televendas\":\n    clientes carteirafixa(\"time televendas\")\n\ncarteira \"carteira campo\":\n    clientes carteirafixa(\"time campo\")\n\n####\n## vendedora especifica (14 dias para ativos, inativos e sem venda)\n## ATENCAO: bloco nao gerado, pois o contexto nao mostra como identificar uma vendedora especifica.\n## Quando definido, ele deve vir ANTES dos blocos abaixo, para ter prioridade sobre as regras gerais.\n\n####\n## configuracao televendas\n\nparametros \"Nao agendar clientes inativos inadimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n\nparametros \"Nao agendar clientes sem venda (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando sem venda\n    nao agendar\n\nparametros \"14 dias para clientes ativos (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando ativos para o vendedor\n    frequencia de 14 dias\n\nparametros \"14 dias para clientes inativos adimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 14 dias\n\n####\n## configuracao campo\n\nparametros \"Nao agendar clientes inativos inadimplentes (campo)\":\n    da carteira(\"carteira campo\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n\nparametros \"14 dias para clientes ativos (campo)\":\n    da carteira(\"carteira campo\")\n    quando ativos para o vendedor\n    frequencia de 14 dias\n\nparametros \"14 dias para clientes inativos adimplentes (campo)\":\n    da carteira(\"carteira campo\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 14 dias\n\nparametros \"14 dias para clientes sem venda (campo)\":\n    da carteira(\"carteira campo\")\n    quando sem venda\n    frequencia de 14 dias\n",
+     "premissas": [
+      "O contexto não mostra sintaxe para escolher uma vendedora específica; deixei só um comentário no lugar do bloco dela, sem inventar palavra-chave.",
+      "O bloco da vendedora deve ficar antes dos demais para ter prioridade sobre as regras gerais.",
+      "Usei carteira fixa dos times todostelevendas e todosdecampo, como nos exemplos.",
+      "No campo, interpretei 'o resto' como ativos, inativos adimplentes e sem venda, todos a cada 14 dias.",
+      "No televendas, interpretei 'o restante' como ativos e inativos adimplentes, a cada 14 dias.",
+      "No televendas, 'quem nunca comprou' é o filtro 'sem venda' e não é agendado.",
+      "Sem preferência de dias da semana, pois a descrição não menciona.",
+      "Nomes de times e carteiras foram escolhidos por mim."
+     ],
+     "perguntas": [
+      "Quem é a vendedora específica (nome ou código) e em qual time ela atua: televendas, campo ou ambos?",
+      "A regra de 14 dias da vendedora vale para toda a carteira dela? Ela inclui clientes inativos inadimplentes?",
+      "Os clientes dela são uma carteira fixa própria ou vêm do time? Como identificá-la no GOBR?",
+      "No televendas, clientes ativos inadimplentes têm 14 dias? Assumi que sim, porque só inativos inadimplentes são bloqueados.",
+      "Clientes que não se enquadram em nenhum bloco devem manter a configuração anterior ou receber uma regra padrão?",
+      "Deseja preferência de dias úteis em algum dos blocos?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "4b07f0ee84285fd709e716db76dd7b8eddc99fedafa4512872c27dad5e647a8d",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [
+      {
+       "codigo": "sem_regra_final",
+       "texto": "Não há bloco final sem filtro para a fonte carteira(carteira televendas): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+      },
+      {
+       "codigo": "sem_regra_final",
+       "texto": "Não há bloco final sem filtro para a fonte carteira(carteira campo): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+      }
+     ],
+     "faltando": [],
+     "nao_conferiveis": [],
+     "aceita": true,
+     "para_correcao": []
+    }
+   ]
+  },
+  {
+   "id": "teste_074",
+   "rota": "regras",
+   "status": "aceita",
+   "n_tentativas": 1,
+   "G1_forma_1a": true,
+   "E1_completa_1a": true,
+   "aceita_ao_fim": true,
+   "faltando_1a": [],
+   "faltando_fim": [],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 5,
+   "perguntas": 6,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_113.gobr",
+    "referencias/regra_162.gobr",
+    "referencias/regra_105.gobr"
+   ],
+   "tokens": {
+    "entrada": 4267,
+    "saida": 1074,
+    "chamadas": 1
+   },
+   "segundos": 11.51,
+   "leitura": null,
+   "gobr": "version 1.0\n\ntime \"todos\":\n    vendedores todos\n\nparametros \"45 dias para clientes sem venda\":\n    do time(\"todos\")\n    quando sem venda\n    frequencia de 45 dias\n\nparametros \"21 dias para clientes ativos\":\n    do time(\"todos\")\n    quando ativos para o vendedor\n    frequencia de 21 dias\n\nparametros \"45 dias para clientes inativos\":\n    do time(\"todos\")\n    quando inativos para o vendedor\n    frequencia de 45 dias\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\ntime \"todos\":\n    vendedores todos\n\nparametros \"45 dias para clientes sem venda\":\n    do time(\"todos\")\n    quando sem venda\n    frequencia de 45 dias\n\nparametros \"21 dias para clientes ativos\":\n    do time(\"todos\")\n    quando ativos para o vendedor\n    frequencia de 21 dias\n\nparametros \"45 dias para clientes inativos\":\n    do time(\"todos\")\n    quando inativos para o vendedor\n    frequencia de 45 dias\n",
+     "premissas": [
+      "Time 'todos' com todos os vendedores (não só os ativados); a fonte de clientes é o time, não a carteira fixa.",
+      "Ativo e inativo seguem o conceito 'para o vendedor', como nas regras de exemplo.",
+      "Bloco 'sem venda' vem primeiro para que quem nunca comprou não caia em outro bloco.",
+      "Não há sintaxe conhecida para 'preferência de dias do vendedor'; não coloquei linha de preferência e assumi que o sistema usa a preferência cadastrada do vendedor.",
+      "Inadimplência não foi considerada: todos os clientes recebem frequência independentemente de pendências financeiras."
+     ],
+     "perguntas": [
+      "A preferência do vendedor deve ser respeitada como? Ou prefere fixar 'dias úteis' (segunda a sexta)?",
+      "Os clientes devem vir da carteira fixa de cada vendedor ou do time inteiro?",
+      "Clientes inadimplentes devem ter tratamento diferente, como não agendar ou frequência maior?",
+      "Clientes pessoa física ou sem carteira devem entrar na regra?",
+      "Qual é o critério de ativo e inativo? Vale o histórico de compras com o próprio vendedor, ou a recência de compra na empresa (por exemplo, 90 dias)?",
+      "A regra deve valer para todos os vendedores ou apenas para os ativados?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "9b79a05ebc6bae5ae31c5c8c81a08043f4a2da04cf23a0203f6960b91bc9eeaa",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [
+      {
+       "codigo": "sem_regra_final",
+       "texto": "Não há bloco final sem filtro para a fonte time(todos): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+      }
+     ],
+     "faltando": [],
+     "nao_conferiveis": [],
+     "aceita": true,
+     "para_correcao": []
+    }
+   ]
+  },
+  {
+   "id": "teste_083",
+   "rota": "regras",
+   "status": "aceita",
+   "n_tentativas": 1,
+   "G1_forma_1a": true,
+   "E1_completa_1a": true,
+   "aceita_ao_fim": true,
+   "faltando_1a": [],
+   "faltando_fim": [],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 5,
+   "perguntas": 5,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_001.gobr",
+    "referencias/regra_053.gobr",
+    "referencias/regra_041.gobr"
+   ],
+   "tokens": {
+    "entrada": 4142,
+    "saida": 671,
+    "chamadas": 1
+   },
+   "segundos": 7.11,
+   "leitura": null,
+   "gobr": "version 1.0\n\ntime \"empresa toda\":\n    vendedores todos\n\ncarteira \"empresa toda\":\n    clientes carteirafixa(\"empresa toda\")\n\nparametros \"Frequencia dinamica: inativos\":\n    da carteira(\"empresa toda\")\n    quando inativos para o vendedor\n    frequencia de inativos da empresa\n\nparametros \"Frequencia dinamica: ativos\":\n    da carteira(\"empresa toda\")\n    quando ativos para o vendedor\n    frequencia de ativos da empresa\n\nparametros \"Frequencia dinamica: clientes sem vendas\":\n    da carteira(\"empresa toda\")\n    quando sem venda\n    frequencia de inativos da empresa\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\ntime \"empresa toda\":\n    vendedores todos\n\ncarteira \"empresa toda\":\n    clientes carteirafixa(\"empresa toda\")\n\nparametros \"Frequencia dinamica: inativos\":\n    da carteira(\"empresa toda\")\n    quando inativos para o vendedor\n    frequencia de inativos da empresa\n\nparametros \"Frequencia dinamica: ativos\":\n    da carteira(\"empresa toda\")\n    quando ativos para o vendedor\n    frequencia de ativos da empresa\n\nparametros \"Frequencia dinamica: clientes sem vendas\":\n    da carteira(\"empresa toda\")\n    quando sem venda\n    frequencia de inativos da empresa\n",
+     "premissas": [
+      "Aplicado à carteira fixa de todos os vendedores da empresa (time 'empresa toda').",
+      "Atividade (ativo/inativo) calculada pelo histórico de compras com o próprio vendedor.",
+      "Clientes que nunca compraram usam a frequência média dos inativos da empresa, como nas regras de exemplo.",
+      "Ordem dos blocos: inativos, ativos, sem vendas.",
+      "Preferência de dias do vendedor não foi incluída, pois a descrição não a menciona."
+     ],
+     "perguntas": [
+      "Clientes sem vendas devem usar a média dos inativos ou outra frequência?",
+      "Os vendedores de televendas entram nesta regra ou devem ter regra própria?",
+      "Deve-se manter a preferência de dias do vendedor?",
+      "Clientes que não se enquadrarem em nenhum bloco mantêm a configuração anterior. Isso é aceitável ou é necessário um bloco final?",
+      "Clientes inadimplentes devem ter tratamento diferente (por exemplo, não agendar)?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "138dc9a1226a0dd2fc904083997e6ec013f35a80af341aae3f963d542f9d5f16",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [
+      {
+       "codigo": "sem_regra_final",
+       "texto": "Não há bloco final sem filtro para a fonte carteira(empresa toda): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+      }
+     ],
+     "faltando": [],
+     "nao_conferiveis": [],
+     "aceita": true,
+     "para_correcao": []
+    }
+   ]
+  },
+  {
+   "id": "teste_099",
+   "rota": "regras",
+   "status": "aceita",
+   "n_tentativas": 1,
+   "G1_forma_1a": true,
+   "E1_completa_1a": true,
+   "aceita_ao_fim": true,
+   "faltando_1a": [],
+   "faltando_fim": [],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 7,
+   "perguntas": 5,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_048.gobr",
+    "referencias/regra_075.gobr",
+    "referencias/regra_091.gobr"
+   ],
+   "tokens": {
+    "entrada": 5647,
+    "saida": 1645,
+    "chamadas": 1
+   },
+   "segundos": 13.39,
+   "leitura": null,
+   "gobr": "version 1.0\n\ntime \"time televendas\":\n    vendedores todostelevendas\n\ntime \"time campo\":\n    vendedores todosdecampo\n\ncarteira \"carteira televendas\":\n    clientes carteirafixa(\"time televendas\")\n\ncarteira \"carteira campo\":\n    clientes carteirafixa(\"time campo\")\n\n####\n## configuracao televendas\n\nparametros \"Regra Padrao da Empresa Customizavel: 7 dias para clientes sem venda (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando sem vendas\n    frequencia de 7 dias\n\nparametros \"Regra Padrao da Empresa Customizavel: 30 dias para ativos inadimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando ativos para o vendedor e inadimplentes\n    frequencia de 30 dias\n\nparametros \"Regra Padrao da Empresa Customizavel: nao agendar inativos inadimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n\nparametros \"Regra Padrao da Empresa Customizavel: 7 dias para adimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando adimplentes\n    frequencia de 7 dias\n\n####\n## configuracao campo\n\nparametros \"Regra Padrao da Empresa Customizavel: 30 dias para todos os clientes restantes (campo)\":\n    da carteira(\"carteira campo\")\n    frequencia de 30 dias\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\ntime \"time televendas\":\n    vendedores todostelevendas\n\ntime \"time campo\":\n    vendedores todosdecampo\n\ncarteira \"carteira televendas\":\n    clientes carteirafixa(\"time televendas\")\n\ncarteira \"carteira campo\":\n    clientes carteirafixa(\"time campo\")\n\n####\n## configuracao televendas\n\nparametros \"Regra Padrao da Empresa Customizavel: 7 dias para clientes sem venda (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando sem vendas\n    frequencia de 7 dias\n\nparametros \"Regra Padrao da Empresa Customizavel: 30 dias para ativos inadimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando ativos para o vendedor e inadimplentes\n    frequencia de 30 dias\n\nparametros \"Regra Padrao da Empresa Customizavel: nao agendar inativos inadimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n\nparametros \"Regra Padrao da Empresa Customizavel: 7 dias para adimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando adimplentes\n    frequencia de 7 dias\n\n####\n## configuracao campo\n\nparametros \"Regra Padrao da Empresa Customizavel: 30 dias para todos os clientes restantes (campo)\":\n    da carteira(\"carteira campo\")\n    frequencia de 30 dias\n",
+     "premissas": [
+      "Televendas e campo usam carteira fixa dos times 'time televendas' (todostelevendas) e 'time campo' (todosdecampo), como nos exemplos.",
+      "Ativo/inativo é avaliado segundo o histórico com o próprio vendedor ('para o vendedor').",
+      "Os blocos são avaliados em ordem e o cliente fica no primeiro bloco em que se enquadra.",
+      "'Sem venda' vem primeiro no televendas, então clientes sem venda ficam em 7 dias, sendo adimplentes ou não.",
+      "'Adimplentes' (ativos e inativos) foi tratado em um único bloco de 7 dias, depois dos blocos de inadimplentes.",
+      "No campo, 'todos os clientes restantes' foi tratado como todos os clientes da carteira, em um único bloco sem filtro de 30 dias, já que não há outras regras para o campo.",
+      "Nomes dos times, das carteiras e dos blocos foram inventados seguindo o padrão dos exemplos."
+     ],
+     "perguntas": [
+      "Clientes inadimplentes que não são ativos nem inativos para o vendedor e já têm venda (ex.: prospects) ficam sem regra no televendas e mantêm a parametrização anterior. Quer um bloco final para eles?",
+      "Sem venda inadimplente no televendas deve ser 7 dias (como está) ou não agendar/30 dias, seguindo os inadimplentes?",
+      "O time de campo usa carteira fixa, como no televendas? Ou outra fonte de clientes?",
+      "O campo tem mesmo 30 dias para todos, inclusive inadimplentes e sem venda, ou algum grupo deve ter tratamento diferente?",
+      "Qual é o critério de ativo e inativo (prazo sem compra)? Vale a definição padrão do sistema?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "8f4942821c45e690818c18b88c371cde33560f7f7a66a939ee98ff9b96232f71",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [
+      {
+       "codigo": "sem_regra_final",
+       "texto": "Não há bloco final sem filtro para a fonte carteira(carteira televendas): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+      }
+     ],
+     "faltando": [],
+     "nao_conferiveis": [],
+     "aceita": true,
+     "para_correcao": []
+    }
+   ]
+  },
+  {
+   "id": "teste_107",
+   "rota": "regras",
+   "status": "aceita",
+   "n_tentativas": 2,
+   "G1_forma_1a": true,
+   "E1_completa_1a": false,
+   "aceita_ao_fim": true,
+   "faltando_1a": [
+    "grupo nunca comprou (todos os clientes, inativos, ativos ou sem venda, atendidos de forma quinzenal (15 dias), com a preferencia de dias configurada pelo vendedor)"
+   ],
+   "faltando_fim": [],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 5,
+   "perguntas": 4,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_078.gobr",
+    "referencias/regra_074.gobr",
+    "referencias/regra_008.gobr"
+   ],
+   "tokens": {
+    "entrada": 9695,
+    "saida": 1411,
+    "chamadas": 2
+   },
+   "segundos": 21.64,
+   "leitura": null,
+   "gobr": "version 1.0\n\ntime \"empresa toda\":\n    vendedores todos\n\ncarteira \"empresa toda\":\n    clientes carteirafixa(\"empresa toda\")\n\nparametros \"Regra Padrao da Empresa Customizavel: 15 dias para inativos\":\n    da carteira(\"empresa toda\")\n    quando inativos para o vendedor\n    frequencia de 15 dias\n    preferencia do vendedor\n\nparametros \"Regra Padrao da Empresa Customizavel: 15 dias para ativos\":\n    da carteira(\"empresa toda\")\n    quando ativos para o vendedor\n    frequencia de 15 dias\n    preferencia do vendedor\n\nparametros \"Regra Padrao da Empresa Customizavel: 15 dias quando sem vendas\":\n    da carteira(\"empresa toda\")\n    quando sem vendas\n    frequencia de 15 dias\n    preferencia do vendedor\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\ntime \"empresa toda\":\n    vendedores todos\n\ncarteira \"empresa toda\":\n    clientes carteirafixa(\"empresa toda\")\n\nparametros \"Regra Padrao da Empresa Customizavel: 15 dias para todos os clientes\":\n    da carteira(\"empresa toda\")\n    frequencia de 15 dias\n    preferencia do vendedor\n",
+     "premissas": [
+      "Aplicado a todos os vendedores da empresa (time com 'vendedores todos').",
+      "Carteira é a carteira fixa de todos os vendedores.",
+      "Como todos os clientes (ativos, inativos e sem venda) recebem a mesma frequência, usei um único bloco sem filtro 'quando'.",
+      "Frequência de 15 dias, conforme o texto, e não 14 dias.",
+      "Nomes do time, da carteira e do bloco foram escolhidos por mim."
+     ],
+     "perguntas": [
+      "Quinzenal significa 15 dias (como na descrição) ou 14 dias (como nas regras de exemplo)?",
+      "A regra vale para todos os vendedores ou só para um time específico (por exemplo, só campo ou só alguns ids)?",
+      "Clientes inadimplentes devem receber a mesma frequência ou algum tratamento diferente?",
+      "Clientes fora da carteira fixa dos vendedores precisam de alguma regra?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "6bd2c015918529d2ab3ae41bb29835015c7874a8aa3066a63dbd5b41dacc10f3",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [],
+     "faltando": [
+      "grupo nunca comprou (todos os clientes, inativos, ativos ou sem venda, atendidos de forma quinzenal (15 dias), com a preferencia de dias configurada pelo vendedor)"
+     ],
+     "nao_conferiveis": [],
+     "aceita": false,
+     "para_correcao": [
+      {
+       "codigo": "exigencia_faltando",
+       "linha": null,
+       "texto": "a mensagem pede grupo nunca comprou (todos os clientes, inativos, ativos ou sem venda, atendidos de forma quinzenal (15 dias), com a preferencia de dias configurada pelo vendedor)"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "gobr": "version 1.0\n\ntime \"empresa toda\":\n    vendedores todos\n\ncarteira \"empresa toda\":\n    clientes carteirafixa(\"empresa toda\")\n\nparametros \"Regra Padrao da Empresa Customizavel: 15 dias para inativos\":\n    da carteira(\"empresa toda\")\n    quando inativos para o vendedor\n    frequencia de 15 dias\n    preferencia do vendedor\n\nparametros \"Regra Padrao da Empresa Customizavel: 15 dias para ativos\":\n    da carteira(\"empresa toda\")\n    quando ativos para o vendedor\n    frequencia de 15 dias\n    preferencia do vendedor\n\nparametros \"Regra Padrao da Empresa Customizavel: 15 dias quando sem vendas\":\n    da carteira(\"empresa toda\")\n    quando sem vendas\n    frequencia de 15 dias\n    preferencia do vendedor\n",
+     "premissas": [
+      "Time 'empresa toda' com todos os vendedores e carteira fixa deles.",
+      "Um bloco para cada grupo citado: inativos, ativos e sem vendas (nunca compraram).",
+      "Frequência de 15 dias em todos os blocos, como pedido (quinzenal).",
+      "Preferência de dias do vendedor em todos os blocos.",
+      "Ordem dos blocos: inativos, ativos, sem vendas, igual à regra 074."
+     ],
+     "perguntas": [
+      "Quinzenal é 15 dias ou 14 dias (como na regra 078)? Assumi 15, conforme a descrição.",
+      "Clientes que não se encaixam em inativo, ativo ou sem vendas (por exemplo, com perfil bloqueado ou excluídos) ficam sem parametrização nova. Isso é aceitável?",
+      "Os clientes que o vendedor já parametrizou manualmente no Govendas continuam com a parametrização manual. Isso é esperado?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "07b31fe18dcb85a3dd0ffe6e69c79a60b3ef700607c5f0928afa61f038f70ae6",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [
+      {
+       "codigo": "sem_regra_final",
+       "texto": "Não há bloco final sem filtro para a fonte carteira(empresa toda): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+      }
+     ],
+     "faltando": [],
+     "nao_conferiveis": [],
+     "aceita": true,
+     "para_correcao": []
+    }
+   ]
+  },
+  {
+   "id": "teste_116",
+   "rota": "regras",
+   "status": "aceita",
+   "n_tentativas": 1,
+   "G1_forma_1a": true,
+   "E1_completa_1a": true,
+   "aceita_ao_fim": true,
+   "faltando_1a": [],
+   "faltando_fim": [],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 6,
+   "perguntas": 7,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_172.gobr",
+    "referencias/regra_181.gobr",
+    "referencias/regra_011.gobr"
+   ],
+   "tokens": {
+    "entrada": 4590,
+    "saida": 1723,
+    "chamadas": 1
+   },
+   "segundos": 15.18,
+   "leitura": null,
+   "gobr": "version 1.0\n\n## Definição de times:\n\ntime \"televendas\":\n    vendedores todostelevendas\n\ntime \"campo\":\n    vendedores todosdecampo\n\n## Regras de não agendamento:\n\nparametros \"Não agendar filiais (televendas)\":\n    do time(\"televendas\")\n    quando cliente filial\n    nao agendar\n\nparametros \"Não agendar filiais (campo)\":\n    do time(\"campo\")\n    quando cliente filial\n    nao agendar\n\n## Televendas:\n\nparametros \"Televendas: 7 dias\":\n    do time(\"televendas\")\n    frequencia de 7 dias\n\n## Campo:\n\nparametros \"Campo: 7 dias para ativos adimplentes\":\n    do time(\"campo\")\n    quando ativos para o vendedor e adimplentes\n    frequencia de 7 dias\n\nparametros \"Campo: 14 dias para ativos inadimplentes\":\n    do time(\"campo\")\n    quando ativos para o vendedor e inadimplentes\n    frequencia de 14 dias\n\nparametros \"Campo: 30 dias para inativos adimplentes\":\n    do time(\"campo\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 30 dias\n\nparametros \"Campo: 60 dias para inativos inadimplentes\":\n    do time(\"campo\")\n    quando inativos para o vendedor e inadimplentes\n    frequencia de 60 dias\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\n## Definição de times:\n\ntime \"televendas\":\n    vendedores todostelevendas\n\ntime \"campo\":\n    vendedores todosdecampo\n\n## Regras de não agendamento:\n\nparametros \"Não agendar filiais (televendas)\":\n    do time(\"televendas\")\n    quando cliente filial\n    nao agendar\n\nparametros \"Não agendar filiais (campo)\":\n    do time(\"campo\")\n    quando cliente filial\n    nao agendar\n\n## Televendas:\n\nparametros \"Televendas: 7 dias\":\n    do time(\"televendas\")\n    frequencia de 7 dias\n\n## Campo:\n\nparametros \"Campo: 7 dias para ativos adimplentes\":\n    do time(\"campo\")\n    quando ativos para o vendedor e adimplentes\n    frequencia de 7 dias\n\nparametros \"Campo: 14 dias para ativos inadimplentes\":\n    do time(\"campo\")\n    quando ativos para o vendedor e inadimplentes\n    frequencia de 14 dias\n\nparametros \"Campo: 30 dias para inativos adimplentes\":\n    do time(\"campo\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 30 dias\n\nparametros \"Campo: 60 dias para inativos inadimplentes\":\n    do time(\"campo\")\n    quando inativos para o vendedor e inadimplentes\n    frequencia de 60 dias\n",
+     "premissas": [
+      "Dois times: 'televendas' (todostelevendas) e 'campo' (todosdecampo).",
+      "Filiais são bloqueadas em um bloco por time, avaliados antes das demais regras.",
+      "Televendas: todos os clientes não filiais recebem 7 dias, em bloco final sem filtro.",
+      "Ativo/inativo é calculado em relação ao próprio vendedor.",
+      "Frequência de 7 dias escrita como 'frequencia de 7 dias'.",
+      "Usei fontes por time (sem carteira fixa), como na Regra 172."
+     ],
+     "perguntas": [
+      "Televendas de segunda a sábado: só conheço a preferência por dias úteis (segunda a sexta). Como tratar o sábado? Deixei sem restrição de dias.",
+      "Como impedir que televendas e campo agendem o mesmo cliente no mesmo dia? Não há sintaxe conhecida para isso, e a regra não foi aplicada.",
+      "Se um cliente estiver nas carteiras de televendas e de campo, qual time tem prioridade?",
+      "Clientes do campo sem nenhuma venda (nunca compraram) não são ativos nem inativos. Qual frequência devem ter, ou devem manter a parametrização atual?",
+      "Televendas deve tratar inadimplentes como os demais (7 dias) ou deve bloqueá-los?",
+      "Campo: devo manter a preferência de dias do vendedor?",
+      "Vendedores que não pertencem a nenhum dos dois times ficam sem regra. Isso é esperado?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "0a1851af378c04cfa6a33a565b3299a0a5f29123b7cf5a2ee4b0b080f7d7b494",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [
+      {
+       "codigo": "sem_regra_final",
+       "texto": "Não há bloco final sem filtro para a fonte time(campo): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+      }
+     ],
+     "faltando": [],
+     "nao_conferiveis": [],
+     "aceita": true,
+     "para_correcao": []
+    }
+   ]
+  },
+  {
+   "id": "teste_119",
+   "rota": "regras",
+   "status": "aceita",
+   "n_tentativas": 1,
+   "G1_forma_1a": true,
+   "E1_completa_1a": true,
+   "aceita_ao_fim": true,
+   "faltando_1a": [],
+   "faltando_fim": [],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 6,
+   "perguntas": 5,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_048.gobr",
+    "referencias/regra_091.gobr",
+    "referencias/regra_062.gobr"
+   ],
+   "tokens": {
+    "entrada": 6941,
+    "saida": 982,
+    "chamadas": 1
+   },
+   "segundos": 9.28,
+   "leitura": null,
+   "gobr": "version 1.0\n\ntime \"time televendas\":\n    vendedores todostelevendas\n\ncarteira \"carteira televendas\":\n    clientes carteirafixa(\"time televendas\")\n\nparametros \"Regra Customizavel: 15 dias para ativos adimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando ativos para o vendedor e adimplentes\n    frequencia de 15 dias\n\nparametros \"Regra Customizavel: 30 dias para ativos inadimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando ativos para o vendedor e inadimplentes\n    frequencia de 30 dias\n\nparametros \"Regra Customizavel: 7 dias para inativos adimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 7 dias\n\nparametros \"Regra Customizavel: Nao agendar inativos inadimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n\nparametros \"Regra Customizavel: 15 dias para clientes sem vendas (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando sem vendas\n    frequencia de 15 dias\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\ntime \"time televendas\":\n    vendedores todostelevendas\n\ncarteira \"carteira televendas\":\n    clientes carteirafixa(\"time televendas\")\n\nparametros \"Regra Customizavel: 15 dias para ativos adimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando ativos para o vendedor e adimplentes\n    frequencia de 15 dias\n\nparametros \"Regra Customizavel: 30 dias para ativos inadimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando ativos para o vendedor e inadimplentes\n    frequencia de 30 dias\n\nparametros \"Regra Customizavel: 7 dias para inativos adimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 7 dias\n\nparametros \"Regra Customizavel: Nao agendar inativos inadimplentes (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n\nparametros \"Regra Customizavel: 15 dias para clientes sem vendas (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando sem vendas\n    frequencia de 15 dias\n",
+     "premissas": [
+      "Fonte de clientes: carteira fixa do time de televendas (vendedores todostelevendas), como nas regras de exemplo.",
+      "Nomes de time e carteira ('time televendas', 'carteira televendas') são escolhidos por mim.",
+      "'Ativo' e 'inativo' são medidos pelo histórico do cliente com o próprio vendedor (ativos/inativos para o vendedor).",
+      "'Nunca comprou' foi modelado como 'sem vendas'.",
+      "Os blocos seguem a ordem da descrição; 'sem vendas' fica por último.",
+      "Não foi criado bloco final sem filtro, pois a descrição não pede."
+     ],
+     "perguntas": [
+      "Clientes que não se encaixam em nenhum bloco (ex.: prospects) mantêm a configuração anterior. Quer uma frequência padrão para eles?",
+      "Clientes sem vendas que sejam inadimplentes devem seguir 15 dias, ou também deveriam ser 'não agendar'/outra frequência?",
+      "A descrição cobre só televendas. Há regra para o time de campo?",
+      "Inativos adimplentes com 7 dias é mais frequente que ativos (15 dias). Isso é intencional?",
+      "Os 'inativos' e 'ativos' usam o critério padrão do sistema ou há um prazo específico de dias sem compra?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "afa6d8fd1acc452dbacbef3b6558094fe2a57e78ca138104bbe72bb81bcf4a1d",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [
+      {
+       "codigo": "sem_regra_final",
+       "texto": "Não há bloco final sem filtro para a fonte carteira(carteira televendas): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+      }
+     ],
+     "faltando": [],
+     "nao_conferiveis": [],
+     "aceita": true,
+     "para_correcao": []
+    }
+   ]
+  },
+  {
+   "id": "teste_125",
+   "rota": "regras",
+   "status": "aceita",
+   "n_tentativas": 1,
+   "G1_forma_1a": true,
+   "E1_completa_1a": true,
+   "aceita_ao_fim": true,
+   "faltando_1a": [],
+   "faltando_fim": [],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 8,
+   "perguntas": 5,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_156.gobr",
+    "referencias/regra_138.gobr",
+    "referencias/regra_050.gobr"
+   ],
+   "tokens": {
+    "entrada": 3079,
+    "saida": 1320,
+    "chamadas": 1
+   },
+   "segundos": 11.28,
+   "leitura": null,
+   "gobr": "version 1.0\n\ntime \"todos\":\n    vendedores todos ativados\n\n## Regras de não agendamento\n\nparametros \"Não agendar inativos inadimplentes\":\n    do time(\"todos\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n\n## Regras de agendamento\n\nparametros \"15 dias para inativos adimplentes\":\n    do time(\"todos\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 15 dias\n\nparametros \"7 dias para ativos\":\n    do time(\"todos\")\n    quando ativos para o vendedor\n    frequencia de 7 dias\n\nparametros \"20 dias para prospects\":\n    do time(\"todos\")\n    quando no ciclo de vida prospect com o vendedor\n    frequencia de 20 dias\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\ntime \"todos\":\n    vendedores todos ativados\n\n## Regras de não agendamento\n\nparametros \"Não agendar inativos inadimplentes\":\n    do time(\"todos\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n\n## Regras de agendamento\n\nparametros \"15 dias para inativos adimplentes\":\n    do time(\"todos\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 15 dias\n\nparametros \"7 dias para ativos\":\n    do time(\"todos\")\n    quando ativos para o vendedor\n    frequencia de 7 dias\n\nparametros \"20 dias para prospects\":\n    do time(\"todos\")\n    quando no ciclo de vida prospect com o vendedor\n    frequencia de 20 dias\n",
+     "premissas": [
+      "'Todos os vendedores' interpretado como vendedores todos ativados, a partir do time 'todos'.",
+      "Fonte de clientes: time (não carteira fixa), pois a descrição não menciona carteira.",
+      "Ativo, inativo e prospect são avaliados com base no histórico de compras do próprio vendedor.",
+      "Prospect = cliente que nunca comprou com o vendedor (ciclo de vida prospect).",
+      "Ordem dos blocos: inativos inadimplentes (não agendar), inativos adimplentes (15 dias), ativos (7 dias), prospects (20 dias).",
+      "Ativos recebem 7 dias independentemente de estarem adimplentes ou inadimplentes, como diz a descrição.",
+      "Sem bloco final sem filtro: clientes fora dos blocos mantêm a configuração anterior.",
+      "Nomes dos blocos e do time foram escolhidos por mim."
+     ],
+     "perguntas": [
+      "Ativos inadimplentes devem ser atendidos a cada 7 dias ou ter outro tratamento (14 dias ou não agendar)?",
+      "Prospects inadimplentes devem receber 20 dias ou não ser agendados?",
+      "Deseja um bloco final sem filtro para os clientes que não se enquadrarem em nenhum bloco? Se sim, com qual frequência ou sem agendamento?",
+      "A regra vale para o time inteiro ou apenas para a carteira fixa dos vendedores?",
+      "O critério de ativo/inativo usa o histórico do próprio vendedor ou o da empresa?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "705577bb37f06e98405fea9555df380a8383e384e7cff70ff9dd3856ebc7a028",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [
+      {
+       "codigo": "sem_regra_final",
+       "texto": "Não há bloco final sem filtro para a fonte time(todos): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+      }
+     ],
+     "faltando": [],
+     "nao_conferiveis": [],
+     "aceita": true,
+     "para_correcao": []
+    }
+   ]
+  },
+  {
+   "id": "teste_165",
+   "rota": "regras",
+   "status": "aceita",
+   "n_tentativas": 1,
+   "G1_forma_1a": true,
+   "E1_completa_1a": true,
+   "aceita_ao_fim": true,
+   "faltando_1a": [],
+   "faltando_fim": [],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 9,
+   "perguntas": 8,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_076.gobr",
+    "referencias/regra_173.gobr",
+    "exemplos/RegraMaxlub.gobr"
+   ],
+   "tokens": {
+    "entrada": 5486,
+    "saida": 2692,
+    "chamadas": 1
+   },
+   "segundos": 21.24,
+   "leitura": null,
+   "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Parâmetros de não agendamento\n\nparametros \"Não agendar inativos\":\n    do time(\"televendas\")\n    quando inativos para a empresa\n    nao agendar\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\n## Parâmetros de agendamento\n\nparametros \"Sem compra há mais de 90 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao global entre 91 dias e 365 dias\n    frequencia de 7 dias\n\nparametros \"Frequência histórica de 1 a 7 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 90 dias\n        e frequencia historica entre 1 dia e 7 dias\n    frequencia de 14 dias\n\nparametros \"Frequência histórica de 16 a 30 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 90 dias\n        e frequencia historica entre 16 dias e 30 dias\n    frequencia de 28 dias\n\nparametros \"Frequência histórica de 31 a 45 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 90 dias\n        e frequencia historica entre 31 dias e 45 dias\n    frequencia de 21 dias\n\nparametros \"Frequência histórica de 61 a 90 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 90 dias\n        e frequencia historica entre 61 dias e 90 dias\n    frequencia de 15 dias\n\n## REGRA FALLBACK\n\nparametros \"Fora das regras padrão\":\n    do time(\"televendas\")\n    nao agendar\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Parâmetros de não agendamento\n\nparametros \"Não agendar inativos\":\n    do time(\"televendas\")\n    quando inativos para a empresa\n    nao agendar\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\n## Parâmetros de agendamento\n\nparametros \"Sem compra há mais de 90 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao global entre 91 dias e 365 dias\n    frequencia de 7 dias\n\nparametros \"Frequência histórica de 1 a 7 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 90 dias\n        e frequencia historica entre 1 dia e 7 dias\n    frequencia de 14 dias\n\nparametros \"Frequência histórica de 16 a 30 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 90 dias\n        e frequencia historica entre 16 dias e 30 dias\n    frequencia de 28 dias\n\nparametros \"Frequência histórica de 31 a 45 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 90 dias\n        e frequencia historica entre 31 dias e 45 dias\n    frequencia de 21 dias\n\nparametros \"Frequência histórica de 61 a 90 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 90 dias\n        e frequencia historica entre 61 dias e 90 dias\n    frequencia de 15 dias\n\n## REGRA FALLBACK\n\nparametros \"Fora das regras padrão\":\n    do time(\"televendas\")\n    nao agendar\n",
+     "premissas": [
+      "Time 'televendas' com vendedores todostelevendas ativados, como nas regras de referência.",
+      "Li 'inativos inadimplentes' como dois bloqueios separados: inativos e inadimplentes, ambos não agendados.",
+      "Bloqueios vêm primeiro, depois a regra de 7 dias para quem não compra há mais de 90 dias, depois as faixas de frequência histórica.",
+      "'Mais de 90 dias' foi escrito como recência global entre 91 e 365 dias. O limite de 365 é premissa minha, porque não há sintaxe de 'maior que' para recência nos exemplos.",
+      "Usei recência global (qualquer vendedor da empresa), como na Regra 076.",
+      "As faixas de frequência histórica só valem para quem comprou nos últimos 90 dias (recência em 90 dias).",
+      "Mapeamento das faixas de frequência histórica: 1 a 7 dias -> 14 dias; 16 a 30 -> 28 dias; 31 a 45 -> 21 dias; 61 a 90 -> 15 dias, na ordem em que a descrição os cita.",
+      "A sintaxe 'frequencia historica entre X dias e Y dias' foi extrapolada do uso de 'entre' na recência e de 'menor que' na frequência histórica.",
+      "O bloco final sem filtro não agenda ninguém que sobrar."
+     ],
+     "perguntas": [
+      "As faixas de frequência histórica de 8 a 15 dias e de 46 a 60 dias não têm regra e caem em 'não agendar'. É isso mesmo?",
+      "Quem tem frequência histórica acima de 90 dias e comprou nos últimos 90 dias fica sem agenda. Deve ter uma frequência?",
+      "Prospects e clientes com uma única compra não têm frequência histórica e ficam sem agenda. Como devem ser tratados?",
+      "A associação 14, 28, 21 e 15 dias com as faixas é a ordem correta? A descrição só lista as sequências.",
+      "O que define 'inativo' para a empresa? Se for pela própria recência, pode haver conflito com a regra de mais de 90 dias, que só será usada para quem não for inativo.",
+      "Qual é o limite superior para 'não compra há mais de 90 dias'? Usei 365 dias.",
+      "Clientes bloqueados, com baixa na Receita ou com rota na semana devem ser excluídos? A descrição não cita esses casos.",
+      "A recência deve ser global (qualquer vendedor da empresa) ou só do grupo do vendedor?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "f364f3ea7683ae8e8f5d93f18f47ef6911eb78d77a0b5d2d68633d25646bf2f5",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [
+      {
+       "codigo": "nome_diverge_do_codigo",
+       "texto": "O nome do bloco 3 (\"Sem compra há mais de 90 dias\") cita 90 dia(s), mas esse número não aparece nos filtros/ações do bloco. Confirmar qual vale."
+      }
+     ],
+     "faltando": [],
+     "nao_conferiveis": [],
+     "aceita": true,
+     "para_correcao": []
+    }
+   ]
+  },
+  {
+   "id": "teste_168",
+   "rota": "regras",
+   "status": "aceita",
+   "n_tentativas": 2,
+   "G1_forma_1a": true,
+   "E1_completa_1a": false,
+   "aceita_ao_fim": true,
+   "faltando_1a": [
+    "grupo bloqueados (televendas com carteiras de rota por cidade: bloquear baixados na receita e bloqueados)"
+   ],
+   "faltando_fim": [],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 9,
+   "perguntas": 8,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_245.gobr",
+    "referencias/regra_236.gobr",
+    "referencias/regra_140.gobr"
+   ],
+   "tokens": {
+    "entrada": 33059,
+    "saida": 4129,
+    "chamadas": 2
+   },
+   "segundos": 43.12,
+   "leitura": null,
+   "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Não agendar baixados na Receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n\nparametros \"Não agendar bloqueados (sem crédito)\":\n    do time(\"televendas\")\n    quando nao tem credito\n    nao agendar\n\nparametros \"Rota: Ter / Pref. de agend.: Seg\":\n    da carteira(\"rota_terca\")\n    frequencia de 1 dias\n    preferencia maior na segunda\n\nparametros \"Rota: Qua / Pref. de agend.: Ter\":\n    da carteira(\"rota_quarta\")\n    frequencia de 1 dias\n    preferencia maior na terca\n\nparametros \"Rota: Qui / Pref. de agend.: Qua\":\n    da carteira(\"rota_quinta\")\n    frequencia de 1 dias\n    preferencia maior na quarta\n\nparametros \"Rota: Sex / Pref. de agend.: Qui\":\n    da carteira(\"rota_sexta\")\n    frequencia de 1 dias\n    preferencia maior na quinta\n\nparametros \"Rota: Seg / Pref. de agend.: Sex\":\n    da carteira(\"rota_segunda\")\n    frequencia de 1 dias\n    preferencia maior na sexta\n\nparametros \"Não agendar demais clientes\":\n    do time(\"televendas\")\n    nao agendar\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Não agendar baixados na Receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n\nparametros \"Rota: Ter / Pref. de agend.: Seg\":\n    da carteira(\"rota_terca\")\n    frequencia de 1 dias\n    preferencia maior na segunda\n\nparametros \"Rota: Qua / Pref. de agend.: Ter\":\n    da carteira(\"rota_quarta\")\n    frequencia de 1 dias\n    preferencia maior na terca\n\nparametros \"Rota: Qui / Pref. de agend.: Qua\":\n    da carteira(\"rota_quinta\")\n    frequencia de 1 dias\n    preferencia maior na quarta\n\nparametros \"Rota: Sex / Pref. de agend.: Qui\":\n    da carteira(\"rota_sexta\")\n    frequencia de 1 dias\n    preferencia maior na quinta\n\nparametros \"Rota: Seg / Pref. de agend.: Sex\":\n    da carteira(\"rota_segunda\")\n    frequencia de 1 dias\n    preferencia maior na sexta\n\nparametros \"Não agendar demais clientes\":\n    do time(\"televendas\")\n    nao agendar\n",
+     "premissas": [
+      "Time 'televendas' com vendedores todostelevendas ativados, como nos exemplos.",
+      "As carteiras rota_segunda, rota_terca, rota_quarta, rota_quinta e rota_sexta não foram definidas aqui, porque a descrição não lista as cidades. Assumi que existem em outro arquivo.",
+      "Mapeamento de dias igual à Regra 245: rota de terça agenda na segunda, quarta na terça, quinta na quarta, sexta na quinta e segunda na sexta.",
+      "'Frequência diária' foi modelada como 'frequencia de 1 dias'.",
+      "Usei 'preferencia maior' no dia anterior, como na Regra 245, e não preferência fixa.",
+      "Não usei 'roteirizável' porque não achei sintaxe correspondente no contexto.",
+      "'Bloqueados' não foi modelado (ver perguntas).",
+      "O último bloco, sem filtro, aplica 'nao agendar' ao restante do time televendas.",
+      "Os blocos de bloqueio vêm primeiro e os de rota depois, porque os blocos são avaliados em ordem."
+     ],
+     "perguntas": [
+      "O que significa 'bloqueados'? É sem crédito, inadimplente ou outro status? Não achei sintaxe clara e deixei de fora.",
+      "Quais cidades compõem cada carteira de rota (segunda a sexta)? Preciso delas para definir as carteiras.",
+      "Há rota de segunda? Se houver, agenda na sexta anterior, ou em outro dia?",
+      "Existe rota 'todos os dias', ou só as rotas de segunda a sexta?",
+      "'Frequência diária' significa 1 dia fixo ou a frequência do histórico? O que seria 'roteirizável'?",
+      "Clientes que já compraram na semana ou recentemente também devem ser agendados, ou há exceção por recência de compra ou visita?",
+      "Cidades que estão em mais de uma carteira (ex.: Bragança Paulista em várias rotas) ficam só com a primeira regra que as alcança. Qual rota deve ter prioridade?",
+      "A preferência de dia deve ser fixa (rígida) ou só uma preferência?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "82993d72275f93269de9f5c8f5c2d40912c1281693a4e4eadee9a797a6e748c3",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [
+      {
+       "codigo": "fonte_indefinida",
+       "texto": "carteira(\"rota_terca\") é usado nos blocos 2, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+      },
+      {
+       "codigo": "fonte_indefinida",
+       "texto": "carteira(\"rota_quarta\") é usado nos blocos 3, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+      },
+      {
+       "codigo": "fonte_indefinida",
+       "texto": "carteira(\"rota_quinta\") é usado nos blocos 4, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+      },
+      {
+       "codigo": "fonte_indefinida",
+       "texto": "carteira(\"rota_sexta\") é usado nos blocos 5, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+      },
+      {
+       "codigo": "fonte_indefinida",
+       "texto": "carteira(\"rota_segunda\") é usado nos blocos 6, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+      }
+     ],
+     "faltando": [
+      "grupo bloqueados (televendas com carteiras de rota por cidade: bloquear baixados na receita e bloqueados)"
+     ],
+     "nao_conferiveis": [],
+     "aceita": false,
+     "para_correcao": [
+      {
+       "codigo": "exigencia_faltando",
+       "linha": null,
+       "texto": "a mensagem pede grupo bloqueados (televendas com carteiras de rota por cidade: bloquear baixados na receita e bloqueados)"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Não agendar baixados na Receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n\nparametros \"Não agendar bloqueados (sem crédito)\":\n    do time(\"televendas\")\n    quando nao tem credito\n    nao agendar\n\nparametros \"Rota: Ter / Pref. de agend.: Seg\":\n    da carteira(\"rota_terca\")\n    frequencia de 1 dias\n    preferencia maior na segunda\n\nparametros \"Rota: Qua / Pref. de agend.: Ter\":\n    da carteira(\"rota_quarta\")\n    frequencia de 1 dias\n    preferencia maior na terca\n\nparametros \"Rota: Qui / Pref. de agend.: Qua\":\n    da carteira(\"rota_quinta\")\n    frequencia de 1 dias\n    preferencia maior na quarta\n\nparametros \"Rota: Sex / Pref. de agend.: Qui\":\n    da carteira(\"rota_sexta\")\n    frequencia de 1 dias\n    preferencia maior na quinta\n\nparametros \"Rota: Seg / Pref. de agend.: Sex\":\n    da carteira(\"rota_segunda\")\n    frequencia de 1 dias\n    preferencia maior na sexta\n\nparametros \"Não agendar demais clientes\":\n    do time(\"televendas\")\n    nao agendar\n",
+     "premissas": [
+      "Time 'televendas' com todos os vendedores ativados.",
+      "'Bloqueados' interpretado como clientes sem crédito (quando nao tem credito), único critério de bloqueio disponível na sintaxe conhecida além de inadimplentes.",
+      "Os dois bloqueios (baixados e bloqueados) vêm primeiro, antes das rotas, para valerem sobre todo o time.",
+      "Carteiras rota_segunda, rota_terca, rota_quarta, rota_quinta e rota_sexta já existem em outro arquivo, pois as cidades não foram informadas.",
+      "Rota de segunda é agendada na sexta, seguindo o padrão (terça→segunda, quarta→terça, quinta→quarta, sexta→quinta).",
+      "'Frequência diária' interpretada como frequencia de 1 dias.",
+      "Preferência com 'preferencia maior' no dia anterior, como na regra 245, e não fixa.",
+      "Bloco final sem filtro não agenda o restante do time televendas."
+     ],
+     "perguntas": [
+      "'Bloqueados' significa clientes sem crédito, inadimplentes ou outro status de bloqueio? Devo incluir inadimplentes?",
+      "Quais cidades compõem cada rota? As carteiras devem ser definidas neste arquivo?",
+      "'Roteirizável' exige alguma configuração específica além da frequência diária? Não achei sintaxe para isso.",
+      "A preferência no dia anterior deve ser obrigatória (fixo) ou apenas preferencial?",
+      "Clientes de cidades que aparecem em mais de uma rota ficam na primeira rota avaliada. Isso é aceitável?",
+      "Rota de segunda deve ir para sexta da semana anterior? Confirmar.",
+      "Clientes televendas fora das rotas não são agendados. Confirma?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "3dc92db74c85777eb872ab42eea20f70d62f48119a903b420ed586fdcb17b22a",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [
+      {
+       "codigo": "fonte_indefinida",
+       "texto": "carteira(\"rota_terca\") é usado nos blocos 3, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+      },
+      {
+       "codigo": "fonte_indefinida",
+       "texto": "carteira(\"rota_quarta\") é usado nos blocos 4, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+      },
+      {
+       "codigo": "fonte_indefinida",
+       "texto": "carteira(\"rota_quinta\") é usado nos blocos 5, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+      },
+      {
+       "codigo": "fonte_indefinida",
+       "texto": "carteira(\"rota_sexta\") é usado nos blocos 6, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+      },
+      {
+       "codigo": "fonte_indefinida",
+       "texto": "carteira(\"rota_segunda\") é usado nos blocos 7, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+      }
+     ],
+     "faltando": [],
+     "nao_conferiveis": [],
+     "aceita": true,
+     "para_correcao": []
+    }
+   ]
+  },
+  {
+   "id": "teste_171",
+   "rota": "regras",
+   "status": "aceita",
+   "n_tentativas": 1,
+   "G1_forma_1a": true,
+   "E1_completa_1a": true,
+   "aceita_ao_fim": true,
+   "faltando_1a": [],
+   "faltando_fim": [],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 7,
+   "perguntas": 8,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_201.gobr",
+    "exemplos/RegraMaxlub.gobr",
+    "referencias/regra_203.gobr"
+   ],
+   "tokens": {
+    "entrada": 6139,
+    "saida": 2042,
+    "chamadas": 1
+   },
+   "segundos": 18.9,
+   "leitura": null,
+   "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Parâmetros de não agendamento\n\nparametros \"Não agendar baixados na receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Não agendar bloqueados\":\n    do time(\"televendas\")\n    quando bloqueados\n    nao agendar\n\nparametros \"Não agendar filiais\":\n    do time(\"televendas\")\n    quando e o cliente filial\n    nao agendar\n\n## Parâmetros de agendamento\n\nparametros \"Prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com o vendedor\n    frequencia de 14 dias\n\nparametros \"Ativados: uma única compra\":\n    do time(\"televendas\")\n    quando cadastrado faz 30 dias\n        e unica compra com o vendedor\n    frequencia de 10 dias\n\nparametros \"Ativo: Alta frequência de compra\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 30 dias\n        e frequencia historica menor que 14 dias\n    frequencia de 14 dias\n\nparametros \"Ativo: Compra regularmente\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n        e frequencia historica entre 14 dias e 28 dias\n    frequencia de 21 dias\n\n## REGRA FALLBACK\n\nparametros \"Clientes que não se enquadraram nas regras padrão\":\n    do time(\"televendas\")\n    nao agendar\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Parâmetros de não agendamento\n\nparametros \"Não agendar baixados na receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Não agendar bloqueados\":\n    do time(\"televendas\")\n    quando bloqueados\n    nao agendar\n\nparametros \"Não agendar filiais\":\n    do time(\"televendas\")\n    quando e o cliente filial\n    nao agendar\n\n## Parâmetros de agendamento\n\nparametros \"Prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com o vendedor\n    frequencia de 14 dias\n\nparametros \"Ativados: uma única compra\":\n    do time(\"televendas\")\n    quando cadastrado faz 30 dias\n        e unica compra com o vendedor\n    frequencia de 10 dias\n\nparametros \"Ativo: Alta frequência de compra\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 30 dias\n        e frequencia historica menor que 14 dias\n    frequencia de 14 dias\n\nparametros \"Ativo: Compra regularmente\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n        e frequencia historica entre 14 dias e 28 dias\n    frequencia de 21 dias\n\n## REGRA FALLBACK\n\nparametros \"Clientes que não se enquadraram nas regras padrão\":\n    do time(\"televendas\")\n    nao agendar\n",
+     "premissas": [
+      "Time 'televendas' com vendedores todostelevendas ativados, como nas regras de exemplo.",
+      "Blocos de não agendar (baixados, inadimplentes, bloqueados, filiais) vêm primeiro.",
+      "Prospect entendido como ciclo de vida prospect com o próprio vendedor.",
+      "Única compra usa 'unica compra com o vendedor' e 'cadastrado faz 30 dias'.",
+      "Alta frequência: compra nos últimos 30 dias e frequência histórica menor que 14 dias (limite assumido).",
+      "Ativos regulares: compra nos últimos 90 dias (assumido) e frequência histórica entre 14 e 28 dias, com frequência fixa de 21 dias (assumida).",
+      "Adicionei bloco final sem filtro com 'nao agendar' para os clientes restantes, seguindo os exemplos."
+     ],
+     "perguntas": [
+      "Qual é o critério exato de 'ativo de alta frequência'? Uso recência de 30 dias e frequência histórica menor que 14 dias.",
+      "Nos ativos regulares, 'pela frequência do histórico entre 14 e 28 dias' significa um valor fixo ou faixas? Ex.: 14-21 -> 14 dias e 22-28 -> 28 dias.",
+      "Qual a recência máxima para considerar um cliente ativo regular? Assumi 90 dias.",
+      "Clientes com frequência histórica acima de 28 dias, inativos ou sem compra recente ficam sem agendamento no bloco final. Está correto?",
+      "Clientes com uma única compra e cadastrados há menos de 30 dias ficam sem regra. O que fazer com eles?",
+      "Clientes com frequência histórica menor que 14 dias mas sem compra nos últimos 30 dias ficam sem regra. O que fazer com eles?",
+      "Os prospects são os que nunca compraram com o próprio vendedor ou com a empresa toda?",
+      "A única compra deve ser com o vendedor ou com a empresa?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "f95b5f71ae35c9f49ffeacb184227f8558cfbdb54dfef8581b6ca823999a8c20",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [],
+     "faltando": [],
+     "nao_conferiveis": [],
+     "aceita": true,
+     "para_correcao": []
+    }
+   ]
+  },
+  {
+   "id": "teste_187",
+   "rota": "regras",
+   "status": "aceita",
+   "n_tentativas": 2,
+   "G1_forma_1a": true,
+   "E1_completa_1a": false,
+   "aceita_ao_fim": true,
+   "faltando_1a": [
+    "número 90 (prospects a cada 14 dias e inativos recentes (60 a 90 dias) e medios (90 a 120 dias) a cada 7 dias)"
+   ],
+   "faltando_fim": [],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 8,
+   "perguntas": 6,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_173.gobr",
+    "referencias/regra_191.gobr",
+    "referencias/regra_155.gobr"
+   ],
+   "tokens": {
+    "entrada": 13695,
+    "saida": 4076,
+    "chamadas": 2
+   },
+   "segundos": 40.93,
+   "leitura": null,
+   "gobr": "version 1.0\n\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n\n## Regras de não agendamento\n\nparametros \"Não agendar clientes baixados na receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n\nparametros \"Não agendar filiais\":\n    do time(\"televendas\")\n    quando cliente filial\n    nao agendar\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Não agendar clientes com compra em 60d\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 60 dias\n    nao agendar\n\n\n## Regras de agendamento\n\nparametros \"Clientes prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n        e cadastrado faz 30 dias\n    frequencia de 14 dias\n\nparametros \"Inativos recentes (60 a 90 dias)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n    frequencia de 7 dias\n\nparametros \"Inativos médios (90 a 120 dias)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 120 dias\n    frequencia de 7 dias\n\n\n## REGRA FALLBACK\n\nparametros \"Clientes que não se enquadraram nas regras padrão\":\n    do time(\"televendas\")\n    nao agendar\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n\n## Regras de não agendamento\n\nparametros \"Não agendar clientes baixados na receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n\nparametros \"Não agendar filiais\":\n    do time(\"televendas\")\n    quando cliente filial\n    nao agendar\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Não agendar clientes com compra em 60d\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 60 dias\n    nao agendar\n\n\n## Regras de agendamento\n\nparametros \"Clientes prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n        e cadastrado faz 30 dias\n    frequencia de 14 dias\n\nparametros \"Inativos recentes e médios (60 a 120 dias)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 120 dias\n    frequencia de 7 dias\n\n\n## REGRA FALLBACK\n\nparametros \"Clientes que não se enquadraram nas regras padrão\":\n    do time(\"televendas\")\n    nao agendar\n",
+     "premissas": [
+      "Time 'televendas' com vendedores todostelevendas ativados, como nos exemplos.",
+      "Não há sintaxe conhecida para 'recém-cadastrado' como bloqueio; modelei pela ausência: prospects só entram na frequência de 14 dias se 'cadastrado faz 30 dias' (cadastro de pelo menos 30 dias).",
+      "Assumi 'recém-cadastrado' = menos de 30 dias de cadastro.",
+      "Prospects recém-cadastrados não casam com nenhum bloco de agendamento e caem no fallback (não agendar).",
+      "Os blocos de 60 a 90 e 90 a 120 dias têm a mesma frequência (7 dias), então os unifiquei em um bloco com recência de 120 dias; os 60 dias iniciais já foram bloqueados antes.",
+      "Quem comprou nos últimos 60 dias é bloqueado por 'recencia de positivacao em 60 dias', logo o bloco de 120 dias pega só 60 a 120 dias.",
+      "Adicionei bloco final sem filtro com 'nao agendar' para quem sobrou (por exemplo, sem compra há mais de 120 dias).",
+      "Ordem dos blocos: bloqueios primeiro, depois prospects, depois recência, depois fallback."
+     ],
+     "perguntas": [
+      "Qual é o prazo de 'recém-cadastrado'? Assumi 30 dias.",
+      "Recém-cadastrados que não são prospects (por exemplo, já compraram) não são bloqueados por nenhuma regra. Eles devem ser bloqueados mesmo assim?",
+      "Clientes sem compra há mais de 120 dias (e não prospects) não são agendados. Está correto ou eles devem ter uma frequência?",
+      "Prospects recém-cadastrados ficam sem agendamento. É isso mesmo, ou eles devem ter frequência própria?",
+      "Quem comprou nos últimos 60 dias é bloqueado, inclusive prospects. Isso procede?",
+      "Deseja manter os dois intervalos (60-90 e 90-120) como blocos separados para futuras mudanças de frequência?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "a92176fc04b2a9437c87f2ea4a228074e8a216fb0640064b439aabd7ab6375d7",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [],
+     "faltando": [
+      "número 90 (prospects a cada 14 dias e inativos recentes (60 a 90 dias) e medios (90 a 120 dias) a cada 7 dias)"
+     ],
+     "nao_conferiveis": [],
+     "aceita": false,
+     "para_correcao": [
+      {
+       "codigo": "exigencia_faltando",
+       "linha": null,
+       "texto": "a mensagem pede número 90 (prospects a cada 14 dias e inativos recentes (60 a 90 dias) e medios (90 a 120 dias) a cada 7 dias)"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "gobr": "version 1.0\n\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n\n## Regras de não agendamento\n\nparametros \"Não agendar clientes baixados na receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n\nparametros \"Não agendar filiais\":\n    do time(\"televendas\")\n    quando cliente filial\n    nao agendar\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Não agendar clientes com compra em 60d\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 60 dias\n    nao agendar\n\n\n## Regras de agendamento\n\nparametros \"Clientes prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n        e cadastrado faz 30 dias\n    frequencia de 14 dias\n\nparametros \"Inativos recentes (60 a 90 dias)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n    frequencia de 7 dias\n\nparametros \"Inativos médios (90 a 120 dias)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 120 dias\n    frequencia de 7 dias\n\n\n## REGRA FALLBACK\n\nparametros \"Clientes que não se enquadraram nas regras padrão\":\n    do time(\"televendas\")\n    nao agendar\n",
+     "premissas": [
+      "Time 'televendas' com vendedores todostelevendas ativados, como nos exemplos.",
+      "Faixa 60 a 90 dias em bloco próprio (recencia 90 dias) e faixa 90 a 120 dias em outro (recencia 120 dias), ambos com 7 dias; a ordem dos blocos exclui quem já entrou no anterior.",
+      "Recém-cadastrados = cadastrados há menos de 30 dias; prazo de 30 dias assumido.",
+      "Não há sintaxe conhecida para bloquear recém-cadastrados diretamente; usei 'cadastrado faz 30 dias' no bloco de prospects, então os recém-cadastrados caem no bloco final e não são agendados.",
+      "Bloco final sem filtro com 'nao agendar' para quem sobrar."
+     ],
+     "perguntas": [
+      "Recém-cadastrados que não são prospects e não compraram nos últimos 60 dias devem mesmo ficar sem agendamento? Hoje caem em inativos ou no bloco final conforme a recência.",
+      "Qual é o prazo de 'recém-cadastrado': 30 dias está correto?",
+      "Clientes sem compra há mais de 120 dias (e não prospects) não são agendados: é isso mesmo?",
+      "Prospects cadastrados há menos de 30 dias não são agendados: é a intenção?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "865902e94a210a173810523c0d57bf06073d3786d7939e8461ebb611fdc7a07d",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [],
+     "faltando": [],
+     "nao_conferiveis": [],
+     "aceita": true,
+     "para_correcao": []
+    }
+   ]
+  },
+  {
+   "id": "teste_202",
+   "rota": "regras",
+   "status": "invalida",
+   "n_tentativas": 2,
+   "G1_forma_1a": true,
+   "E1_completa_1a": false,
+   "aceita_ao_fim": false,
+   "faltando_1a": [
+    "grupo compra unica (televendas: sem pedido nos ultimos 60 dias a cada 7 dias, quem nunca comprou com o vendedor 7 dias, uma unica compra e sem pedido ha 7 dias 7 dias, e quem comprou nos ultimos 30 dias pela frequencia do historico com maximo de 30 dias)"
+   ],
+   "faltando_fim": [
+    "grupo compra unica (televendas: sem pedido nos ultimos 60 dias a cada 7 dias, quem nunca comprou com o vendedor 7 dias, uma unica compra e sem pedido ha 7 dias 7 dias, e quem comprou nos ultimos 30 dias pela frequencia do historico com maximo de 30 dias)"
+   ],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 7,
+   "perguntas": 6,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_212.gobr",
+    "referencias/regra_204.gobr",
+    "referencias/regra_240.gobr"
+   ],
+   "tokens": {
+    "entrada": 10479,
+    "saida": 4486,
+    "chamadas": 2
+   },
+   "segundos": 46.52,
+   "leitura": null,
+   "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Regras de planejamento\n\nparametros \"Ative este cliente! (Nunca comprou)\":\n    do time(\"televendas\")\n    quando sem venda\n    frequencia de 7 dias\n\nparametros \"Manter a regularidade de compra (comprou nos últimos 30d)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 30 dias\n    frequencia de 30 dias\n\nparametros \"Compra única e sem pedido há 7 dias ou mais\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 31 dias e 60 dias\n    frequencia de 7 dias\n\nparametros \"Sem pedido nos últimos 60 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 61 dias e 365 dias\n    frequencia de 7 dias\n\nparametros \"Atendimento ao cliente que não se enquadrou nas demais regras\":\n    do time(\"televendas\")\n    frequencia de 7 dias\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Regras de planejamento\n\nparametros \"Ative este cliente! (Nunca comprou)\":\n    do time(\"televendas\")\n    quando sem venda\n    frequencia de 7 dias\n\nparametros \"Manter a regularidade de compra (comprou nos últimos 30d)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 30 dias\n    frequencia de 30 dias\n\nparametros \"Cliente sem pedido há mais de 30d (inclui sem pedido nos últimos 60d)\":\n    do time(\"televendas\")\n    frequencia de 7 dias\n",
+     "premissas": [
+      "Time \"televendas\" com vendedores todostelevendas ativados, como nos exemplos.",
+      "\"Nunca comprou com o vendedor\" foi modelado com `sem venda`.",
+      "Usei `recencia de positivacao` (não global), ou seja, compras com vendedores do grupo.",
+      "A frequência \"pelo histórico, máximo 30 dias\" não tem sintaxe conhecida; usei frequência fixa de 30 dias para quem comprou nos últimos 30 dias.",
+      "O bloco final sem filtro (7 dias) pega quem sobrou: sem pedido há mais de 30 dias, incluindo quem está sem pedido há mais de 60 dias.",
+      "O bloco de \"uma única compra e sem pedido há 7 dias\" ficou fora, porque não conheço sintaxe para contar compras.",
+      "Ordem dos blocos: nunca comprou, comprou em 30 dias, regra final."
+     ],
+     "perguntas": [
+      "Como calcular a frequência \"pelo histórico\"? Pode ser a média de dias entre os pedidos do cliente. O GOBR do contexto não tem essa opção. Pode ser fixa em 30 dias?",
+      "Quem comprou há 31 a 60 dias não foi citado. Pode cair na regra final de 7 dias ou ter regra própria?",
+      "Como identificar o cliente com uma única compra? \"Sem pedido há 7 dias\" quer dizer que a compra única tem mais de 7 dias, ou que não houve pedido nos últimos 7 dias?",
+      "Quem comprou nos últimos 7 dias, ou há pouco tempo, deve ser agendado? Hoje entra na frequência de 30 dias.",
+      "Para quem nunca comprou, \"com o vendedor\" quer dizer só o grupo do televendas ou qualquer vendedor da empresa (global)?",
+      "Um cliente com uma única compra nos últimos 30 dias entra no bloco de 30 dias ou no de compra única?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "3e4d8e5407a37c44e9ec743ee09b23c7a5077f4358d69d58a9e87e3ed4718f2c",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [
+      {
+       "codigo": "nome_diverge_do_codigo",
+       "texto": "O nome do bloco 3 (\"Cliente sem pedido há mais de 30d (inclui sem pedido nos últimos 60d)\") cita 60 dia(s), mas esse número não aparece nos filtros/ações do bloco. Confirmar qual vale."
+      }
+     ],
+     "faltando": [
+      "grupo compra unica (televendas: sem pedido nos ultimos 60 dias a cada 7 dias, quem nunca comprou com o vendedor 7 dias, uma unica compra e sem pedido ha 7 dias 7 dias, e quem comprou nos ultimos 30 dias pela frequencia do historico com maximo de 30 dias)"
+     ],
+     "nao_conferiveis": [],
+     "aceita": false,
+     "para_correcao": [
+      {
+       "codigo": "exigencia_faltando",
+       "linha": null,
+       "texto": "a mensagem pede grupo compra unica (televendas: sem pedido nos ultimos 60 dias a cada 7 dias, quem nunca comprou com o vendedor 7 dias, uma unica compra e sem pedido ha 7 dias 7 dias, e quem comprou nos ultimos 30 dias pela frequencia do historico com maximo de 30 dias)"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Regras de planejamento\n\nparametros \"Ative este cliente! (Nunca comprou)\":\n    do time(\"televendas\")\n    quando sem venda\n    frequencia de 7 dias\n\nparametros \"Manter a regularidade de compra (comprou nos últimos 30d)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 30 dias\n    frequencia de 30 dias\n\nparametros \"Compra única e sem pedido há 7 dias ou mais\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 31 dias e 60 dias\n    frequencia de 7 dias\n\nparametros \"Sem pedido nos últimos 60 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 61 dias e 365 dias\n    frequencia de 7 dias\n\nparametros \"Atendimento ao cliente que não se enquadrou nas demais regras\":\n    do time(\"televendas\")\n    frequencia de 7 dias\n",
+     "premissas": [
+      "Time 'televendas' com vendedores todostelevendas ativados, como nas regras de referência.",
+      "Nunca comprou foi modelado com 'sem venda'.",
+      "Não há no contexto um filtro de contagem de pedidos; 'compra única' foi aproximada por recência de 31 a 60 dias, o que não garante que o cliente tenha só um pedido.",
+      "'Frequência do histórico com máximo de 30 dias' foi simplificada para frequência fixa de 30 dias.",
+      "'Comprou nos últimos 30 dias' usa recência de positivação em 30 dias, vindo antes dos demais blocos.",
+      "'Sem pedido nos últimos 60 dias' foi modelado como recência de 61 a 365 dias; o bloco final de 7 dias cobre o restante.",
+      "Ordem dos blocos: nunca comprou, comprou em 30 dias, compra única, sem pedido em 60 dias, regra final."
+     ],
+     "perguntas": [
+      "Existe filtro GOBR para clientes com apenas uma compra? A aproximação por recência não o substitui.",
+      "A frequência pelo histórico deve ser calculada pelo sistema ou pode ser fixa em 30 dias?",
+      "'Nunca comprou com o vendedor' vale só para o vendedor ou para qualquer vendedor da empresa (global)?",
+      "Clientes que compraram há mais de 365 dias caem na regra final de 7 dias. Está correto?",
+      "Quem comprou nos últimos 7 dias deve ser bloqueado (não agendar) antes da frequência de 30 dias?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "233068e88a628341269faac1a58cd3d87f63b829b51f5e1653121dbc58049d9a",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [],
+     "faltando": [
+      "grupo compra unica (televendas: sem pedido nos ultimos 60 dias a cada 7 dias, quem nunca comprou com o vendedor 7 dias, uma unica compra e sem pedido ha 7 dias 7 dias, e quem comprou nos ultimos 30 dias pela frequencia do historico com maximo de 30 dias)"
+     ],
+     "nao_conferiveis": [],
+     "aceita": false,
+     "para_correcao": [
+      {
+       "codigo": "exigencia_faltando",
+       "linha": null,
+       "texto": "a mensagem pede grupo compra unica (televendas: sem pedido nos ultimos 60 dias a cada 7 dias, quem nunca comprou com o vendedor 7 dias, uma unica compra e sem pedido ha 7 dias 7 dias, e quem comprou nos ultimos 30 dias pela frequencia do historico com maximo de 30 dias)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "teste_214",
+   "rota": "regras",
+   "status": "aceita",
+   "n_tentativas": 1,
+   "G1_forma_1a": true,
+   "E1_completa_1a": true,
+   "aceita_ao_fim": true,
+   "faltando_1a": [],
+   "faltando_fim": [],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 7,
+   "perguntas": 6,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_108.gobr",
+    "referencias/regra_174.gobr",
+    "referencias/regra_225.gobr"
+   ],
+   "tokens": {
+    "entrada": 6500,
+    "saida": 1094,
+    "chamadas": 1
+   },
+   "segundos": 12.81,
+   "leitura": null,
+   "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Regras de não agendamento\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\n## Regras de agendamento\n\nparametros \"Freq. de 21d para compra única no ramo 29\":\n    do time(\"televendas\")\n    quando unica compra com o vendedor\n        e ramo de atividade igual(\"29\")\n    frequencia de 21 dias\n    preferencia nos dias uteis e no sabado\n\nparametros \"Freq. de 14d para compra única\":\n    do time(\"televendas\")\n    quando unica compra com o vendedor\n    frequencia de 14 dias\n    preferencia nos dias uteis e no sabado\n\nparametros \"Freq. de 10d para ativos com frequência histórica abaixo de 14d\":\n    do time(\"televendas\")\n    quando ativos para o vendedor\n        e frequencia historica menor que 14 dias\n    frequencia de 10 dias\n    preferencia nos dias uteis e no sabado\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Regras de não agendamento\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\n## Regras de agendamento\n\nparametros \"Freq. de 21d para compra única no ramo 29\":\n    do time(\"televendas\")\n    quando unica compra com o vendedor\n        e ramo de atividade igual(\"29\")\n    frequencia de 21 dias\n    preferencia nos dias uteis e no sabado\n\nparametros \"Freq. de 14d para compra única\":\n    do time(\"televendas\")\n    quando unica compra com o vendedor\n    frequencia de 14 dias\n    preferencia nos dias uteis e no sabado\n\nparametros \"Freq. de 10d para ativos com frequência histórica abaixo de 14d\":\n    do time(\"televendas\")\n    quando ativos para o vendedor\n        e frequencia historica menor que 14 dias\n    frequencia de 10 dias\n    preferencia nos dias uteis e no sabado\n",
+     "premissas": [
+      "Time 'televendas' com vendedores todostelevendas ativados, como na regra 225.",
+      "Inadimplentes bloqueados no primeiro bloco, que tem precedência sobre os demais.",
+      "O ramo 29 só tem tratamento diferenciado para quem comprou uma única vez (21 dias); os demais ramos ficam em 14 dias.",
+      "O bloco do ramo 29 vem antes do bloco geral de compra única, porque os blocos são avaliados em ordem.",
+      "'De segunda a sábado' foi traduzido como 'preferencia nos dias uteis e no sabado' em todos os blocos de agendamento.",
+      "'Ativos' foi interpretado como ciclo 'ativos para o vendedor'.",
+      "Não há bloco final sem filtro."
+     ],
+     "perguntas": [
+      "Clientes que não se encaixam em nenhum bloco (prospects, inativos, ativos com frequência histórica de 14 dias ou mais) ficam sem regra e mantêm a parametrização anterior. É isso mesmo, ou deve haver uma frequência padrão?",
+      "O ramo 29 deve ter tratamento diferente também para os ativos com frequência abaixo de 14 dias, ou só para compra única?",
+      "Se um cliente for ativo e também tiver compra única, vale a regra de 14 dias (ou 21 dias no ramo 29) ou a de 10 dias? Assumi que vale a de compra única, por vir antes.",
+      "Prospects (nunca compraram com o vendedor) devem ser agendados? Com que frequência?",
+      "A restrição de segunda a sábado vale também para o bloqueio de inadimplentes? Assumi que não se aplica, já que não há agendamento.",
+      "Qual é o critério de 'ativo': o ciclo de vida ativo com o vendedor ou uma janela de recência (por exemplo, compra nos últimos 90 dias)?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "ff66554b143b8521800f2459df3605ae983f5b552e679c134f8a2d38cd5b0a7c",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [
+      {
+       "codigo": "sem_regra_final",
+       "texto": "Não há bloco final sem filtro para a fonte time(televendas): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+      }
+     ],
+     "faltando": [],
+     "nao_conferiveis": [],
+     "aceita": true,
+     "para_correcao": []
+    }
+   ]
+  },
+  {
+   "id": "teste_242",
+   "rota": "regras",
+   "status": "aceita",
+   "n_tentativas": 2,
+   "G1_forma_1a": true,
+   "E1_completa_1a": false,
+   "aceita_ao_fim": true,
+   "faltando_1a": [
+    "número 91 (frequencia de 91 a 180 e ultimo pedido entre 120 e 180 dias atras, 15 dias)"
+   ],
+   "faltando_fim": [],
+   "recusas_fim": [],
+   "nao_conferiveis": 0,
+   "premissas": 6,
+   "perguntas": 7,
+   "agentes": [
+    "leitor",
+    "triagem",
+    "pesquisador",
+    "redator",
+    "revisor",
+    "pesquisador",
+    "redator",
+    "revisor"
+   ],
+   "regras": [
+    "referencias/regra_190.gobr",
+    "referencias/regra_218.gobr",
+    "referencias/regra_121.gobr"
+   ],
+   "tokens": {
+    "entrada": 12994,
+    "saida": 3191,
+    "chamadas": 2
+   },
+   "segundos": 37.12,
+   "leitura": null,
+   "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Parâmetros de planejamento\n# Atenção: o critério de frequência histórica de compra (0 a 30, 61 a 90 e 91 a 180 dias) não tem sintaxe conhecida nos exemplos e não foi aplicado como filtro. Cada bloco usa só a recência do último pedido.\n\nparametros \"Freq. histórica de 0 a 30d e último pedido entre 20 e 30d: freq. de 21d\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 20 dias e 30 dias\n    frequencia de 21 dias\n\nparametros \"Freq. histórica de 61 a 90d e último pedido entre 61 e 90d: freq. de 15d\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 61 dias e 90 dias\n    frequencia de 15 dias\n\nparametros \"Freq. histórica de 91 a 180d e último pedido entre 120 e 180d: freq. de 15d\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 120 dias e 180 dias\n    frequencia de 15 dias\n",
+   "tentativas": [
+    {
+     "n": 1,
+     "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Parâmetros de planejamento\n# Atenção: o filtro de frequência histórica de compra (0-30, 61-90, 91-180 dias) não foi modelado, pois não há sintaxe conhecida para ele. Os blocos usam apenas a recência do último pedido.\n\nparametros \"Freq. de 21d para último pedido entre 20 e 30 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 20 dias e 30 dias\n    frequencia de 21 dias\n\nparametros \"Freq. de 15d para último pedido entre 61 e 90 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 61 dias e 90 dias\n    frequencia de 15 dias\n\nparametros \"Freq. de 15d para último pedido entre 120 e 180 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 120 dias e 180 dias\n    frequencia de 15 dias\n",
+     "premissas": [
+      "Time chamado \"televendas\", com vendedores todostelevendas ativados, como na regra 121.",
+      "A frequência histórica de compra não virou filtro: não há sintaxe conhecida para isso no contexto. Só a recência do último pedido foi usada.",
+      "A recência usa \"recencia de positivacao entre X dias e Y dias\", como na regra 190.",
+      "A ordem dos blocos segue a da descrição. As faixas de recência não se sobrepõem, então a ordem não altera o resultado.",
+      "Os prazos de 21 e 15 dias são frequências fixas de atendimento.",
+      "Nenhum bloco final sem filtro foi criado, porque a descrição não o pede."
+     ],
+     "perguntas": [
+      "Como filtrar pela frequência histórica de compra (0-30, 61-90, 91-180 dias)? Ela deve ser combinada com a recência, ou a recência basta?",
+      "Quem tem último pedido entre 30 e 61 dias, entre 90 e 120 dias ou acima de 180 dias fica sem regra. Qual frequência esses clientes devem ter?",
+      "Quem nunca comprou (prospect) ou tem última compra há menos de 20 dias fica sem regra. Qual frequência esses clientes devem ter?",
+      "Deseja um bloco final sem filtro para os clientes restantes?",
+      "A faixa de 91 a 180 dias de frequência com recência de 120 a 180 dias deixa o intervalo de 91 a 120 dias sem cobertura. É intencional?",
+      "Os limites das faixas são inclusivos? Há sobreposição em 30, 90 e 120 dias, por exemplo.",
+      "Há clientes que devem ficar fora do agendamento, como filiais ou CNPJ baixado, como na regra 121?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "a3ee605035400c22b1fce1f7d8d038e0dc1a8aa167c22962905ba6e2e693c644",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [
+      {
+       "codigo": "sem_regra_final",
+       "texto": "Não há bloco final sem filtro para a fonte time(televendas): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+      }
+     ],
+     "faltando": [
+      "número 91 (frequencia de 91 a 180 e ultimo pedido entre 120 e 180 dias atras, 15 dias)"
+     ],
+     "nao_conferiveis": [],
+     "aceita": false,
+     "para_correcao": [
+      {
+       "codigo": "exigencia_faltando",
+       "linha": null,
+       "texto": "a mensagem pede número 91 (frequencia de 91 a 180 e ultimo pedido entre 120 e 180 dias atras, 15 dias)"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Parâmetros de planejamento\n# Atenção: o critério de frequência histórica de compra (0 a 30, 61 a 90 e 91 a 180 dias) não tem sintaxe conhecida nos exemplos e não foi aplicado como filtro. Cada bloco usa só a recência do último pedido.\n\nparametros \"Freq. histórica de 0 a 30d e último pedido entre 20 e 30d: freq. de 21d\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 20 dias e 30 dias\n    frequencia de 21 dias\n\nparametros \"Freq. histórica de 61 a 90d e último pedido entre 61 e 90d: freq. de 15d\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 61 dias e 90 dias\n    frequencia de 15 dias\n\nparametros \"Freq. histórica de 91 a 180d e último pedido entre 120 e 180d: freq. de 15d\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 120 dias e 180 dias\n    frequencia de 15 dias\n",
+     "premissas": [
+      "Time 'televendas' com todos os vendedores televendas ativados, como nos exemplos.",
+      "Não há sintaxe conhecida para filtrar por frequência histórica de compra; os blocos filtram só pela recência do último pedido.",
+      "As faixas de frequência histórica (0 a 30, 61 a 90, 91 a 180 dias) ficam registradas no nome dos blocos e em comentário, sem efeito na avaliação.",
+      "Os intervalos de recência não se sobrepõem, então a ordem dos blocos não altera o resultado.",
+      "Clientes fora dessas faixas ficam sem regra: não criei bloco final sem filtro, porque a descrição não pede."
+     ],
+     "perguntas": [
+      "Existe um filtro de frequência histórica de compra no GOBR? Sem ele, a faixa de frequência não restringe nenhum bloco.",
+      "O que fazer com clientes com último pedido em outras faixas (0 a 19, 31 a 60, 91 a 119 e mais de 180 dias) e com prospects sem pedido? Hoje ficam sem regra.",
+      "Os limites 30/61 e 90/91 estão corretos? Os dias 31 a 60 ficam sem regra e o dia 90 pertence ao bloco de 61 a 90.",
+      "A frequência histórica e a recência devem valer juntas (E) ou basta uma das duas?",
+      "Quer um bloco final sem filtro para os clientes restantes? Se sim, com quantos dias?"
+     ],
+     "saida_valida": true,
+     "finish_reason": "tool_use",
+     "chave": "8c1e74803beb3ded8dff2af68b10f57a6bc499b872d2bc8bd36a3e7dc1bbb571",
+     "aceita_forma": true,
+     "recusas": [],
+     "avisos": [
+      {
+       "codigo": "sem_regra_final",
+       "texto": "Não há bloco final sem filtro para a fonte time(televendas): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+      }
+     ],
+     "faltando": [],
+     "nao_conferiveis": [],
+     "aceita": true,
+     "para_correcao": []
+    }
+   ]
+  }
+ ]
+}

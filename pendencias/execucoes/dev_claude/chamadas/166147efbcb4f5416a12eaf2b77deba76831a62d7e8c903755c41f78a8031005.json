@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\n\\n## Definição de times\\n\\ntime \\\"televendas\\\":\\n    vendedores todostelevendas ativados\\n\\n\\n## Regras de planejamento\\n\\nparametros \\\"Prospect\\\":\\n    do time(\\\"televendas\\\")\\n    quando no ciclo de vida prospect com a empresa\\n    frequencia de 7 dias\\n\\nparametros \\\"Ativo\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao global em 60 dias\\n    frequencia de 14 dias\\n\\nparametros \\\"Risco de inatividade\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao global em 90 dias\\n    frequencia de 7 dias\\n\\nparametros \\\"Inativo + 90d\\\":\\n    do time(\\\"televendas\\\")\\n    frequencia de 28 dias\", \"premissas\": [\"A descrição não cita o time; assumi o time \\\"televendas\\\" (vendedores todostelevendas ativados), como nas regras de exemplo.\", \"Prospect fica em primeiro lugar para que prospects sempre recebam 7 dias, e não caiam em Ativo, Risco ou Inativo.\", \"Ativo e Risco de inatividade usam recência de positivação global (pedido com qualquer vendedor da empresa), como nas regras 224 e 197.\", \"Risco de inatividade usa o filtro de 90 dias e fica depois de Ativo. Na prática, pega só quem comprou entre 60 e 90 dias atrás.\", \"Inativo é o último bloco, sem filtro: pega quem sobrou, ou seja, sem pedido há mais de 90 dias.\", \"Não incluí blocos de não agendamento (baixados na Receita, inadimplentes, rota na semana), porque a descrição não os cita.\", \"Usei \\\"Regra Infinitto\\\" apenas como identificação; ela não aparece no GOBR.\"], \"perguntas\": [\"Qual é o time ou a carteira da regra? Televendas, outro time ou todos os vendedores?\", \"Quer bloquear clientes baixados na Receita Federal, inadimplentes ou com rota na semana antes das frequências?\", \"A recência deve considerar pedidos com qualquer vendedor da empresa (global) ou só do grupo do time?\", \"Prospect deve vir antes das demais regras? Assim, mesmo que tenha pedido antigo, ele recebe 7 dias.\", \"Inativo com mais de 90 dias fica sempre em 28 dias, sem limite? Ou, a partir de certo tempo sem comprar (ex.: 180 dias), o cliente deve sair da agenda?\", \"Clientes que nunca compraram e não são prospect caem em Inativo (28 dias). Isso está correto?\"]}",
+ "tokens_entrada": 4738,
+ "tokens_saida": 1255,
+ "tokens_raciocinio": null,
+ "tokens_total": 5993,
+ "segundos": 10.02,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:08:53-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 10.023,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "da6972792bfe46fff76167b5fbbf0e0511f24db91cdc1261c449bc0fb979a8f4",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:09:03-03:00",
+ "chave": "166147efbcb4f5416a12eaf2b77deba76831a62d7e8c903755c41f78a8031005"
+}

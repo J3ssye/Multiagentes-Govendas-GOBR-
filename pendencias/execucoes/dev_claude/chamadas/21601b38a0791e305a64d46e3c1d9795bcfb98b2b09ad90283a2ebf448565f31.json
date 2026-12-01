@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\n### Definição de times\\n\\ntime \\\"televendas\\\":\\n    vendedores todostelevendas ativados\\n\\n### Bloqueios\\n\\nparametros \\\"Não agendar inadimplentes\\\":\\n    do time(\\\"televendas\\\")\\n    quando inadimplentes\\n    nao agendar\\n\\nparametros \\\"Não agendar clientes com data da rota na semana\\\":\\n    do time(\\\"televendas\\\")\\n    quando data da rota na semana\\n    nao agendar\\n\\n### Frequência por perfil\\n\\nparametros \\\"Prospects\\\":\\n    do time(\\\"televendas\\\")\\n    quando no ciclo de vida prospect com a empresa\\n    frequencia de 14 dias\\n\\nparametros \\\"Ativos (compra de 0 a 60 dias)\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao em 60 dias\\n    frequencia de 14 dias\\n\\nparametros \\\"Risco de inatividade (60 a 90 dias sem comprar)\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao em 90 dias\\n    frequencia de 7 dias\\n\\nparametros \\\"Inativos 90 dias\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao em 120 dias\\n    frequencia de 14 dias\\n\\nparametros \\\"Inativos 120 dias\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao em 150 dias\\n    frequencia de 21 dias\\n\\nparametros \\\"Inativos 150 dias\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao em 180 dias\\n    frequencia de 28 dias\\n\\n### Regra final\\n\\nparametros \\\"Clientes não mapeados nas regras\\\":\\n    do time(\\\"televendas\\\")\\n    nao agendar\", \"premissas\": [\"Adicionado bloco 'Não agendar inadimplentes' com o filtro 'inadimplentes', como pedido pela validação; o filtro não aparece nos exemplos, então a sintaxe exata deve ser conferida.\", \"Inadimplentes e clientes com rota na semana ficam nos primeiros blocos. Assim não recebem frequência e as frequências valem só para quem está fora da rota da semana.\", \"Time 'televendas' = vendedores todostelevendas ativados.\", \"Faixas de inatividade tratadas como janelas sucessivas: 90 a 120 dias a cada 14 dias, 120 a 150 dias a cada 21 dias e 150 a 180 dias a cada 28 dias.\", \"Prospect é quem nunca comprou (ciclo de vida prospect) e vem antes dos blocos de recência.\", \"Mantido o bloco final que não agenda quem sobrou, ou seja, quem está sem compra há mais de 180 dias.\", \"A capacidade de 35 clientes por dia não tem sintaxe nos exemplos do GOBR e ficou fora do arquivo.\", \"Não incluí bloco para baixados na Receita Federal, porque a descrição não pede.\"], \"perguntas\": [\"Como o limite de 35 clientes por dia deve ser aplicado? Ele provavelmente é configurado fora das regras de parametrização.\", \"Clientes sem compra há mais de 180 dias não são agendados. É isso mesmo, ou devem seguir os 28 dias do 'Inativo 150 dias'?\", \"Clientes baixados na Receita Federal também devem ficar sem agendamento?\", \"Inadimplente é definido por qual critério no sistema? O filtro 'inadimplentes' existe na empresa?\", \"Clientes com rota na semana ficam sem ligação mesmo que sejam prospects ou estejam no risco de inatividade. Confirma?\", \"Os blocos 'Ativos' e 'Risco de inatividade' consideram compras com qualquer vendedor ou só do mesmo grupo?\"]}",
+ "tokens_entrada": 8579,
+ "tokens_saida": 1900,
+ "tokens_raciocinio": null,
+ "tokens_total": 10479,
+ "segundos": 14.3,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:03:53-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 14.297,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "e320334c8b3b4e31edd521aa3f7453de5982f9130a62a2e7f20ee1979fed807f",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:04:07-03:00",
+ "chave": "21601b38a0791e305a64d46e3c1d9795bcfb98b2b09ad90283a2ebf448565f31"
+}

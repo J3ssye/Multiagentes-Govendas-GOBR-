@@ -1,0 +1,65 @@
+{
+ "id": "sint_quinzenal_mensal",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 6,
+ "perguntas": 4,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_149.gobr",
+  "referencias/regra_143.gobr",
+  "referencias/regra_221.gobr"
+ ],
+ "tokens": {
+  "entrada": 5240,
+  "saida": 1044,
+  "chamadas": 1
+ },
+ "segundos": 12.07,
+ "leitura": null,
+ "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Regras de agendamento\n\nparametros \"Compra nos últimos 30 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 30 dias\n    frequencia de 14 dias\n    preferencia nos dias uteis\n\nparametros \"Sem compra há mais de 30 dias ou nunca comprou\":\n    do time(\"televendas\")\n    frequencia de 28 dias\n    preferencia nos dias uteis\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Regras de agendamento\n\nparametros \"Compra nos últimos 30 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 30 dias\n    frequencia de 14 dias\n    preferencia nos dias uteis\n\nparametros \"Sem compra há mais de 30 dias ou nunca comprou\":\n    do time(\"televendas\")\n    frequencia de 28 dias\n    preferencia nos dias uteis\n",
+   "premissas": [
+    "Time 'televendas' com vendedores todostelevendas ativados, como nos exemplos.",
+    "'Comprou nos últimos 30 dias' foi modelado como recencia de positivacao em 30 dias (compra com o vendedor, não global).",
+    "'Segunda a sexta' foi modelado como 'preferencia nos dias uteis' (sem sábado), por analogia com 'dias uteis e no sabado' dos exemplos.",
+    "O segundo bloco não tem filtro e funciona como regra final: capta quem não compra há mais de 30 dias e prospects/quem nunca comprou.",
+    "A ordem dos blocos é: primeiro quem comprou em 30 dias, depois o restante.",
+    "Não foi criado bloco de 'nao agendar'; todos os clientes do time recebem frequência."
+   ],
+   "perguntas": [
+    "A compra dos últimos 30 dias vale só com o próprio vendedor ou com qualquer vendedor da empresa (recência global)?",
+    "Filiais ou clientes bloqueados devem ficar sem agendamento?",
+    "A preferência 'segunda a sexta' deve ser rígida (nunca sábado) ou só uma preferência?",
+    "Clientes inativos há muito tempo (ex.: mais de 360 dias) também devem ser ligados a cada 28 dias?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "f143e4859c4f7282806c029f7e2a009faccb8af1dc2fda8cbd6075d86c9d2449",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

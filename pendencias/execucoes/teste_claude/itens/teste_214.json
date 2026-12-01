@@ -1,0 +1,73 @@
+{
+ "id": "teste_214",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 7,
+ "perguntas": 6,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_108.gobr",
+  "referencias/regra_174.gobr",
+  "referencias/regra_225.gobr"
+ ],
+ "tokens": {
+  "entrada": 6500,
+  "saida": 1094,
+  "chamadas": 1
+ },
+ "segundos": 12.81,
+ "leitura": null,
+ "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Regras de não agendamento\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\n## Regras de agendamento\n\nparametros \"Freq. de 21d para compra única no ramo 29\":\n    do time(\"televendas\")\n    quando unica compra com o vendedor\n        e ramo de atividade igual(\"29\")\n    frequencia de 21 dias\n    preferencia nos dias uteis e no sabado\n\nparametros \"Freq. de 14d para compra única\":\n    do time(\"televendas\")\n    quando unica compra com o vendedor\n    frequencia de 14 dias\n    preferencia nos dias uteis e no sabado\n\nparametros \"Freq. de 10d para ativos com frequência histórica abaixo de 14d\":\n    do time(\"televendas\")\n    quando ativos para o vendedor\n        e frequencia historica menor que 14 dias\n    frequencia de 10 dias\n    preferencia nos dias uteis e no sabado\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Regras de não agendamento\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\n## Regras de agendamento\n\nparametros \"Freq. de 21d para compra única no ramo 29\":\n    do time(\"televendas\")\n    quando unica compra com o vendedor\n        e ramo de atividade igual(\"29\")\n    frequencia de 21 dias\n    preferencia nos dias uteis e no sabado\n\nparametros \"Freq. de 14d para compra única\":\n    do time(\"televendas\")\n    quando unica compra com o vendedor\n    frequencia de 14 dias\n    preferencia nos dias uteis e no sabado\n\nparametros \"Freq. de 10d para ativos com frequência histórica abaixo de 14d\":\n    do time(\"televendas\")\n    quando ativos para o vendedor\n        e frequencia historica menor que 14 dias\n    frequencia de 10 dias\n    preferencia nos dias uteis e no sabado\n",
+   "premissas": [
+    "Time 'televendas' com vendedores todostelevendas ativados, como na regra 225.",
+    "Inadimplentes bloqueados no primeiro bloco, que tem precedência sobre os demais.",
+    "O ramo 29 só tem tratamento diferenciado para quem comprou uma única vez (21 dias); os demais ramos ficam em 14 dias.",
+    "O bloco do ramo 29 vem antes do bloco geral de compra única, porque os blocos são avaliados em ordem.",
+    "'De segunda a sábado' foi traduzido como 'preferencia nos dias uteis e no sabado' em todos os blocos de agendamento.",
+    "'Ativos' foi interpretado como ciclo 'ativos para o vendedor'.",
+    "Não há bloco final sem filtro."
+   ],
+   "perguntas": [
+    "Clientes que não se encaixam em nenhum bloco (prospects, inativos, ativos com frequência histórica de 14 dias ou mais) ficam sem regra e mantêm a parametrização anterior. É isso mesmo, ou deve haver uma frequência padrão?",
+    "O ramo 29 deve ter tratamento diferente também para os ativos com frequência abaixo de 14 dias, ou só para compra única?",
+    "Se um cliente for ativo e também tiver compra única, vale a regra de 14 dias (ou 21 dias no ramo 29) ou a de 10 dias? Assumi que vale a de compra única, por vir antes.",
+    "Prospects (nunca compraram com o vendedor) devem ser agendados? Com que frequência?",
+    "A restrição de segunda a sábado vale também para o bloqueio de inadimplentes? Assumi que não se aplica, já que não há agendamento.",
+    "Qual é o critério de 'ativo': o ciclo de vida ativo com o vendedor ou uma janela de recência (por exemplo, compra nos últimos 90 dias)?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "ff66554b143b8521800f2459df3605ae983f5b552e679c134f8a2d38cd5b0a7c",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [
+    {
+     "codigo": "sem_regra_final",
+     "texto": "Não há bloco final sem filtro para a fonte time(televendas): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+    }
+   ],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

@@ -1,0 +1,862 @@
+{
+ "gerado_em": "2026-11-16T20:55:21-03:00",
+ "regra_sha256": "77c0529959f7a09bf707aa14ba063dde0a979d136b5e42e9570b1f828868a203",
+ "k": 3,
+ "escolhida": "R4",
+ "config": {
+  "id": "R4",
+  "n": 20,
+  "modelo": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "max_length": 512,
+  "chars": 0,
+  "nome": "R4",
+  "descricao": "híbrido + cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 (N=20, max_length=512)"
+ },
+ "config_manual": {
+  "indice": "manual",
+  "fase1": "vetor",
+  "n": 5,
+  "max_length": 2048,
+  "nome": "manual_vetor_N5_L2048"
+ },
+ "decidido_por": "maior hit@3",
+ "situacao": {
+  "R0": "linha de base",
+  "R1": "supera R0",
+  "R2": "excluída por latência",
+  "R3": "supera R0",
+  "R4": "supera R0"
+ },
+ "lat_manual_s": 7.655,
+ "teto_s": 20.0,
+ "hit3_r0": "5/7",
+ "medidas": {
+  "M": {
+   "config": {
+    "indice": "manual",
+    "fase1": "vetor",
+    "n": 5,
+    "max_length": 2048,
+    "nome": "manual_vetor_N5_L2048"
+   },
+   "excluida": false,
+   "excluida_por": null,
+   "n_consultas": 15,
+   "metricas": {
+    "n": 15,
+    "hit@1": 0.7333333333333333,
+    "hit@3": 0.9333333333333333,
+    "hit@5": 0.9333333333333333,
+    "hit@10": 1.0,
+    "MRR": 0.8333333333333334
+   },
+   "hit3_frac": "14/15",
+   "mrr_frac": "5/6",
+   "latencia_s": 7.655,
+   "por_consulta": [
+    {
+     "id": "mdev_01",
+     "posicao": 2,
+     "tempos_s": [
+      6.315,
+      6.278
+     ],
+     "min_s": 6.278
+    },
+    {
+     "id": "mdev_02",
+     "posicao": 1,
+     "tempos_s": [
+      3.939,
+      4.031
+     ],
+     "min_s": 3.939
+    },
+    {
+     "id": "mdev_03",
+     "posicao": 1,
+     "tempos_s": [
+      4.979,
+      4.75
+     ],
+     "min_s": 4.75
+    },
+    {
+     "id": "mdev_04",
+     "posicao": 1,
+     "tempos_s": [
+      4.965,
+      4.85
+     ],
+     "min_s": 4.85
+    },
+    {
+     "id": "mdev_05",
+     "posicao": 1,
+     "tempos_s": [
+      7.492,
+      8.653
+     ],
+     "min_s": 7.492
+    },
+    {
+     "id": "mdev_06",
+     "posicao": 3,
+     "tempos_s": [
+      3.11,
+      2.973
+     ],
+     "min_s": 2.973
+    },
+    {
+     "id": "mdev_07",
+     "posicao": 1,
+     "tempos_s": [
+      7.655,
+      7.807
+     ],
+     "min_s": 7.655
+    },
+    {
+     "id": "mdev_08",
+     "posicao": 6,
+     "tempos_s": [
+      5.999,
+      6.175
+     ],
+     "min_s": 5.999
+    },
+    {
+     "id": "mdev_09",
+     "posicao": 2,
+     "tempos_s": [
+      2.862,
+      2.94
+     ],
+     "min_s": 2.862
+    },
+    {
+     "id": "mdev_10",
+     "posicao": 1,
+     "tempos_s": [
+      7.608,
+      7.536
+     ],
+     "min_s": 7.536
+    },
+    {
+     "id": "mdev_11",
+     "posicao": 1,
+     "tempos_s": [
+      6.478,
+      6.513
+     ],
+     "min_s": 6.478
+    },
+    {
+     "id": "mdev_12",
+     "posicao": 1,
+     "tempos_s": [
+      7.675,
+      7.452
+     ],
+     "min_s": 7.452
+    },
+    {
+     "id": "mdev_13",
+     "posicao": 1,
+     "tempos_s": [
+      7.766,
+      7.332
+     ],
+     "min_s": 7.332
+    },
+    {
+     "id": "mdev_14",
+     "posicao": 1,
+     "tempos_s": [
+      7.456,
+      7.333
+     ],
+     "min_s": 7.333
+    },
+    {
+     "id": "mdev_15",
+     "posicao": 1,
+     "tempos_s": [
+      3.011,
+      2.915
+     ],
+     "min_s": 2.915
+    }
+   ],
+   "divergencias": [],
+   "medido_em": "2026-11-16T20:44:29-03:00"
+  },
+  "R0": {
+   "config": {
+    "id": "R0",
+    "n": 0,
+    "modelo": "",
+    "max_length": 0,
+    "chars": 0,
+    "nome": "R0",
+    "descricao": "híbrido, sem reranker"
+   },
+   "excluida": false,
+   "excluida_por": null,
+   "n_consultas": 14,
+   "metricas": {
+    "n": 14,
+    "hit@1": 0.42857142857142855,
+    "hit@3": 0.7142857142857143,
+    "hit@5": 0.8571428571428571,
+    "hit@10": 0.9285714285714286,
+    "MRR": 0.6060966810966811
+   },
+   "hit3_frac": "5/7",
+   "mrr_frac": "16801/27720",
+   "latencia_s": 0.378,
+   "por_consulta": [
+    {
+     "id": "img_infinitto",
+     "posicao": 9,
+     "tempos_s": [
+      0.323,
+      0.273
+     ],
+     "min_s": 0.273
+    },
+    {
+     "id": "img_maxlub",
+     "posicao": 1,
+     "tempos_s": [
+      0.423,
+      0.378
+     ],
+     "min_s": 0.378
+    },
+    {
+     "id": "img_v1vidros",
+     "posicao": 2,
+     "tempos_s": [
+      0.377,
+      0.353
+     ],
+     "min_s": 0.353
+    },
+    {
+     "id": "sint_ramos_12_19",
+     "posicao": 1,
+     "tempos_s": [
+      0.3,
+      0.273
+     ],
+     "min_s": 0.273
+    },
+    {
+     "id": "sint_vendedora_sandra",
+     "posicao": 1,
+     "tempos_s": [
+      0.339,
+      0.296
+     ],
+     "min_s": 0.296
+    },
+    {
+     "id": "sint_prospeccao_50_53",
+     "posicao": 1,
+     "tempos_s": [
+      0.346,
+      0.371
+     ],
+     "min_s": 0.346
+    },
+    {
+     "id": "sint_quinzenal_mensal",
+     "posicao": 11,
+     "tempos_s": [
+      0.301,
+      0.264
+     ],
+     "min_s": 0.264
+    },
+    {
+     "id": "sint_bloqueios_rota_hoje",
+     "posicao": 2,
+     "tempos_s": [
+      0.411,
+      0.306
+     ],
+     "min_s": 0.306
+    },
+    {
+     "id": "sint_bloqueio_30d_prospect_14_ativo_7",
+     "posicao": 1,
+     "tempos_s": [
+      0.291,
+      0.249
+     ],
+     "min_s": 0.249
+    },
+    {
+     "id": "sint_televendas_x_campo",
+     "posicao": 3,
+     "tempos_s": [
+      0.306,
+      0.263
+     ],
+     "min_s": 0.263
+    },
+    {
+     "id": "sint_ramo_e_ciclo_de_vida",
+     "posicao": 2,
+     "tempos_s": [
+      0.414,
+      0.289
+     ],
+     "min_s": 0.289
+    },
+    {
+     "id": "sint_campo_pf_ramo17",
+     "posicao": 4,
+     "tempos_s": [
+      0.296,
+      0.315
+     ],
+     "min_s": 0.296
+    },
+    {
+     "id": "sint_30_dias_sem_choque",
+     "posicao": 1,
+     "tempos_s": [
+      0.286,
+      0.268
+     ],
+     "min_s": 0.268
+    },
+    {
+     "id": "sint_regra_grande_regioes",
+     "posicao": 5,
+     "tempos_s": [
+      0.325,
+      0.298
+     ],
+     "min_s": 0.298
+    }
+   ],
+   "divergencias": [],
+   "medido_em": "2026-11-16T20:44:40-03:00"
+  },
+  "R1": {
+   "config": {
+    "id": "R1",
+    "n": 5,
+    "modelo": "BAAI/bge-reranker-v2-m3",
+    "max_length": 2048,
+    "chars": 1000,
+    "nome": "R1",
+    "descricao": "híbrido + BAAI/bge-reranker-v2-m3 (N=5, texto curto (1000 caracteres))"
+   },
+   "excluida": false,
+   "excluida_por": null,
+   "n_consultas": 14,
+   "metricas": {
+    "n": 14,
+    "hit@1": 0.6428571428571429,
+    "hit@3": 0.7857142857142857,
+    "hit@5": 0.8571428571428571,
+    "hit@10": 0.9285714285714286,
+    "MRR": 0.7227633477633477
+   },
+   "hit3_frac": "11/14",
+   "mrr_frac": "4007/5544",
+   "latencia_s": 8.937,
+   "por_consulta": [
+    {
+     "id": "img_infinitto",
+     "posicao": 9,
+     "tempos_s": [
+      5.073,
+      5.317
+     ],
+     "min_s": 5.073
+    },
+    {
+     "id": "img_maxlub",
+     "posicao": 3,
+     "tempos_s": [
+      7.414,
+      8.987
+     ],
+     "min_s": 7.414
+    },
+    {
+     "id": "img_v1vidros",
+     "posicao": 4,
+     "tempos_s": [
+      7.465,
+      7.205
+     ],
+     "min_s": 7.205
+    },
+    {
+     "id": "sint_ramos_12_19",
+     "posicao": 1,
+     "tempos_s": [
+      6.764,
+      5.899
+     ],
+     "min_s": 5.899
+    },
+    {
+     "id": "sint_vendedora_sandra",
+     "posicao": 1,
+     "tempos_s": [
+      6.016,
+      7.442
+     ],
+     "min_s": 6.016
+    },
+    {
+     "id": "sint_prospeccao_50_53",
+     "posicao": 1,
+     "tempos_s": [
+      8.593,
+      16.386
+     ],
+     "min_s": 8.593
+    },
+    {
+     "id": "sint_quinzenal_mensal",
+     "posicao": 11,
+     "tempos_s": [
+      9.495,
+      8.937
+     ],
+     "min_s": 8.937
+    },
+    {
+     "id": "sint_bloqueios_rota_hoje",
+     "posicao": 1,
+     "tempos_s": [
+      10.496,
+      7.477
+     ],
+     "min_s": 7.477
+    },
+    {
+     "id": "sint_bloqueio_30d_prospect_14_ativo_7",
+     "posicao": 1,
+     "tempos_s": [
+      4.93,
+      5.247
+     ],
+     "min_s": 4.93
+    },
+    {
+     "id": "sint_televendas_x_campo",
+     "posicao": 1,
+     "tempos_s": [
+      7.169,
+      5.964
+     ],
+     "min_s": 5.964
+    },
+    {
+     "id": "sint_ramo_e_ciclo_de_vida",
+     "posicao": 1,
+     "tempos_s": [
+      5.943,
+      5.887
+     ],
+     "min_s": 5.887
+    },
+    {
+     "id": "sint_campo_pf_ramo17",
+     "posicao": 1,
+     "tempos_s": [
+      5.31,
+      5.524
+     ],
+     "min_s": 5.31
+    },
+    {
+     "id": "sint_30_dias_sem_choque",
+     "posicao": 3,
+     "tempos_s": [
+      5.078,
+      5.115
+     ],
+     "min_s": 5.078
+    },
+    {
+     "id": "sint_regra_grande_regioes",
+     "posicao": 1,
+     "tempos_s": [
+      5.895,
+      5.434
+     ],
+     "min_s": 5.434
+    }
+   ],
+   "divergencias": [],
+   "medido_em": "2026-11-16T20:47:58-03:00"
+  },
+  "R2": {
+   "config": {
+    "id": "R2",
+    "n": 10,
+    "modelo": "BAAI/bge-reranker-v2-m3",
+    "max_length": 2048,
+    "chars": 1000,
+    "nome": "R2",
+    "descricao": "híbrido + BAAI/bge-reranker-v2-m3 (N=10, texto curto (1000 caracteres))"
+   },
+   "excluida": true,
+   "excluida_por": {
+    "consulta": "sint_televendas_x_campo",
+    "tempos_s": [
+     14.104,
+     14.413
+    ],
+    "limite_s": 12.345
+   },
+   "n_consultas": 14,
+   "consultas_medidas": 9,
+   "divergencias": [],
+   "medido_em": "2026-11-16T20:51:46-03:00"
+  },
+  "R3": {
+   "config": {
+    "id": "R3",
+    "n": 10,
+    "modelo": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "max_length": 512,
+    "chars": 0,
+    "nome": "R3",
+    "descricao": "híbrido + cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 (N=10, max_length=512)"
+   },
+   "excluida": false,
+   "excluida_por": null,
+   "n_consultas": 14,
+   "metricas": {
+    "n": 14,
+    "hit@1": 0.7142857142857143,
+    "hit@3": 0.7857142857142857,
+    "hit@5": 0.9285714285714286,
+    "hit@10": 0.9285714285714286,
+    "MRR": 0.7886363636363637
+   },
+   "hit3_frac": "11/14",
+   "mrr_frac": "347/440",
+   "latencia_s": 1.824,
+   "por_consulta": [
+    {
+     "id": "img_infinitto",
+     "posicao": 1,
+     "tempos_s": [
+      1.531,
+      1.404
+     ],
+     "min_s": 1.404
+    },
+    {
+     "id": "img_maxlub",
+     "posicao": 5,
+     "tempos_s": [
+      1.735,
+      1.736
+     ],
+     "min_s": 1.735
+    },
+    {
+     "id": "img_v1vidros",
+     "posicao": 4,
+     "tempos_s": [
+      1.578,
+      1.705
+     ],
+     "min_s": 1.578
+    },
+    {
+     "id": "sint_ramos_12_19",
+     "posicao": 1,
+     "tempos_s": [
+      1.447,
+      1.48
+     ],
+     "min_s": 1.447
+    },
+    {
+     "id": "sint_vendedora_sandra",
+     "posicao": 1,
+     "tempos_s": [
+      1.347,
+      1.414
+     ],
+     "min_s": 1.347
+    },
+    {
+     "id": "sint_prospeccao_50_53",
+     "posicao": 1,
+     "tempos_s": [
+      1.631,
+      1.433
+     ],
+     "min_s": 1.433
+    },
+    {
+     "id": "sint_quinzenal_mensal",
+     "posicao": 11,
+     "tempos_s": [
+      1.524,
+      1.543
+     ],
+     "min_s": 1.524
+    },
+    {
+     "id": "sint_bloqueios_rota_hoje",
+     "posicao": 1,
+     "tempos_s": [
+      1.83,
+      1.824
+     ],
+     "min_s": 1.824
+    },
+    {
+     "id": "sint_bloqueio_30d_prospect_14_ativo_7",
+     "posicao": 1,
+     "tempos_s": [
+      1.5,
+      1.448
+     ],
+     "min_s": 1.448
+    },
+    {
+     "id": "sint_televendas_x_campo",
+     "posicao": 1,
+     "tempos_s": [
+      1.822,
+      1.641
+     ],
+     "min_s": 1.641
+    },
+    {
+     "id": "sint_ramo_e_ciclo_de_vida",
+     "posicao": 1,
+     "tempos_s": [
+      1.656,
+      1.566
+     ],
+     "min_s": 1.566
+    },
+    {
+     "id": "sint_campo_pf_ramo17",
+     "posicao": 1,
+     "tempos_s": [
+      1.692,
+      1.673
+     ],
+     "min_s": 1.673
+    },
+    {
+     "id": "sint_30_dias_sem_choque",
+     "posicao": 2,
+     "tempos_s": [
+      1.767,
+      1.63
+     ],
+     "min_s": 1.63
+    },
+    {
+     "id": "sint_regra_grande_regioes",
+     "posicao": 1,
+     "tempos_s": [
+      1.784,
+      1.74
+     ],
+     "min_s": 1.74
+    }
+   ],
+   "divergencias": [],
+   "medido_em": "2026-11-16T20:53:55-03:00"
+  },
+  "R4": {
+   "config": {
+    "id": "R4",
+    "n": 20,
+    "modelo": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "max_length": 512,
+    "chars": 0,
+    "nome": "R4",
+    "descricao": "híbrido + cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 (N=20, max_length=512)"
+   },
+   "excluida": false,
+   "excluida_por": null,
+   "n_consultas": 14,
+   "metricas": {
+    "n": 14,
+    "hit@1": 0.7857142857142857,
+    "hit@3": 0.8571428571428571,
+    "hit@5": 0.9285714285714286,
+    "hit@10": 1.0,
+    "MRR": 0.8446428571428571
+   },
+   "hit3_frac": "6/7",
+   "mrr_frac": "473/560",
+   "latencia_s": 3.551,
+   "por_consulta": [
+    {
+     "id": "img_infinitto",
+     "posicao": 1,
+     "tempos_s": [
+      2.811,
+      2.871
+     ],
+     "min_s": 2.811
+    },
+    {
+     "id": "img_maxlub",
+     "posicao": 5,
+     "tempos_s": [
+      3.054,
+      2.972
+     ],
+     "min_s": 2.972
+    },
+    {
+     "id": "img_v1vidros",
+     "posicao": 8,
+     "tempos_s": [
+      2.685,
+      2.687
+     ],
+     "min_s": 2.685
+    },
+    {
+     "id": "sint_ramos_12_19",
+     "posicao": 1,
+     "tempos_s": [
+      2.547,
+      2.636
+     ],
+     "min_s": 2.547
+    },
+    {
+     "id": "sint_vendedora_sandra",
+     "posicao": 1,
+     "tempos_s": [
+      2.552,
+      2.432
+     ],
+     "min_s": 2.432
+    },
+    {
+     "id": "sint_prospeccao_50_53",
+     "posicao": 1,
+     "tempos_s": [
+      2.823,
+      2.888
+     ],
+     "min_s": 2.823
+    },
+    {
+     "id": "sint_quinzenal_mensal",
+     "posicao": 1,
+     "tempos_s": [
+      3.025,
+      3.168
+     ],
+     "min_s": 3.025
+    },
+    {
+     "id": "sint_bloqueios_rota_hoje",
+     "posicao": 1,
+     "tempos_s": [
+      3.551,
+      3.6
+     ],
+     "min_s": 3.551
+    },
+    {
+     "id": "sint_bloqueio_30d_prospect_14_ativo_7",
+     "posicao": 1,
+     "tempos_s": [
+      3.09,
+      2.993
+     ],
+     "min_s": 2.993
+    },
+    {
+     "id": "sint_televendas_x_campo",
+     "posicao": 1,
+     "tempos_s": [
+      3.321,
+      3.188
+     ],
+     "min_s": 3.188
+    },
+    {
+     "id": "sint_ramo_e_ciclo_de_vida",
+     "posicao": 1,
+     "tempos_s": [
+      3.106,
+      3.454
+     ],
+     "min_s": 3.106
+    },
+    {
+     "id": "sint_campo_pf_ramo17",
+     "posicao": 1,
+     "tempos_s": [
+      3.129,
+      3.119
+     ],
+     "min_s": 3.119
+    },
+    {
+     "id": "sint_30_dias_sem_choque",
+     "posicao": 2,
+     "tempos_s": [
+      3.277,
+      3.432
+     ],
+     "min_s": 3.277
+    },
+    {
+     "id": "sint_regra_grande_regioes",
+     "posicao": 1,
+     "tempos_s": [
+      3.3,
+      3.461
+     ],
+     "min_s": 3.3
+    }
+   ],
+   "divergencias": [],
+   "medido_em": "2026-11-16T20:55:21-03:00"
+  }
+ },
+ "condicoes": {
+  "confirmado": true,
+  "resposta": "sim",
+  "condicoes": "na tomada, tampa aberta, sem suspensão, sem outros programas, OneDrive pausado",
+  "na_tomada_psutil": null,
+  "em": "2026-11-16T20:40:45-03:00"
+ },
+ "dispositivos": {
+  "embedding": "cpu",
+  "reranker_2048": "cpu",
+  "reranker_menor": "cpu"
+ },
+ "tempos_carga_s": {
+  "embedding": 40.61,
+  "indice_manual": 0.66,
+  "reranker_2048": 5.19,
+  "aquecimento_manual_2048": 8.36,
+  "indice_regras": 1.22,
+  "aquecimento_regras_0": 0.11,
+  "reranker_menor": 83.71
+ }
+}

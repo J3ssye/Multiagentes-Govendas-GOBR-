@@ -1,0 +1,7 @@
+TIME: televendas
+GRUPO: Ativos | CRITÉRIO: pedido nos últimos 60 dias | AÇÃO: a cada 14 dias
+GRUPO: Risco de inatividade | CRITÉRIO: pedido entre 60 e 90 dias | AÇÃO: a cada 7 dias
+GRUPO: Inativos | CRITÉRIO: sem pedido há mais de 90 dias | AÇÃO: a cada 28 dias
+NÃO AGENDAR: inadimplentes
+DIAS: dias úteis
+OBSERVAÇÃO: capacidade de 35 clientes por dia

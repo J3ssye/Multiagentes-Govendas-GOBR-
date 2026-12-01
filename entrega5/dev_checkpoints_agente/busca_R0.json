@@ -1,0 +1,155 @@
+{
+ "config": {
+  "id": "R0",
+  "n": 0,
+  "modelo": "",
+  "max_length": 0,
+  "chars": 0,
+  "nome": "R0",
+  "descricao": "híbrido, sem reranker"
+ },
+ "excluida": false,
+ "excluida_por": null,
+ "n_consultas": 14,
+ "metricas": {
+  "n": 14,
+  "hit@1": 0.42857142857142855,
+  "hit@3": 0.7142857142857143,
+  "hit@5": 0.8571428571428571,
+  "hit@10": 0.9285714285714286,
+  "MRR": 0.6060966810966811
+ },
+ "hit3_frac": "5/7",
+ "mrr_frac": "16801/27720",
+ "latencia_s": 0.378,
+ "por_consulta": [
+  {
+   "id": "img_infinitto",
+   "posicao": 9,
+   "tempos_s": [
+    0.323,
+    0.273
+   ],
+   "min_s": 0.273
+  },
+  {
+   "id": "img_maxlub",
+   "posicao": 1,
+   "tempos_s": [
+    0.423,
+    0.378
+   ],
+   "min_s": 0.378
+  },
+  {
+   "id": "img_v1vidros",
+   "posicao": 2,
+   "tempos_s": [
+    0.377,
+    0.353
+   ],
+   "min_s": 0.353
+  },
+  {
+   "id": "sint_ramos_12_19",
+   "posicao": 1,
+   "tempos_s": [
+    0.3,
+    0.273
+   ],
+   "min_s": 0.273
+  },
+  {
+   "id": "sint_vendedora_sandra",
+   "posicao": 1,
+   "tempos_s": [
+    0.339,
+    0.296
+   ],
+   "min_s": 0.296
+  },
+  {
+   "id": "sint_prospeccao_50_53",
+   "posicao": 1,
+   "tempos_s": [
+    0.346,
+    0.371
+   ],
+   "min_s": 0.346
+  },
+  {
+   "id": "sint_quinzenal_mensal",
+   "posicao": 11,
+   "tempos_s": [
+    0.301,
+    0.264
+   ],
+   "min_s": 0.264
+  },
+  {
+   "id": "sint_bloqueios_rota_hoje",
+   "posicao": 2,
+   "tempos_s": [
+    0.411,
+    0.306
+   ],
+   "min_s": 0.306
+  },
+  {
+   "id": "sint_bloqueio_30d_prospect_14_ativo_7",
+   "posicao": 1,
+   "tempos_s": [
+    0.291,
+    0.249
+   ],
+   "min_s": 0.249
+  },
+  {
+   "id": "sint_televendas_x_campo",
+   "posicao": 3,
+   "tempos_s": [
+    0.306,
+    0.263
+   ],
+   "min_s": 0.263
+  },
+  {
+   "id": "sint_ramo_e_ciclo_de_vida",
+   "posicao": 2,
+   "tempos_s": [
+    0.414,
+    0.289
+   ],
+   "min_s": 0.289
+  },
+  {
+   "id": "sint_campo_pf_ramo17",
+   "posicao": 4,
+   "tempos_s": [
+    0.296,
+    0.315
+   ],
+   "min_s": 0.296
+  },
+  {
+   "id": "sint_30_dias_sem_choque",
+   "posicao": 1,
+   "tempos_s": [
+    0.286,
+    0.268
+   ],
+   "min_s": 0.268
+  },
+  {
+   "id": "sint_regra_grande_regioes",
+   "posicao": 5,
+   "tempos_s": [
+    0.325,
+    0.298
+   ],
+   "min_s": 0.298
+  }
+ ],
+ "divergencias": [],
+ "medido_em": "2026-11-16T20:44:40-03:00"
+}

@@ -1,0 +1,60 @@
+# Testes sem modelo - 2026-12-01T06:21:31-03:00
+# Comando: env -u GOOGLE_API_KEY -u GEMINI_API_KEY python teste_plumbing_agente.py (em entrega5/) e python teste_memoria.py (em entrega6/)
+# HEAD: a747546
+
+## entrega5/teste_plumbing_agente.py
+ok     constantes_do_codigo_batem_com_o_bloco_da_regra
+ok     regra_tem_o_sha256_registrado_no_codigo
+ok     insumos_das_entregas_anteriores_nao_mudaram
+ok     arquivos_prometidos_para_o_passo_5_existem
+ok     nao_existe_atalho_para_a_trava
+ok     roteador_reproduz_a_calibracao_da_regra_no_desenvolvimento
+ok     roteador_decide_pelas_quatro_caracteristicas
+ok     mensagens_de_teste_sao_15_e_o_roteador_nao_roda_sobre_elas
+ok     validador_aceita_regra_boa_e_recusa_cada_caso_da_regra
+ok     validador_avisa_sem_recusar
+ok     validador_no_corpus_reproduz_a_calibracao_da_regra
+ok     consulta_ao_manual_vem_das_duas_primeiras_recusas
+ok     saida_do_gemini_so_vale_se_for_o_json_esperado
+ok     prompt_de_correcao_leva_o_gobr_anterior_e_as_recusas
+ok     chave_vem_do_ambiente_e_nunca_aparece_em_mensagem
+ok     chamada_ao_gemini_usa_os_parametros_da_entrega_1
+ok     grade_tem_r0_a_r4_como_a_regra_diz
+ok     texto_curto_corta_em_1000_caracteres_so_o_que_vai_ao_reranker
+ok     buscador_esconde_a_regra_de_referencia_e_corta_em_k
+ok     medicao_vale_a_menor_repeticao_e_a_latencia_e_a_maior_entre_as_consultas
+ok     poda_com_confirmacao_segue_a_regra
+ok     divergencia_de_relogio_e_lacuna_sao_detectadas
+ok     escolha_so_troca_r0_por_hit3_estritamente_maior
+ok     escolha_respeita_o_teto_com_a_latencia_do_manual_medida
+ok     trava_do_desenvolvimento_exige_regra_e_mensagens_commitadas
+ok     trava_do_teste_exige_o_commit_da_escolha_depois_do_da_regra_e_roda_uma_vez
+ok     grafo_aceita_na_primeira_e_devolve_os_campos_da_regra
+ok     grafo_corrige_com_uma_consulta_ao_manual_montada_das_recusas
+ok     grafo_para_em_max_tentativas_e_marca_nao_validado
+ok     grafo_saida_invalida_nao_consulta_o_manual_na_retentativa
+ok     grafo_rota_manual_responde_sem_gerar_nem_validar
+ok     grafo_rota_ambos_busca_nos_dois_e_nao_repete_o_manual_na_retentativa
+ok     grafo_fora_do_escopo_gasta_zero_token_e_nao_busca
+ok     grafo_erro_de_infraestrutura_nao_conta_como_tentativa
+ok     grafo_sem_llm_para_no_contexto
+ok     medicao_da_busca_mede_m_e_a_grade_com_checkpoint_exclusivo
+ok     divergencia_de_relogio_arquiva_a_execucao_inteira
+ok     geracao_calcula_g1_a_g9_com_o_denominador_da_regra
+ok     no_teste_a_geracao_so_imprime_o_progresso
+ok     dev_de_ponta_a_ponta_com_falsos_grava_uma_vez_e_nao_regrava
+
+40/40 testes passaram; 0 falharam; 0 pulados
+
+## entrega6/teste_memoria.py
+ok     wrapper_sem_sufixo_devolve_o_par_da_entrega_5
+ok     turno_de_prova_soma_1264_e_a_mensagem_fica_so_no_template
+ok     segunda_e_terceira_perguntas_nao_entram_no_sufixo
+ok     pedido_1_nao_arma_sufixo_e_aceita_substitui_o_rascunho
+ok     desfechos_sem_rascunho_deixam_o_registro_quieto
+ok     invalida_poe_a_marca_acima_do_rascunho
+ok     premissa_aberta_some_e_as_julgadas_a_mao_entram_depois_da_pergunta
+ok     dois_ids_no_mesmo_processo_nao_se_leem
+ok     um_turno_nao_cria_arquivo
+
+9/9 testes passaram; 0 falharam

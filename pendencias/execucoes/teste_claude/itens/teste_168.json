@@ -1,0 +1,160 @@
+{
+ "id": "teste_168",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 2,
+ "G1_forma_1a": true,
+ "E1_completa_1a": false,
+ "aceita_ao_fim": true,
+ "faltando_1a": [
+  "grupo bloqueados (televendas com carteiras de rota por cidade: bloquear baixados na receita e bloqueados)"
+ ],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 9,
+ "perguntas": 8,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_245.gobr",
+  "referencias/regra_236.gobr",
+  "referencias/regra_140.gobr"
+ ],
+ "tokens": {
+  "entrada": 33059,
+  "saida": 4129,
+  "chamadas": 2
+ },
+ "segundos": 43.12,
+ "leitura": null,
+ "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Não agendar baixados na Receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n\nparametros \"Não agendar bloqueados (sem crédito)\":\n    do time(\"televendas\")\n    quando nao tem credito\n    nao agendar\n\nparametros \"Rota: Ter / Pref. de agend.: Seg\":\n    da carteira(\"rota_terca\")\n    frequencia de 1 dias\n    preferencia maior na segunda\n\nparametros \"Rota: Qua / Pref. de agend.: Ter\":\n    da carteira(\"rota_quarta\")\n    frequencia de 1 dias\n    preferencia maior na terca\n\nparametros \"Rota: Qui / Pref. de agend.: Qua\":\n    da carteira(\"rota_quinta\")\n    frequencia de 1 dias\n    preferencia maior na quarta\n\nparametros \"Rota: Sex / Pref. de agend.: Qui\":\n    da carteira(\"rota_sexta\")\n    frequencia de 1 dias\n    preferencia maior na quinta\n\nparametros \"Rota: Seg / Pref. de agend.: Sex\":\n    da carteira(\"rota_segunda\")\n    frequencia de 1 dias\n    preferencia maior na sexta\n\nparametros \"Não agendar demais clientes\":\n    do time(\"televendas\")\n    nao agendar\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Não agendar baixados na Receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n\nparametros \"Rota: Ter / Pref. de agend.: Seg\":\n    da carteira(\"rota_terca\")\n    frequencia de 1 dias\n    preferencia maior na segunda\n\nparametros \"Rota: Qua / Pref. de agend.: Ter\":\n    da carteira(\"rota_quarta\")\n    frequencia de 1 dias\n    preferencia maior na terca\n\nparametros \"Rota: Qui / Pref. de agend.: Qua\":\n    da carteira(\"rota_quinta\")\n    frequencia de 1 dias\n    preferencia maior na quarta\n\nparametros \"Rota: Sex / Pref. de agend.: Qui\":\n    da carteira(\"rota_sexta\")\n    frequencia de 1 dias\n    preferencia maior na quinta\n\nparametros \"Rota: Seg / Pref. de agend.: Sex\":\n    da carteira(\"rota_segunda\")\n    frequencia de 1 dias\n    preferencia maior na sexta\n\nparametros \"Não agendar demais clientes\":\n    do time(\"televendas\")\n    nao agendar\n",
+   "premissas": [
+    "Time 'televendas' com vendedores todostelevendas ativados, como nos exemplos.",
+    "As carteiras rota_segunda, rota_terca, rota_quarta, rota_quinta e rota_sexta não foram definidas aqui, porque a descrição não lista as cidades. Assumi que existem em outro arquivo.",
+    "Mapeamento de dias igual à Regra 245: rota de terça agenda na segunda, quarta na terça, quinta na quarta, sexta na quinta e segunda na sexta.",
+    "'Frequência diária' foi modelada como 'frequencia de 1 dias'.",
+    "Usei 'preferencia maior' no dia anterior, como na Regra 245, e não preferência fixa.",
+    "Não usei 'roteirizável' porque não achei sintaxe correspondente no contexto.",
+    "'Bloqueados' não foi modelado (ver perguntas).",
+    "O último bloco, sem filtro, aplica 'nao agendar' ao restante do time televendas.",
+    "Os blocos de bloqueio vêm primeiro e os de rota depois, porque os blocos são avaliados em ordem."
+   ],
+   "perguntas": [
+    "O que significa 'bloqueados'? É sem crédito, inadimplente ou outro status? Não achei sintaxe clara e deixei de fora.",
+    "Quais cidades compõem cada carteira de rota (segunda a sexta)? Preciso delas para definir as carteiras.",
+    "Há rota de segunda? Se houver, agenda na sexta anterior, ou em outro dia?",
+    "Existe rota 'todos os dias', ou só as rotas de segunda a sexta?",
+    "'Frequência diária' significa 1 dia fixo ou a frequência do histórico? O que seria 'roteirizável'?",
+    "Clientes que já compraram na semana ou recentemente também devem ser agendados, ou há exceção por recência de compra ou visita?",
+    "Cidades que estão em mais de uma carteira (ex.: Bragança Paulista em várias rotas) ficam só com a primeira regra que as alcança. Qual rota deve ter prioridade?",
+    "A preferência de dia deve ser fixa (rígida) ou só uma preferência?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "82993d72275f93269de9f5c8f5c2d40912c1281693a4e4eadee9a797a6e748c3",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [
+    {
+     "codigo": "fonte_indefinida",
+     "texto": "carteira(\"rota_terca\") é usado nos blocos 2, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+    },
+    {
+     "codigo": "fonte_indefinida",
+     "texto": "carteira(\"rota_quarta\") é usado nos blocos 3, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+    },
+    {
+     "codigo": "fonte_indefinida",
+     "texto": "carteira(\"rota_quinta\") é usado nos blocos 4, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+    },
+    {
+     "codigo": "fonte_indefinida",
+     "texto": "carteira(\"rota_sexta\") é usado nos blocos 5, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+    },
+    {
+     "codigo": "fonte_indefinida",
+     "texto": "carteira(\"rota_segunda\") é usado nos blocos 6, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+    }
+   ],
+   "faltando": [
+    "grupo bloqueados (televendas com carteiras de rota por cidade: bloquear baixados na receita e bloqueados)"
+   ],
+   "nao_conferiveis": [],
+   "aceita": false,
+   "para_correcao": [
+    {
+     "codigo": "exigencia_faltando",
+     "linha": null,
+     "texto": "a mensagem pede grupo bloqueados (televendas com carteiras de rota por cidade: bloquear baixados na receita e bloqueados)"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Não agendar baixados na Receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n\nparametros \"Não agendar bloqueados (sem crédito)\":\n    do time(\"televendas\")\n    quando nao tem credito\n    nao agendar\n\nparametros \"Rota: Ter / Pref. de agend.: Seg\":\n    da carteira(\"rota_terca\")\n    frequencia de 1 dias\n    preferencia maior na segunda\n\nparametros \"Rota: Qua / Pref. de agend.: Ter\":\n    da carteira(\"rota_quarta\")\n    frequencia de 1 dias\n    preferencia maior na terca\n\nparametros \"Rota: Qui / Pref. de agend.: Qua\":\n    da carteira(\"rota_quinta\")\n    frequencia de 1 dias\n    preferencia maior na quarta\n\nparametros \"Rota: Sex / Pref. de agend.: Qui\":\n    da carteira(\"rota_sexta\")\n    frequencia de 1 dias\n    preferencia maior na quinta\n\nparametros \"Rota: Seg / Pref. de agend.: Sex\":\n    da carteira(\"rota_segunda\")\n    frequencia de 1 dias\n    preferencia maior na sexta\n\nparametros \"Não agendar demais clientes\":\n    do time(\"televendas\")\n    nao agendar\n",
+   "premissas": [
+    "Time 'televendas' com todos os vendedores ativados.",
+    "'Bloqueados' interpretado como clientes sem crédito (quando nao tem credito), único critério de bloqueio disponível na sintaxe conhecida além de inadimplentes.",
+    "Os dois bloqueios (baixados e bloqueados) vêm primeiro, antes das rotas, para valerem sobre todo o time.",
+    "Carteiras rota_segunda, rota_terca, rota_quarta, rota_quinta e rota_sexta já existem em outro arquivo, pois as cidades não foram informadas.",
+    "Rota de segunda é agendada na sexta, seguindo o padrão (terça→segunda, quarta→terça, quinta→quarta, sexta→quinta).",
+    "'Frequência diária' interpretada como frequencia de 1 dias.",
+    "Preferência com 'preferencia maior' no dia anterior, como na regra 245, e não fixa.",
+    "Bloco final sem filtro não agenda o restante do time televendas."
+   ],
+   "perguntas": [
+    "'Bloqueados' significa clientes sem crédito, inadimplentes ou outro status de bloqueio? Devo incluir inadimplentes?",
+    "Quais cidades compõem cada rota? As carteiras devem ser definidas neste arquivo?",
+    "'Roteirizável' exige alguma configuração específica além da frequência diária? Não achei sintaxe para isso.",
+    "A preferência no dia anterior deve ser obrigatória (fixo) ou apenas preferencial?",
+    "Clientes de cidades que aparecem em mais de uma rota ficam na primeira rota avaliada. Isso é aceitável?",
+    "Rota de segunda deve ir para sexta da semana anterior? Confirmar.",
+    "Clientes televendas fora das rotas não são agendados. Confirma?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "3dc92db74c85777eb872ab42eea20f70d62f48119a903b420ed586fdcb17b22a",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [
+    {
+     "codigo": "fonte_indefinida",
+     "texto": "carteira(\"rota_terca\") é usado nos blocos 3, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+    },
+    {
+     "codigo": "fonte_indefinida",
+     "texto": "carteira(\"rota_quarta\") é usado nos blocos 4, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+    },
+    {
+     "codigo": "fonte_indefinida",
+     "texto": "carteira(\"rota_quinta\") é usado nos blocos 5, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+    },
+    {
+     "codigo": "fonte_indefinida",
+     "texto": "carteira(\"rota_sexta\") é usado nos blocos 6, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+    },
+    {
+     "codigo": "fonte_indefinida",
+     "texto": "carteira(\"rota_segunda\") é usado nos blocos 7, mas não é definido neste arquivo (pode estar em outro arquivo de regras do cliente)."
+    }
+   ],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

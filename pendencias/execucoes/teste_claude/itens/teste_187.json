@@ -1,0 +1,109 @@
+{
+ "id": "teste_187",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 2,
+ "G1_forma_1a": true,
+ "E1_completa_1a": false,
+ "aceita_ao_fim": true,
+ "faltando_1a": [
+  "número 90 (prospects a cada 14 dias e inativos recentes (60 a 90 dias) e medios (90 a 120 dias) a cada 7 dias)"
+ ],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 8,
+ "perguntas": 6,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_173.gobr",
+  "referencias/regra_191.gobr",
+  "referencias/regra_155.gobr"
+ ],
+ "tokens": {
+  "entrada": 13695,
+  "saida": 4076,
+  "chamadas": 2
+ },
+ "segundos": 40.93,
+ "leitura": null,
+ "gobr": "version 1.0\n\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n\n## Regras de não agendamento\n\nparametros \"Não agendar clientes baixados na receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n\nparametros \"Não agendar filiais\":\n    do time(\"televendas\")\n    quando cliente filial\n    nao agendar\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Não agendar clientes com compra em 60d\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 60 dias\n    nao agendar\n\n\n## Regras de agendamento\n\nparametros \"Clientes prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n        e cadastrado faz 30 dias\n    frequencia de 14 dias\n\nparametros \"Inativos recentes (60 a 90 dias)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n    frequencia de 7 dias\n\nparametros \"Inativos médios (90 a 120 dias)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 120 dias\n    frequencia de 7 dias\n\n\n## REGRA FALLBACK\n\nparametros \"Clientes que não se enquadraram nas regras padrão\":\n    do time(\"televendas\")\n    nao agendar\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n\n## Regras de não agendamento\n\nparametros \"Não agendar clientes baixados na receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n\nparametros \"Não agendar filiais\":\n    do time(\"televendas\")\n    quando cliente filial\n    nao agendar\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Não agendar clientes com compra em 60d\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 60 dias\n    nao agendar\n\n\n## Regras de agendamento\n\nparametros \"Clientes prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n        e cadastrado faz 30 dias\n    frequencia de 14 dias\n\nparametros \"Inativos recentes e médios (60 a 120 dias)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 120 dias\n    frequencia de 7 dias\n\n\n## REGRA FALLBACK\n\nparametros \"Clientes que não se enquadraram nas regras padrão\":\n    do time(\"televendas\")\n    nao agendar\n",
+   "premissas": [
+    "Time 'televendas' com vendedores todostelevendas ativados, como nos exemplos.",
+    "Não há sintaxe conhecida para 'recém-cadastrado' como bloqueio; modelei pela ausência: prospects só entram na frequência de 14 dias se 'cadastrado faz 30 dias' (cadastro de pelo menos 30 dias).",
+    "Assumi 'recém-cadastrado' = menos de 30 dias de cadastro.",
+    "Prospects recém-cadastrados não casam com nenhum bloco de agendamento e caem no fallback (não agendar).",
+    "Os blocos de 60 a 90 e 90 a 120 dias têm a mesma frequência (7 dias), então os unifiquei em um bloco com recência de 120 dias; os 60 dias iniciais já foram bloqueados antes.",
+    "Quem comprou nos últimos 60 dias é bloqueado por 'recencia de positivacao em 60 dias', logo o bloco de 120 dias pega só 60 a 120 dias.",
+    "Adicionei bloco final sem filtro com 'nao agendar' para quem sobrou (por exemplo, sem compra há mais de 120 dias).",
+    "Ordem dos blocos: bloqueios primeiro, depois prospects, depois recência, depois fallback."
+   ],
+   "perguntas": [
+    "Qual é o prazo de 'recém-cadastrado'? Assumi 30 dias.",
+    "Recém-cadastrados que não são prospects (por exemplo, já compraram) não são bloqueados por nenhuma regra. Eles devem ser bloqueados mesmo assim?",
+    "Clientes sem compra há mais de 120 dias (e não prospects) não são agendados. Está correto ou eles devem ter uma frequência?",
+    "Prospects recém-cadastrados ficam sem agendamento. É isso mesmo, ou eles devem ter frequência própria?",
+    "Quem comprou nos últimos 60 dias é bloqueado, inclusive prospects. Isso procede?",
+    "Deseja manter os dois intervalos (60-90 e 90-120) como blocos separados para futuras mudanças de frequência?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "a92176fc04b2a9437c87f2ea4a228074e8a216fb0640064b439aabd7ab6375d7",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [],
+   "faltando": [
+    "número 90 (prospects a cada 14 dias e inativos recentes (60 a 90 dias) e medios (90 a 120 dias) a cada 7 dias)"
+   ],
+   "nao_conferiveis": [],
+   "aceita": false,
+   "para_correcao": [
+    {
+     "codigo": "exigencia_faltando",
+     "linha": null,
+     "texto": "a mensagem pede número 90 (prospects a cada 14 dias e inativos recentes (60 a 90 dias) e medios (90 a 120 dias) a cada 7 dias)"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "gobr": "version 1.0\n\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n\n## Regras de não agendamento\n\nparametros \"Não agendar clientes baixados na receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n\nparametros \"Não agendar filiais\":\n    do time(\"televendas\")\n    quando cliente filial\n    nao agendar\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Não agendar clientes com compra em 60d\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 60 dias\n    nao agendar\n\n\n## Regras de agendamento\n\nparametros \"Clientes prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n        e cadastrado faz 30 dias\n    frequencia de 14 dias\n\nparametros \"Inativos recentes (60 a 90 dias)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n    frequencia de 7 dias\n\nparametros \"Inativos médios (90 a 120 dias)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 120 dias\n    frequencia de 7 dias\n\n\n## REGRA FALLBACK\n\nparametros \"Clientes que não se enquadraram nas regras padrão\":\n    do time(\"televendas\")\n    nao agendar\n",
+   "premissas": [
+    "Time 'televendas' com vendedores todostelevendas ativados, como nos exemplos.",
+    "Faixa 60 a 90 dias em bloco próprio (recencia 90 dias) e faixa 90 a 120 dias em outro (recencia 120 dias), ambos com 7 dias; a ordem dos blocos exclui quem já entrou no anterior.",
+    "Recém-cadastrados = cadastrados há menos de 30 dias; prazo de 30 dias assumido.",
+    "Não há sintaxe conhecida para bloquear recém-cadastrados diretamente; usei 'cadastrado faz 30 dias' no bloco de prospects, então os recém-cadastrados caem no bloco final e não são agendados.",
+    "Bloco final sem filtro com 'nao agendar' para quem sobrar."
+   ],
+   "perguntas": [
+    "Recém-cadastrados que não são prospects e não compraram nos últimos 60 dias devem mesmo ficar sem agendamento? Hoje caem em inativos ou no bloco final conforme a recência.",
+    "Qual é o prazo de 'recém-cadastrado': 30 dias está correto?",
+    "Clientes sem compra há mais de 120 dias (e não prospects) não são agendados: é isso mesmo?",
+    "Prospects cadastrados há menos de 30 dias não são agendados: é a intenção?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "865902e94a210a173810523c0d57bf06073d3786d7939e8461ebb611fdc7a07d",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

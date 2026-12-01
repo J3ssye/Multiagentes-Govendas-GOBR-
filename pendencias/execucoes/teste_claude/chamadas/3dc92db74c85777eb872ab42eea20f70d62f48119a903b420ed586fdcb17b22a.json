@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"televendas\\\":\\n    vendedores todostelevendas ativados\\n\\nparametros \\\"Não agendar baixados na Receita\\\":\\n    do time(\\\"televendas\\\")\\n    quando status na receita federal definido como baixada\\n    nao agendar\\n\\nparametros \\\"Não agendar bloqueados (sem crédito)\\\":\\n    do time(\\\"televendas\\\")\\n    quando nao tem credito\\n    nao agendar\\n\\nparametros \\\"Rota: Ter / Pref. de agend.: Seg\\\":\\n    da carteira(\\\"rota_terca\\\")\\n    frequencia de 1 dias\\n    preferencia maior na segunda\\n\\nparametros \\\"Rota: Qua / Pref. de agend.: Ter\\\":\\n    da carteira(\\\"rota_quarta\\\")\\n    frequencia de 1 dias\\n    preferencia maior na terca\\n\\nparametros \\\"Rota: Qui / Pref. de agend.: Qua\\\":\\n    da carteira(\\\"rota_quinta\\\")\\n    frequencia de 1 dias\\n    preferencia maior na quarta\\n\\nparametros \\\"Rota: Sex / Pref. de agend.: Qui\\\":\\n    da carteira(\\\"rota_sexta\\\")\\n    frequencia de 1 dias\\n    preferencia maior na quinta\\n\\nparametros \\\"Rota: Seg / Pref. de agend.: Sex\\\":\\n    da carteira(\\\"rota_segunda\\\")\\n    frequencia de 1 dias\\n    preferencia maior na sexta\\n\\nparametros \\\"Não agendar demais clientes\\\":\\n    do time(\\\"televendas\\\")\\n    nao agendar\", \"premissas\": [\"Time 'televendas' com todos os vendedores ativados.\", \"'Bloqueados' interpretado como clientes sem crédito (quando nao tem credito), único critério de bloqueio disponível na sintaxe conhecida além de inadimplentes.\", \"Os dois bloqueios (baixados e bloqueados) vêm primeiro, antes das rotas, para valerem sobre todo o time.\", \"Carteiras rota_segunda, rota_terca, rota_quarta, rota_quinta e rota_sexta já existem em outro arquivo, pois as cidades não foram informadas.\", \"Rota de segunda é agendada na sexta, seguindo o padrão (terça→segunda, quarta→terça, quinta→quarta, sexta→quinta).\", \"'Frequência diária' interpretada como frequencia de 1 dias.\", \"Preferência com 'preferencia maior' no dia anterior, como na regra 245, e não fixa.\", \"Bloco final sem filtro não agenda o restante do time televendas.\"], \"perguntas\": [\"'Bloqueados' significa clientes sem crédito, inadimplentes ou outro status de bloqueio? Devo incluir inadimplentes?\", \"Quais cidades compõem cada rota? As carteiras devem ser definidas neste arquivo?\", \"'Roteirizável' exige alguma configuração específica além da frequência diária? Não achei sintaxe para isso.\", \"A preferência no dia anterior deve ser obrigatória (fixo) ou apenas preferencial?\", \"Clientes de cidades que aparecem em mais de uma rota ficam na primeira rota avaliada. Isso é aceitável?\", \"Rota de segunda deve ir para sexta da semana anterior? Confirmar.\", \"Clientes televendas fora das rotas não são agendados. Confirma?\"]}",
+ "tokens_entrada": 17410,
+ "tokens_saida": 2040,
+ "tokens_raciocinio": null,
+ "tokens_total": 19450,
+ "segundos": 14.93,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:28:04-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 14.931,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "9564ee36db56efb043375287428c42e0889959f16d3447d2a60c7651dcc66d69",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:28:19-03:00",
+ "chave": "3dc92db74c85777eb872ab42eea20f70d62f48119a903b420ed586fdcb17b22a"
+}

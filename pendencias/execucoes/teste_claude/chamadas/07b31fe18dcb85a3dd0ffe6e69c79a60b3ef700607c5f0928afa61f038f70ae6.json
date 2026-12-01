@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"empresa toda\\\":\\n    vendedores todos\\n\\ncarteira \\\"empresa toda\\\":\\n    clientes carteirafixa(\\\"empresa toda\\\")\\n\\nparametros \\\"Regra Padrao da Empresa Customizavel: 15 dias para inativos\\\":\\n    da carteira(\\\"empresa toda\\\")\\n    quando inativos para o vendedor\\n    frequencia de 15 dias\\n    preferencia do vendedor\\n\\nparametros \\\"Regra Padrao da Empresa Customizavel: 15 dias para ativos\\\":\\n    da carteira(\\\"empresa toda\\\")\\n    quando ativos para o vendedor\\n    frequencia de 15 dias\\n    preferencia do vendedor\\n\\nparametros \\\"Regra Padrao da Empresa Customizavel: 15 dias quando sem vendas\\\":\\n    da carteira(\\\"empresa toda\\\")\\n    quando sem vendas\\n    frequencia de 15 dias\\n    preferencia do vendedor\", \"premissas\": [\"Time 'empresa toda' com todos os vendedores e carteira fixa deles.\", \"Um bloco para cada grupo citado: inativos, ativos e sem vendas (nunca compraram).\", \"Frequência de 15 dias em todos os blocos, como pedido (quinzenal).\", \"Preferência de dias do vendedor em todos os blocos.\", \"Ordem dos blocos: inativos, ativos, sem vendas, igual à regra 074.\"], \"perguntas\": [\"Quinzenal é 15 dias ou 14 dias (como na regra 078)? Assumi 15, conforme a descrição.\", \"Clientes que não se encaixam em inativo, ativo ou sem vendas (por exemplo, com perfil bloqueado ou excluídos) ficam sem parametrização nova. Isso é aceitável?\", \"Os clientes que o vendedor já parametrizou manualmente no Govendas continuam com a parametrização manual. Isso é esperado?\"]}",
+ "tokens_entrada": 5785,
+ "tokens_saida": 876,
+ "tokens_raciocinio": null,
+ "tokens_total": 6661,
+ "segundos": 6.07,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:26:33-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 6.069,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "68e5347c41b93b3416d2ee6dc31dc53ab0249ecaf35512219474ad5e6b93c06f",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:26:39-03:00",
+ "chave": "07b31fe18dcb85a3dd0ffe6e69c79a60b3ef700607c5f0928afa61f038f70ae6"
+}

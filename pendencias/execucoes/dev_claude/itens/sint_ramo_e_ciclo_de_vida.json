@@ -1,0 +1,71 @@
+{
+ "id": "sint_ramo_e_ciclo_de_vida",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 1,
+ "premissas": 7,
+ "perguntas": 7,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_206.gobr",
+  "referencias/regra_246.gobr",
+  "referencias/regra_123.gobr"
+ ],
+ "tokens": {
+  "entrada": 9324,
+  "saida": 1919,
+  "chamadas": 1
+ },
+ "segundos": 17.22,
+ "leitura": null,
+ "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Ativos dos ramos 2 e 12\":\n    do time(\"televendas\")\n    quando ativos para o vendedor e ramo de atividade igual(\"2\", \"12\")\n    frequencia de 5 dias\n\nparametros \"Ativos dos ramos 10, 11, 14 e 19\":\n    do time(\"televendas\")\n    quando ativos para o vendedor e ramo de atividade igual(\"10\", \"11\", \"14\", \"19\")\n    frequencia de 7 dias\n\nparametros \"Inativos dos ramos 11 e 19\":\n    do time(\"televendas\")\n    quando ramo de atividade igual(\"11\", \"19\")\n    frequencia de 10 dias\n\nparametros \"Demais inativos dos ramos prioritários\":\n    do time(\"televendas\")\n    quando ramo de atividade igual(\"2\", \"10\", \"12\", \"14\")\n    frequencia de 5 dias\n\nparametros \"Bloquear ramos que não são prioridade\":\n    do time(\"televendas\")\n    nao agendar\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Ativos dos ramos 2 e 12\":\n    do time(\"televendas\")\n    quando ativos para o vendedor e ramo de atividade igual(\"2\", \"12\")\n    frequencia de 5 dias\n\nparametros \"Ativos dos ramos 10, 11, 14 e 19\":\n    do time(\"televendas\")\n    quando ativos para o vendedor e ramo de atividade igual(\"10\", \"11\", \"14\", \"19\")\n    frequencia de 7 dias\n\nparametros \"Inativos dos ramos 11 e 19\":\n    do time(\"televendas\")\n    quando ramo de atividade igual(\"11\", \"19\")\n    frequencia de 10 dias\n\nparametros \"Demais inativos dos ramos prioritários\":\n    do time(\"televendas\")\n    quando ramo de atividade igual(\"2\", \"10\", \"12\", \"14\")\n    frequencia de 5 dias\n\nparametros \"Bloquear ramos que não são prioridade\":\n    do time(\"televendas\")\n    nao agendar\n",
+   "premissas": [
+    "A descrição não cita o time; assumi o time televendas (todostelevendas ativados).",
+    "Ramos prioritários = 2, 10, 11, 12, 14 e 19; os demais ramos são os 'não prioritários'.",
+    "'Ativo' = ativos para o vendedor (histórico de compras com o próprio vendedor), como na regra 123.",
+    "Os blocos são avaliados em ordem; quem já casou num bloco anterior não entra nos seguintes.",
+    "'Inativos restantes a cada 5 dias' foi lido como inativos dos ramos prioritários que sobram (2, 10, 12 e 14).",
+    "O bloqueio dos ramos não prioritários é um bloco final sem filtro (nao agendar), pois não há sintaxe de 'ramo diferente de'.",
+    "Os códigos de ramo ('2', '12' etc.) foram usados como códigos literais, sem zeros à esquerda nem prefixos."
+   ],
+   "perguntas": [
+    "Qual time ou carteira recebe esta regra? Assumi televendas.",
+    "Quais ramos são 'não prioridade'? Assumi todos que não estão na lista (2, 10, 11, 12, 14, 19). Está correto?",
+    "Os inativos de ramos não prioritários também ficam bloqueados, ou entram nos 'inativos restantes' a cada 5 dias?",
+    "'Ativo' significa compra com o próprio vendedor ou recência de positivação (ex.: pedido em X dias)? Qual o prazo, se for recência?",
+    "Prospects (ciclo de vida) entram em alguma frequência? Hoje caem em 'inativos' dos ramos prioritários ou ficam bloqueados.",
+    "Filiais, inadimplentes e CNPJ baixado devem ser bloqueados antes das frequências?",
+    "Os ramos 2 e 12 inativos usam 5 dias, e o 10 e o 14 inativos também. Confirma?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "c9f768073076f4a1a6078627cc3dc7d30bb7a67223e9424964f7d272e0086340",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [],
+   "faltando": [],
+   "nao_conferiveis": [
+    "frequencia por ramo de atividade e ciclo de vida: bloquear os ramos que nao sao prioridade"
+   ],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

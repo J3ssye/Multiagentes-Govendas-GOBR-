@@ -1,0 +1,126 @@
+{
+ "id": "teste_202",
+ "rota": "regras",
+ "status": "invalida",
+ "n_tentativas": 2,
+ "G1_forma_1a": true,
+ "E1_completa_1a": false,
+ "aceita_ao_fim": false,
+ "faltando_1a": [
+  "grupo compra unica (televendas: sem pedido nos ultimos 60 dias a cada 7 dias, quem nunca comprou com o vendedor 7 dias, uma unica compra e sem pedido ha 7 dias 7 dias, e quem comprou nos ultimos 30 dias pela frequencia do historico com maximo de 30 dias)"
+ ],
+ "faltando_fim": [
+  "grupo compra unica (televendas: sem pedido nos ultimos 60 dias a cada 7 dias, quem nunca comprou com o vendedor 7 dias, uma unica compra e sem pedido ha 7 dias 7 dias, e quem comprou nos ultimos 30 dias pela frequencia do historico com maximo de 30 dias)"
+ ],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 7,
+ "perguntas": 6,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_212.gobr",
+  "referencias/regra_204.gobr",
+  "referencias/regra_240.gobr"
+ ],
+ "tokens": {
+  "entrada": 10479,
+  "saida": 4486,
+  "chamadas": 2
+ },
+ "segundos": 46.52,
+ "leitura": null,
+ "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Regras de planejamento\n\nparametros \"Ative este cliente! (Nunca comprou)\":\n    do time(\"televendas\")\n    quando sem venda\n    frequencia de 7 dias\n\nparametros \"Manter a regularidade de compra (comprou nos últimos 30d)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 30 dias\n    frequencia de 30 dias\n\nparametros \"Compra única e sem pedido há 7 dias ou mais\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 31 dias e 60 dias\n    frequencia de 7 dias\n\nparametros \"Sem pedido nos últimos 60 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 61 dias e 365 dias\n    frequencia de 7 dias\n\nparametros \"Atendimento ao cliente que não se enquadrou nas demais regras\":\n    do time(\"televendas\")\n    frequencia de 7 dias\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Regras de planejamento\n\nparametros \"Ative este cliente! (Nunca comprou)\":\n    do time(\"televendas\")\n    quando sem venda\n    frequencia de 7 dias\n\nparametros \"Manter a regularidade de compra (comprou nos últimos 30d)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 30 dias\n    frequencia de 30 dias\n\nparametros \"Cliente sem pedido há mais de 30d (inclui sem pedido nos últimos 60d)\":\n    do time(\"televendas\")\n    frequencia de 7 dias\n",
+   "premissas": [
+    "Time \"televendas\" com vendedores todostelevendas ativados, como nos exemplos.",
+    "\"Nunca comprou com o vendedor\" foi modelado com `sem venda`.",
+    "Usei `recencia de positivacao` (não global), ou seja, compras com vendedores do grupo.",
+    "A frequência \"pelo histórico, máximo 30 dias\" não tem sintaxe conhecida; usei frequência fixa de 30 dias para quem comprou nos últimos 30 dias.",
+    "O bloco final sem filtro (7 dias) pega quem sobrou: sem pedido há mais de 30 dias, incluindo quem está sem pedido há mais de 60 dias.",
+    "O bloco de \"uma única compra e sem pedido há 7 dias\" ficou fora, porque não conheço sintaxe para contar compras.",
+    "Ordem dos blocos: nunca comprou, comprou em 30 dias, regra final."
+   ],
+   "perguntas": [
+    "Como calcular a frequência \"pelo histórico\"? Pode ser a média de dias entre os pedidos do cliente. O GOBR do contexto não tem essa opção. Pode ser fixa em 30 dias?",
+    "Quem comprou há 31 a 60 dias não foi citado. Pode cair na regra final de 7 dias ou ter regra própria?",
+    "Como identificar o cliente com uma única compra? \"Sem pedido há 7 dias\" quer dizer que a compra única tem mais de 7 dias, ou que não houve pedido nos últimos 7 dias?",
+    "Quem comprou nos últimos 7 dias, ou há pouco tempo, deve ser agendado? Hoje entra na frequência de 30 dias.",
+    "Para quem nunca comprou, \"com o vendedor\" quer dizer só o grupo do televendas ou qualquer vendedor da empresa (global)?",
+    "Um cliente com uma única compra nos últimos 30 dias entra no bloco de 30 dias ou no de compra única?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "3e4d8e5407a37c44e9ec743ee09b23c7a5077f4358d69d58a9e87e3ed4718f2c",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [
+    {
+     "codigo": "nome_diverge_do_codigo",
+     "texto": "O nome do bloco 3 (\"Cliente sem pedido há mais de 30d (inclui sem pedido nos últimos 60d)\") cita 60 dia(s), mas esse número não aparece nos filtros/ações do bloco. Confirmar qual vale."
+    }
+   ],
+   "faltando": [
+    "grupo compra unica (televendas: sem pedido nos ultimos 60 dias a cada 7 dias, quem nunca comprou com o vendedor 7 dias, uma unica compra e sem pedido ha 7 dias 7 dias, e quem comprou nos ultimos 30 dias pela frequencia do historico com maximo de 30 dias)"
+   ],
+   "nao_conferiveis": [],
+   "aceita": false,
+   "para_correcao": [
+    {
+     "codigo": "exigencia_faltando",
+     "linha": null,
+     "texto": "a mensagem pede grupo compra unica (televendas: sem pedido nos ultimos 60 dias a cada 7 dias, quem nunca comprou com o vendedor 7 dias, uma unica compra e sem pedido ha 7 dias 7 dias, e quem comprou nos ultimos 30 dias pela frequencia do historico com maximo de 30 dias)"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Regras de planejamento\n\nparametros \"Ative este cliente! (Nunca comprou)\":\n    do time(\"televendas\")\n    quando sem venda\n    frequencia de 7 dias\n\nparametros \"Manter a regularidade de compra (comprou nos últimos 30d)\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 30 dias\n    frequencia de 30 dias\n\nparametros \"Compra única e sem pedido há 7 dias ou mais\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 31 dias e 60 dias\n    frequencia de 7 dias\n\nparametros \"Sem pedido nos últimos 60 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 61 dias e 365 dias\n    frequencia de 7 dias\n\nparametros \"Atendimento ao cliente que não se enquadrou nas demais regras\":\n    do time(\"televendas\")\n    frequencia de 7 dias\n",
+   "premissas": [
+    "Time 'televendas' com vendedores todostelevendas ativados, como nas regras de referência.",
+    "Nunca comprou foi modelado com 'sem venda'.",
+    "Não há no contexto um filtro de contagem de pedidos; 'compra única' foi aproximada por recência de 31 a 60 dias, o que não garante que o cliente tenha só um pedido.",
+    "'Frequência do histórico com máximo de 30 dias' foi simplificada para frequência fixa de 30 dias.",
+    "'Comprou nos últimos 30 dias' usa recência de positivação em 30 dias, vindo antes dos demais blocos.",
+    "'Sem pedido nos últimos 60 dias' foi modelado como recência de 61 a 365 dias; o bloco final de 7 dias cobre o restante.",
+    "Ordem dos blocos: nunca comprou, comprou em 30 dias, compra única, sem pedido em 60 dias, regra final."
+   ],
+   "perguntas": [
+    "Existe filtro GOBR para clientes com apenas uma compra? A aproximação por recência não o substitui.",
+    "A frequência pelo histórico deve ser calculada pelo sistema ou pode ser fixa em 30 dias?",
+    "'Nunca comprou com o vendedor' vale só para o vendedor ou para qualquer vendedor da empresa (global)?",
+    "Clientes que compraram há mais de 365 dias caem na regra final de 7 dias. Está correto?",
+    "Quem comprou nos últimos 7 dias deve ser bloqueado (não agendar) antes da frequência de 30 dias?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "233068e88a628341269faac1a58cd3d87f63b829b51f5e1653121dbc58049d9a",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [],
+   "faltando": [
+    "grupo compra unica (televendas: sem pedido nos ultimos 60 dias a cada 7 dias, quem nunca comprou com o vendedor 7 dias, uma unica compra e sem pedido ha 7 dias 7 dias, e quem comprou nos ultimos 30 dias pela frequencia do historico com maximo de 30 dias)"
+   ],
+   "nao_conferiveis": [],
+   "aceita": false,
+   "para_correcao": [
+    {
+     "codigo": "exigencia_faltando",
+     "linha": null,
+     "texto": "a mensagem pede grupo compra unica (televendas: sem pedido nos ultimos 60 dias a cada 7 dias, quem nunca comprou com o vendedor 7 dias, uma unica compra e sem pedido ha 7 dias 7 dias, e quem comprou nos ultimos 30 dias pela frequencia do historico com maximo de 30 dias)"
+    }
+   ]
+  }
+ ]
+}

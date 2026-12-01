@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"empresa toda\\\":\\n    vendedores todos\\n\\ncarteira \\\"empresa toda\\\":\\n    clientes carteirafixa(\\\"empresa toda\\\")\\n\\nparametros \\\"14 dias para todos os clientes\\\":\\n    da carteira(\\\"empresa toda\\\")\\n    frequencia de 14 dias\", \"premissas\": [\"\\\"Carteira\\\" interpretada como carteira fixa de todos os vendedores da empresa.\", \"Frequência de 14 dias corridos, sem preferência de dias da semana.\", \"Nomes do time, da carteira e do bloco escolhidos por mim, seguindo o padrão dos exemplos.\", \"Um único bloco sem filtro, já que não há separação por característica.\"], \"perguntas\": [\"Clientes inativos ou inadimplentes também devem ser atendidos a cada 14 dias, ou algum grupo deve ficar fora da agenda?\", \"Clientes que nunca compraram (sem vendas) entram na frequência de 14 dias?\", \"Há preferência de dias da semana, como dias úteis?\", \"Clientes fora da carteira fixa de algum vendedor, como carteira compartilhada ou temporária, devem ser incluídos?\"]}",
+ "tokens_entrada": 4099,
+ "tokens_saida": 473,
+ "tokens_raciocinio": null,
+ "tokens_total": 4572,
+ "segundos": 3.42,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:24:05-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 3.423,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "0bc664ab6374deeb1dbe82ad74427a80fcbbc72109b42a32982e9a489f1cf5b2",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:24:09-03:00",
+ "chave": "fea570f384f257ff25276d3d61bbf9b351aafde2420274cf7d142bc485f6f7df"
+}

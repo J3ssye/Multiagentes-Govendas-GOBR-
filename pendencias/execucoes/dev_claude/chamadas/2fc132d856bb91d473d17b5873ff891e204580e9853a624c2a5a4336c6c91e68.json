@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"time prospeccao\\\":\\n    vendedores 50, 53\\n\\ntime \\\"time televendas\\\":\\n    vendedores todostelevendas\\n\\ntime \\\"time campo\\\":\\n    vendedores todosdecampo\\n\\ncarteira \\\"carteira prospeccao\\\":\\n    clientes carteirafixa(\\\"time prospeccao\\\")\\n\\ncarteira \\\"carteira televendas\\\":\\n    clientes carteirafixa(\\\"time televendas\\\")\\n\\ncarteira \\\"carteira campo\\\":\\n    clientes carteirafixa(\\\"time campo\\\")\\n\\n###\\n# PROSPECCAO (vendedores 50 e 53)\\n\\nparametros \\\"Prospeccao: 30 dias para clientes sem venda\\\":\\n    da carteira(\\\"carteira prospeccao\\\")\\n    quando sem venda\\n    frequencia de 30 dias\\n\\nparametros \\\"Prospeccao: nao agendar quem ja comprou\\\":\\n    da carteira(\\\"carteira prospeccao\\\")\\n    nao agendar\\n\\n###\\n# RESTO DA EMPRESA - TELEVENDAS\\n\\nparametros \\\"14 dias para ativos adimplentes (televendas)\\\":\\n    da carteira(\\\"carteira televendas\\\")\\n    quando ativos para o vendedor e adimplentes\\n    frequencia de 14 dias\\n\\nparametros \\\"Nao agendar inativos inadimplentes (televendas)\\\":\\n    da carteira(\\\"carteira televendas\\\")\\n    quando inativos para o vendedor e inadimplentes\\n    nao agendar\\n\\n###\\n# RESTO DA EMPRESA - CAMPO\\n\\nparametros \\\"14 dias para ativos adimplentes (campo)\\\":\\n    da carteira(\\\"carteira campo\\\")\\n    quando ativos para o vendedor e adimplentes\\n    frequencia de 14 dias\\n\\nparametros \\\"Nao agendar inativos inadimplentes (campo)\\\":\\n    da carteira(\\\"carteira campo\\\")\\n    quando inativos para o vendedor e inadimplentes\\n    nao agendar\", \"premissas\": [\"A sintaxe para listar vendedores por código (`vendedores 50, 53`) não aparece nos exemplos; assumi esse formato.\", \"A carteira de prospecção é a carteira fixa do time com os vendedores 50 e 53.\", \"'Resto da empresa' foi modelado como as carteiras fixas dos times todostelevendas e todosdecampo, com as mesmas regras nas duas.\", \"A prospecção vem primeiro na ordem dos blocos.\", \"Na prospecção, o bloco final sem filtro com 'nao agendar' pega quem já comprou.\", \"'Ativo' e 'inativo' foram entendidos como ativo/inativo para o próprio vendedor.\", \"Nenhuma preferência de dias foi definida.\", \"Os nomes dos times e das carteiras são inventados.\"], \"perguntas\": [\"Os vendedores 50 e 53 também estão em todostelevendas ou todosdecampo? Se estiverem, a carteira deles pode ser tratada duas vezes.\", \"Qual é a frequência para os demais clientes do resto da empresa: ativos inadimplentes, inativos adimplentes e sem venda? Do jeito que está, eles mantêm a parametrização anterior.\", \"Existem carteiras fora dos times de televendas e campo, como outros times ou clientes sem carteira fixa? A descrição não os cobre.\", \"Para o 'resto da empresa', 'ativo' e 'inativo' são em relação ao próprio vendedor ou à empresa toda?\", \"Na prospecção, 'quem já comprou não é agendado' vale também para clientes que compraram de outro vendedor?\", \"Existe preferência de dias da semana, como segunda a sexta?\"]}",
+ "tokens_entrada": 6579,
+ "tokens_saida": 1915,
+ "tokens_raciocinio": null,
+ "tokens_total": 8494,
+ "segundos": 13.69,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:04:58-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 13.686,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "af89a19f727c2c465f2b1625b255d4a6760867566f4aa59ec346da7f20021102",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:05:11-03:00",
+ "chave": "2fc132d856bb91d473d17b5873ff891e204580e9853a624c2a5a4336c6c91e68"
+}

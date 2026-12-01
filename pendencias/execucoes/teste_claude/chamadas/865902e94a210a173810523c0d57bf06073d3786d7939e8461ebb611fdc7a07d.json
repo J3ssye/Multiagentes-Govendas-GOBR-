@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\n\\n## Definição de times\\n\\ntime \\\"televendas\\\":\\n    vendedores todostelevendas ativados\\n\\n\\n## Regras de não agendamento\\n\\nparametros \\\"Não agendar clientes baixados na receita\\\":\\n    do time(\\\"televendas\\\")\\n    quando status na receita federal definido como baixada\\n    nao agendar\\n\\nparametros \\\"Não agendar filiais\\\":\\n    do time(\\\"televendas\\\")\\n    quando cliente filial\\n    nao agendar\\n\\nparametros \\\"Não agendar inadimplentes\\\":\\n    do time(\\\"televendas\\\")\\n    quando inadimplentes\\n    nao agendar\\n\\nparametros \\\"Não agendar clientes com compra em 60d\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao em 60 dias\\n    nao agendar\\n\\n\\n## Regras de agendamento\\n\\nparametros \\\"Clientes prospects\\\":\\n    do time(\\\"televendas\\\")\\n    quando no ciclo de vida prospect com a empresa\\n        e cadastrado faz 30 dias\\n    frequencia de 14 dias\\n\\nparametros \\\"Inativos recentes (60 a 90 dias)\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao em 90 dias\\n    frequencia de 7 dias\\n\\nparametros \\\"Inativos médios (90 a 120 dias)\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao em 120 dias\\n    frequencia de 7 dias\\n\\n\\n## REGRA FALLBACK\\n\\nparametros \\\"Clientes que não se enquadraram nas regras padrão\\\":\\n    do time(\\\"televendas\\\")\\n    nao agendar\", \"premissas\": [\"Time 'televendas' com vendedores todostelevendas ativados, como nos exemplos.\", \"Faixa 60 a 90 dias em bloco próprio (recencia 90 dias) e faixa 90 a 120 dias em outro (recencia 120 dias), ambos com 7 dias; a ordem dos blocos exclui quem já entrou no anterior.\", \"Recém-cadastrados = cadastrados há menos de 30 dias; prazo de 30 dias assumido.\", \"Não há sintaxe conhecida para bloquear recém-cadastrados diretamente; usei 'cadastrado faz 30 dias' no bloco de prospects, então os recém-cadastrados caem no bloco final e não são agendados.\", \"Bloco final sem filtro com 'nao agendar' para quem sobrar.\"], \"perguntas\": [\"Recém-cadastrados que não são prospects e não compraram nos últimos 60 dias devem mesmo ficar sem agendamento? Hoje caem em inativos ou no bloco final conforme a recência.\", \"Qual é o prazo de 'recém-cadastrado': 30 dias está correto?\", \"Clientes sem compra há mais de 120 dias (e não prospects) não são agendados: é isso mesmo?\", \"Prospects cadastrados há menos de 30 dias não são agendados: é a intenção?\"]}",
+ "tokens_entrada": 7621,
+ "tokens_saida": 1611,
+ "tokens_raciocinio": null,
+ "tokens_total": 9232,
+ "segundos": 11.1,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:29:07-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 11.1,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "0313c03b7202558f50f7efaac2a5ac4b540e0a2e1c4a08d05aab68771128bf06",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:29:19-03:00",
+ "chave": "865902e94a210a173810523c0d57bf06073d3786d7939e8461ebb611fdc7a07d"
+}

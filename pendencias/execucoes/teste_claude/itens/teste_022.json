@@ -1,0 +1,67 @@
+{
+ "id": "teste_022",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 6,
+ "perguntas": 6,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_102.gobr",
+  "referencias/regra_149.gobr",
+  "referencias/regra_116.gobr"
+ ],
+ "tokens": {
+  "entrada": 4502,
+  "saida": 708,
+  "chamadas": 1
+ },
+ "segundos": 10.21,
+ "leitura": null,
+ "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas\n\ntime \"campo\":\n    vendedores todosdecampo\n\nparametros \"Televendas: 14 dias para todos os clientes\":\n    do time(\"televendas\")\n    frequencia de 14 dias\n    preferencia nos dias uteis\n\nparametros \"Campo: nao agendar clientes sem venda\":\n    do time(\"campo\")\n    quando sem venda\n    nao agendar\n\nparametros \"Campo: 14 dias para os demais clientes\":\n    do time(\"campo\")\n    frequencia de 14 dias\n    preferencia nos dias uteis\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas\n\ntime \"campo\":\n    vendedores todosdecampo\n\nparametros \"Televendas: 14 dias para todos os clientes\":\n    do time(\"televendas\")\n    frequencia de 14 dias\n    preferencia nos dias uteis\n\nparametros \"Campo: nao agendar clientes sem venda\":\n    do time(\"campo\")\n    quando sem venda\n    nao agendar\n\nparametros \"Campo: 14 dias para os demais clientes\":\n    do time(\"campo\")\n    frequencia de 14 dias\n    preferencia nos dias uteis\n",
+   "premissas": [
+    "Times definidos com todostelevendas e todosdecampo, como na Regra 102 e na Regra 116.",
+    "'Segunda a sexta' foi modelado como 'preferencia nos dias uteis', como na Regra 102.",
+    "'Nunca comprou' foi modelado com 'quando sem venda', como na Regra 116.",
+    "O bloco de não agendar vem antes do bloco final do campo, que não tem filtro e pega o restante.",
+    "Vendedores do time não foram filtrados por 'ativados'.",
+    "Não foi usado 'sem choque' entre os times, porque a descrição não pede isso."
+   ],
+   "perguntas": [
+    "Clientes sem venda no campo devem ficar sem agendamento, ou devem manter o agendamento que já tinham?",
+    "Clientes que são filiais devem ser agendados ou bloqueados, em ambos os times?",
+    "Só vendedores ativados devem entrar nos times?",
+    "Um cliente atendido pelos dois times deve evitar choque de dias entre eles?",
+    "Em 'segunda a sexta', a preferência por dias úteis basta, ou o agendamento deve ser restrito a esses dias?",
+    "No televendas, clientes que nunca compraram (prospects) também entram nos 14 dias?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "db355b70b7861f217bce978dfed2d40b01911ed7076bc491bb28e2d711604148",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

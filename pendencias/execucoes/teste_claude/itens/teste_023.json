@@ -1,0 +1,74 @@
+{
+ "id": "teste_023",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 7,
+ "perguntas": 7,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_101.gobr",
+  "referencias/regra_087.gobr",
+  "referencias/regra_011.gobr"
+ ],
+ "tokens": {
+  "entrada": 6616,
+  "saida": 1820,
+  "chamadas": 1
+ },
+ "segundos": 658.83,
+ "leitura": null,
+ "gobr": "version 1.0\n\ntime \"time televendas GYN\":\n    vendedores porid(\"101\",\"102\")\n\ntime \"time televendas DF\":\n    vendedores porid(\"201\",\"202\")\n\n\n## time televendas GYN\nparametros \"Frequencia de 7 dias para clientes sem venda (televendas GYN)\":\n    do time(\"time televendas GYN\")\n    quando sem venda\n    frequencia de 7 dias\n\nparametros \"Frequencia de 14 dias para os demais clientes (televendas GYN)\":\n    do time(\"time televendas GYN\")\n    frequencia de 14 dias\n\n\n## time televendas DF\nparametros \"Frequencia de 7 dias para clientes sem venda (televendas DF)\":\n    do time(\"time televendas DF\")\n    quando sem venda\n    frequencia de 7 dias\n\nparametros \"Frequencia de 7 dias para clientes adimplentes (televendas DF)\":\n    do time(\"time televendas DF\")\n    quando adimplentes\n    frequencia de 7 dias\n\nparametros \"Frequencia de 14 dias para clientes ativos inadimplentes (televendas DF)\":\n    do time(\"time televendas DF\")\n    quando ativos para o vendedor e inadimplentes\n    frequencia de 14 dias\n\nparametros \"Nao agendar clientes inativos inadimplentes (televendas DF)\":\n    do time(\"time televendas DF\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\ntime \"time televendas GYN\":\n    vendedores porid(\"101\",\"102\")\n\ntime \"time televendas DF\":\n    vendedores porid(\"201\",\"202\")\n\n\n## time televendas GYN\nparametros \"Frequencia de 7 dias para clientes sem venda (televendas GYN)\":\n    do time(\"time televendas GYN\")\n    quando sem venda\n    frequencia de 7 dias\n\nparametros \"Frequencia de 14 dias para os demais clientes (televendas GYN)\":\n    do time(\"time televendas GYN\")\n    frequencia de 14 dias\n\n\n## time televendas DF\nparametros \"Frequencia de 7 dias para clientes sem venda (televendas DF)\":\n    do time(\"time televendas DF\")\n    quando sem venda\n    frequencia de 7 dias\n\nparametros \"Frequencia de 7 dias para clientes adimplentes (televendas DF)\":\n    do time(\"time televendas DF\")\n    quando adimplentes\n    frequencia de 7 dias\n\nparametros \"Frequencia de 14 dias para clientes ativos inadimplentes (televendas DF)\":\n    do time(\"time televendas DF\")\n    quando ativos para o vendedor e inadimplentes\n    frequencia de 14 dias\n\nparametros \"Nao agendar clientes inativos inadimplentes (televendas DF)\":\n    do time(\"time televendas DF\")\n    quando inativos para o vendedor e inadimplentes\n    nao agendar\n",
+   "premissas": [
+    "Os IDs dos vendedores de cada time são fictícios (GYN: 101 e 102; DF: 201 e 202); é preciso trocar pelos reais.",
+    "Não usei um seletor de time por região, porque o contexto não mostra essa sintaxe. Os times são definidos por porid.",
+    "GYN: cliente sem venda vem primeiro (7 dias). O bloco final sem filtro aplica 14 dias a todos os demais.",
+    "DF: a ordem é sem venda, adimplentes, ativos inadimplentes e inativos inadimplentes. Quem nunca comprou fica sempre em 7 dias, seja adimplente ou não.",
+    "Nos adimplentes do DF, entram ativos e inativos, todos a cada 7 dias.",
+    "Não incluí preferência de dias da semana, porque a descrição não fala disso.",
+    "Não criei blocos para o campo DF, porque a descrição não traz regra para ele."
+   ],
+   "perguntas": [
+    "Quais regras valem para o campo DF? A equipe foi citada, mas nenhuma regra foi descrita.",
+    "Quais são os IDs dos vendedores de televendas GYN, televendas DF e campo DF?",
+    "No televendas DF, cliente sem venda é adimplente ou inadimplente? Mantive 7 dias nos dois casos.",
+    "No GYN, os 14 dias valem também para inadimplentes e inativos inadimplentes, ou algum deles não deve ser agendado?",
+    "Os times trabalham com carteira fixa ou com todos os clientes? Usei os clientes do time (fonte time).",
+    "Os clientes ativos e inativos do GYN e do DF são medidos pelo histórico de compras com o próprio vendedor? Assumi que sim.",
+    "Há preferência de dias da semana, como segunda a sexta, para algum time?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "ee235d328f8650fe5b03c161651e4914bee98563812fd062e9089dd899ce2707",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [
+    {
+     "codigo": "sem_regra_final",
+     "texto": "Não há bloco final sem filtro para a fonte time(time televendas DF): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+    }
+   ],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

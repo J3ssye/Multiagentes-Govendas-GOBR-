@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"time televendas\\\":\\n    vendedores todostelevendas\\n\\ntime \\\"time campo\\\":\\n    vendedores todosdecampo\\n\\ncarteira \\\"carteira televendas\\\":\\n    clientes carteirafixa(\\\"time televendas\\\")\\n\\ncarteira \\\"carteira campo\\\":\\n    clientes carteirafixa(\\\"time campo\\\")\\n\\n### Parametros televendas\\n\\nparametros \\\"14 dias para clientes sem venda (televendas)\\\":\\n    da carteira(\\\"carteira televendas\\\")\\n    quando sem vendas\\n    frequencia de 14 dias\\n\\nparametros \\\"14 dias para clientes ativos (televendas)\\\":\\n    da carteira(\\\"carteira televendas\\\")\\n    quando ativos para o vendedor\\n    frequencia de 14 dias\\n\\nparametros \\\"60 dias para clientes inativos (televendas)\\\":\\n    da carteira(\\\"carteira televendas\\\")\\n    quando inativos para o vendedor\\n    frequencia de 60 dias\\n\\n### Parametros campo\\n\\nparametros \\\"7 dias para ativos adimplentes (campo)\\\":\\n    da carteira(\\\"carteira campo\\\")\\n    quando ativos para o vendedor e adimplentes\\n    frequencia de 7 dias\\n\\nparametros \\\"14 dias para ativos inadimplentes (campo)\\\":\\n    da carteira(\\\"carteira campo\\\")\\n    quando ativos para o vendedor e inadimplentes\\n    frequencia de 14 dias\\n\\nparametros \\\"30 dias para inativos adimplentes (campo)\\\":\\n    da carteira(\\\"carteira campo\\\")\\n    quando inativos para o vendedor e adimplentes\\n    frequencia de 30 dias\\n\\nparametros \\\"60 dias para inativos inadimplentes (campo)\\\":\\n    da carteira(\\\"carteira campo\\\")\\n    quando inativos para o vendedor e inadimplentes\\n    frequencia de 60 dias\", \"premissas\": [\"Televendas e campo usam carteira fixa dos times todostelevendas e todosdecampo.\", \"Nomes dos times e das carteiras escolhidos por mim.\", \"No televendas, o bloco de sem venda vem primeiro para não depender de como ativos/inativos tratam quem nunca comprou.\", \"No televendas a adimplência não influencia a frequência.\", \"No campo não há regra para quem nunca comprou; a descrição não a cita.\", \"Não coloquei bloco final sem filtro; clientes não cobertos mantêm a parametrização atual.\"], \"perguntas\": [\"Qual frequência vale para clientes do campo que nunca compraram (e prospects)?\", \"Clientes do televendas que não se enquadram em nenhum bloco devem ter uma regra final (sem filtro) ou manter a parametrização atual?\", \"No televendas, inadimplentes devem ter tratamento diferente (ex.: não agendar ou prazo menor)?\", \"Clientes do campo fora dos blocos devem ter um bloco final com frequência padrão?\", \"Confirma que 'ativo' e 'inativo' seguem o histórico de compras com o próprio vendedor?\"]}",
+ "tokens_entrada": 5168,
+ "tokens_saida": 1056,
+ "tokens_raciocinio": null,
+ "tokens_total": 6224,
+ "segundos": 7.28,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:06:27-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 7.282,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "c2cddaaeeb8558c851d724b571619cb2579ae9de9d0c5182091afa97853e5419",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:06:34-03:00",
+ "chave": "8755b8ba6315d59bb266c6eb29de0cb7728d279df9635e36348b2ef4b54b0fe3"
+}

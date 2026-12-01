@@ -1,0 +1,73 @@
+{
+ "id": "teste_116",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 6,
+ "perguntas": 7,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_172.gobr",
+  "referencias/regra_181.gobr",
+  "referencias/regra_011.gobr"
+ ],
+ "tokens": {
+  "entrada": 4590,
+  "saida": 1723,
+  "chamadas": 1
+ },
+ "segundos": 15.18,
+ "leitura": null,
+ "gobr": "version 1.0\n\n## Definição de times:\n\ntime \"televendas\":\n    vendedores todostelevendas\n\ntime \"campo\":\n    vendedores todosdecampo\n\n## Regras de não agendamento:\n\nparametros \"Não agendar filiais (televendas)\":\n    do time(\"televendas\")\n    quando cliente filial\n    nao agendar\n\nparametros \"Não agendar filiais (campo)\":\n    do time(\"campo\")\n    quando cliente filial\n    nao agendar\n\n## Televendas:\n\nparametros \"Televendas: 7 dias\":\n    do time(\"televendas\")\n    frequencia de 7 dias\n\n## Campo:\n\nparametros \"Campo: 7 dias para ativos adimplentes\":\n    do time(\"campo\")\n    quando ativos para o vendedor e adimplentes\n    frequencia de 7 dias\n\nparametros \"Campo: 14 dias para ativos inadimplentes\":\n    do time(\"campo\")\n    quando ativos para o vendedor e inadimplentes\n    frequencia de 14 dias\n\nparametros \"Campo: 30 dias para inativos adimplentes\":\n    do time(\"campo\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 30 dias\n\nparametros \"Campo: 60 dias para inativos inadimplentes\":\n    do time(\"campo\")\n    quando inativos para o vendedor e inadimplentes\n    frequencia de 60 dias\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\n## Definição de times:\n\ntime \"televendas\":\n    vendedores todostelevendas\n\ntime \"campo\":\n    vendedores todosdecampo\n\n## Regras de não agendamento:\n\nparametros \"Não agendar filiais (televendas)\":\n    do time(\"televendas\")\n    quando cliente filial\n    nao agendar\n\nparametros \"Não agendar filiais (campo)\":\n    do time(\"campo\")\n    quando cliente filial\n    nao agendar\n\n## Televendas:\n\nparametros \"Televendas: 7 dias\":\n    do time(\"televendas\")\n    frequencia de 7 dias\n\n## Campo:\n\nparametros \"Campo: 7 dias para ativos adimplentes\":\n    do time(\"campo\")\n    quando ativos para o vendedor e adimplentes\n    frequencia de 7 dias\n\nparametros \"Campo: 14 dias para ativos inadimplentes\":\n    do time(\"campo\")\n    quando ativos para o vendedor e inadimplentes\n    frequencia de 14 dias\n\nparametros \"Campo: 30 dias para inativos adimplentes\":\n    do time(\"campo\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 30 dias\n\nparametros \"Campo: 60 dias para inativos inadimplentes\":\n    do time(\"campo\")\n    quando inativos para o vendedor e inadimplentes\n    frequencia de 60 dias\n",
+   "premissas": [
+    "Dois times: 'televendas' (todostelevendas) e 'campo' (todosdecampo).",
+    "Filiais são bloqueadas em um bloco por time, avaliados antes das demais regras.",
+    "Televendas: todos os clientes não filiais recebem 7 dias, em bloco final sem filtro.",
+    "Ativo/inativo é calculado em relação ao próprio vendedor.",
+    "Frequência de 7 dias escrita como 'frequencia de 7 dias'.",
+    "Usei fontes por time (sem carteira fixa), como na Regra 172."
+   ],
+   "perguntas": [
+    "Televendas de segunda a sábado: só conheço a preferência por dias úteis (segunda a sexta). Como tratar o sábado? Deixei sem restrição de dias.",
+    "Como impedir que televendas e campo agendem o mesmo cliente no mesmo dia? Não há sintaxe conhecida para isso, e a regra não foi aplicada.",
+    "Se um cliente estiver nas carteiras de televendas e de campo, qual time tem prioridade?",
+    "Clientes do campo sem nenhuma venda (nunca compraram) não são ativos nem inativos. Qual frequência devem ter, ou devem manter a parametrização atual?",
+    "Televendas deve tratar inadimplentes como os demais (7 dias) ou deve bloqueá-los?",
+    "Campo: devo manter a preferência de dias do vendedor?",
+    "Vendedores que não pertencem a nenhum dos dois times ficam sem regra. Isso é esperado?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "0a1851af378c04cfa6a33a565b3299a0a5f29123b7cf5a2ee4b0b080f7d7b494",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [
+    {
+     "codigo": "sem_regra_final",
+     "texto": "Não há bloco final sem filtro para a fonte time(campo): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+    }
+   ],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

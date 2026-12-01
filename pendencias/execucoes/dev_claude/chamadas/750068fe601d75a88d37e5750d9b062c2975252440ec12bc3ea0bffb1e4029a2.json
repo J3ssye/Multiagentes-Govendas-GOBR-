@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"campo\\\":\\n    vendedores todosdecampo\\n\\ntime \\\"televendas\\\":\\n    vendedores todostelevendas\\n\\nparametros \\\"30 dias para todos os clientes (campo)\\\":\\n    do time(\\\"campo\\\")\\n    frequencia de 30 dias\\n    preferencia nos dias uteis\\n\\nparametros \\\"30 dias para todos os clientes (televendas)\\\":\\n    do time(\\\"televendas\\\")\\n    frequencia de 30 dias\\n    preferencia nos dias uteis\", \"premissas\": [\"Times de campo e televendas definidos com vendedores todosdecampo e todostelevendas, como nos exemplos.\", \"Blocos sem filtro de clientes, pois todos (ativos, inativos e sem venda) recebem a mesma regra.\", \"Frequência de 30 dias e preferência nos dias úteis (segunda a sexta) para os dois times.\", \"A restrição de o televendas não cair no mesmo dia do campo não foi modelada: não há sintaxe para ela no contexto disponível.\", \"Fonte por time (não por carteira fixa), pois a descrição fala de todos os clientes de cada time.\"], \"perguntas\": [\"Como garantir que o televendas não caia no mesmo dia do campo? A linguagem disponível não tem esse recurso. Pode ser tratado fora do GOBR ou por outra regra?\", \"Um cliente atendido pelos dois times (campo e televendas) deve seguir quais dias para cada time? Por exemplo, dias da semana separados para cada um?\", \"Clientes sem venda devem mesmo ser agendados a cada 30 dias, ou preferem não agendar como em outras regras?\", \"Os clientes do televendas são todos os do time ou só os da carteira fixa do televendas?\"]}",
+ "tokens_entrada": 4088,
+ "tokens_saida": 795,
+ "tokens_raciocinio": null,
+ "tokens_total": 4883,
+ "segundos": 6.47,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:07:44-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 6.47,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "0c585673cd642195ccf3f4055c1633b77510b7da02ce6256dbdbca1d56853a60",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:07:50-03:00",
+ "chave": "750068fe601d75a88d37e5750d9b062c2975252440ec12bc3ea0bffb1e4029a2"
+}

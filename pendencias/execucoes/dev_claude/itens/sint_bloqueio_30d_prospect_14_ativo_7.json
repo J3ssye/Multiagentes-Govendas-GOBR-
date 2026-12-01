@@ -1,0 +1,67 @@
+{
+ "id": "sint_bloqueio_30d_prospect_14_ativo_7",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 6,
+ "perguntas": 6,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_076.gobr",
+  "referencias/regra_208.gobr",
+  "referencias/regra_155.gobr"
+ ],
+ "tokens": {
+  "entrada": 6060,
+  "saida": 1468,
+  "chamadas": 1
+ },
+ "segundos": 13.52,
+ "leitura": null,
+ "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Regras de não agendamento\n\nparametros \"Não agendar bloqueados\":\n    do time(\"televendas\")\n    quando bloqueados\n    nao agendar\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Não agendar clientes com compra em 30 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 30 dias\n    nao agendar\n\n## Regras de agendamento\n\nparametros \"Clientes prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 14 dias\n\nparametros \"Clientes ativos\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 90 dias\n    frequencia de 7 dias\n\nparametros \"Demais clientes\":\n    do time(\"televendas\")\n    frequencia de 14 dias\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Regras de não agendamento\n\nparametros \"Não agendar bloqueados\":\n    do time(\"televendas\")\n    quando bloqueados\n    nao agendar\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Não agendar clientes com compra em 30 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 30 dias\n    nao agendar\n\n## Regras de agendamento\n\nparametros \"Clientes prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 14 dias\n\nparametros \"Clientes ativos\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 90 dias\n    frequencia de 7 dias\n\nparametros \"Demais clientes\":\n    do time(\"televendas\")\n    frequencia de 14 dias\n",
+   "premissas": [
+    "Time \"televendas\" com vendedores todostelevendas ativados, como nas regras de referência.",
+    "\"Comprou nos últimos 30 dias\" considera compra com qualquer vendedor da empresa (recência global).",
+    "\"Ativos\" foi interpretado como clientes com compra nos últimos 90 dias; como quem comprou em 30 dias já foi bloqueado, na prática é compra entre 31 e 90 dias.",
+    "Ordem dos blocos: bloqueados, inadimplentes, compra em 30 dias, prospects, ativos, demais.",
+    "O último bloco não tem filtro e funciona como regra final, agendando todos os clientes restantes a cada 14 dias.",
+    "Prospects são avaliados antes dos ativos e usam o ciclo de vida prospect com a empresa."
+   ],
+   "perguntas": [
+    "Qual é a definição de \"ativo\"? Compra em até 90 dias, cliente com mais de uma compra, ou outro critério?",
+    "Clientes sem compra há mais de 90 dias (inativos) devem ser agendados a cada 14 dias ou ficar sem agenda?",
+    "Clientes inativos, filiais, pessoas físicas e CNPJ baixado na Receita devem ser bloqueados? Hoje caem na regra final de 14 dias.",
+    "A regra de 30 dias deve considerar compra com qualquer vendedor da empresa ou só com o próprio vendedor?",
+    "O prospect que já foi bloqueado por inadimplência ou bloqueio fica sem agenda. Isso está correto?",
+    "A regra se aplica ao time de televendas ou a outro time ou carteira?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "f7b1fca623ab9fc0bb446099c9c1ad08e28fb6961cd45e7ef0037eb2284b57df",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

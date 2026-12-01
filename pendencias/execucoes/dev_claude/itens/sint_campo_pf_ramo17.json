@@ -1,0 +1,129 @@
+{
+ "id": "sint_campo_pf_ramo17",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 2,
+ "G1_forma_1a": true,
+ "E1_completa_1a": false,
+ "aceita_ao_fim": true,
+ "faltando_1a": [
+  "não agendar pessoa fisica (no campo, nao agendar o ramo 17 nem pessoa fisica)",
+  "número 17 (no campo, nao agendar o ramo 17 nem pessoa fisica)"
+ ],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 7,
+ "perguntas": 7,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_011.gobr",
+  "referencias/regra_106.gobr",
+  "referencias/regra_070.gobr"
+ ],
+ "tokens": {
+  "entrada": 13618,
+  "saida": 3672,
+  "chamadas": 2
+ },
+ "segundos": 48.02,
+ "leitura": null,
+ "gobr": "version 1.0\n\ntime \"time televendas\":\n    vendedores todostelevendas\n\ntime \"time campo\":\n    vendedores todosdecampo\n\n###\n# PARAMETROS CAMPO\n\nparametros \"Campo: nao agendar ramo 17\":\n    do time(\"time campo\")\n    quando ramo 17\n    nao agendar\n\nparametros \"Campo: nao agendar pessoa fisica\":\n    do time(\"time campo\")\n    quando pessoa fisica\n    nao agendar\n\nparametros \"Campo: 30 dias para ativos adimplentes\":\n    do time(\"time campo\")\n    quando ativos para o vendedor e adimplentes\n    frequencia de 30 dias\n\nparametros \"Campo: 21 dias para clientes sem venda\":\n    do time(\"time campo\")\n    quando sem venda\n    frequencia de 21 dias\n\nparametros \"Campo: nao agendar demais clientes\":\n    do time(\"time campo\")\n    nao agendar\n\n###\n# PARAMETROS TELEVENDAS\n\nparametros \"Televendas: nao agendar inadimplentes\":\n    do time(\"time televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Televendas: 14 dias para ativos adimplentes\":\n    do time(\"time televendas\")\n    quando ativos para o vendedor e adimplentes\n    frequencia de 14 dias\n\nparametros \"Televendas: 30 dias para inativos adimplentes\":\n    do time(\"time televendas\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 30 dias\n\nparametros \"Televendas: 14 dias para clientes sem venda\":\n    do time(\"time televendas\")\n    quando sem venda\n    frequencia de 14 dias\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\ntime \"time televendas\":\n    vendedores todostelevendas\n\ntime \"time campo\":\n    vendedores todosdecampo\n\n###\n# PARAMETROS CAMPO\n# ATENCAO: a exclusao de ramo 17 e de pessoa fisica (nao agendar) NAO foi escrita,\n# pois nao ha sintaxe conhecida para esses filtros. Ela deveria ser o primeiro bloco do campo.\n\nparametros \"Campo: 30 dias para ativos adimplentes\":\n    do time(\"time campo\")\n    quando ativos para o vendedor e adimplentes\n    frequencia de 30 dias\n\nparametros \"Campo: 21 dias para clientes sem venda\":\n    do time(\"time campo\")\n    quando sem venda\n    frequencia de 21 dias\n\nparametros \"Campo: nao agendar demais clientes\":\n    do time(\"time campo\")\n    nao agendar\n\n###\n# PARAMETROS TELEVENDAS\n\nparametros \"Televendas: nao agendar inadimplentes\":\n    do time(\"time televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Televendas: 14 dias para ativos adimplentes\":\n    do time(\"time televendas\")\n    quando ativos para o vendedor e adimplentes\n    frequencia de 14 dias\n\nparametros \"Televendas: 30 dias para inativos adimplentes\":\n    do time(\"time televendas\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 30 dias\n\nparametros \"Televendas: 14 dias para clientes sem venda\":\n    do time(\"time televendas\")\n    quando sem venda\n    frequencia de 14 dias\n",
+   "premissas": [
+    "Não há sintaxe conhecida no contexto para filtrar por ramo de atividade nem por pessoa física; por isso a exclusão do ramo 17 e de pessoa física NÃO foi implementada.",
+    "Usei como fonte o time inteiro (do time), não a carteira fixa, pois a descrição não menciona carteira.",
+    "Nomes dos times assumidos: 'time televendas' (todostelevendas) e 'time campo' (todosdecampo).",
+    "No campo, 'o resto não agenda' virou um bloco final sem filtro com nao agendar.",
+    "No campo, 'sem venda 21 dias' vale para qualquer sem venda, adimplente ou não.",
+    "No televendas, o bloco de inadimplentes vem primeiro, então tem precedência sobre os demais, inclusive sem venda.",
+    "Não coloquei preferência por dias úteis, pois a descrição não pediu."
+   ],
+   "perguntas": [
+    "Como identificar ramo 17 e pessoa física na parametrização? Hoje esses clientes do campo podem cair em 'ativos adimplentes' ou 'sem venda' e ser agendados indevidamente.",
+    "No televendas, cliente sem venda e inadimplente deve ser não agendado (como está) ou receber 14 dias?",
+    "No televendas, quem não é inadimplente nem ativo/inativo/sem venda fica sem regra e mantém a parametrização anterior. Isso é aceitável ou deve haver um bloco final?",
+    "No campo, ativos inadimplentes e inativos (adimplentes ou não) ficam em 'não agendar'. É essa a intenção?",
+    "No campo, sem venda inadimplente deve ter 21 dias ou não agendar?",
+    "As regras valem para o time todo ou só para a carteira fixa de cada time?",
+    "Deseja preferência por dias úteis em alguma frequência?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "a7345d076d4b447b3e8fe3cdedbe9cf213f80ffd134c7031a5807f127bac4fee",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [
+    {
+     "codigo": "sem_regra_final",
+     "texto": "Não há bloco final sem filtro para a fonte time(time televendas): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+    }
+   ],
+   "faltando": [
+    "não agendar pessoa fisica (no campo, nao agendar o ramo 17 nem pessoa fisica)",
+    "número 17 (no campo, nao agendar o ramo 17 nem pessoa fisica)"
+   ],
+   "nao_conferiveis": [],
+   "aceita": false,
+   "para_correcao": [
+    {
+     "codigo": "exigencia_faltando",
+     "linha": null,
+     "texto": "a mensagem pede não agendar pessoa fisica (no campo, nao agendar o ramo 17 nem pessoa fisica)"
+    },
+    {
+     "codigo": "exigencia_faltando",
+     "linha": null,
+     "texto": "a mensagem pede número 17 (no campo, nao agendar o ramo 17 nem pessoa fisica)"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "gobr": "version 1.0\n\ntime \"time televendas\":\n    vendedores todostelevendas\n\ntime \"time campo\":\n    vendedores todosdecampo\n\n###\n# PARAMETROS CAMPO\n\nparametros \"Campo: nao agendar ramo 17\":\n    do time(\"time campo\")\n    quando ramo 17\n    nao agendar\n\nparametros \"Campo: nao agendar pessoa fisica\":\n    do time(\"time campo\")\n    quando pessoa fisica\n    nao agendar\n\nparametros \"Campo: 30 dias para ativos adimplentes\":\n    do time(\"time campo\")\n    quando ativos para o vendedor e adimplentes\n    frequencia de 30 dias\n\nparametros \"Campo: 21 dias para clientes sem venda\":\n    do time(\"time campo\")\n    quando sem venda\n    frequencia de 21 dias\n\nparametros \"Campo: nao agendar demais clientes\":\n    do time(\"time campo\")\n    nao agendar\n\n###\n# PARAMETROS TELEVENDAS\n\nparametros \"Televendas: nao agendar inadimplentes\":\n    do time(\"time televendas\")\n    quando inadimplentes\n    nao agendar\n\nparametros \"Televendas: 14 dias para ativos adimplentes\":\n    do time(\"time televendas\")\n    quando ativos para o vendedor e adimplentes\n    frequencia de 14 dias\n\nparametros \"Televendas: 30 dias para inativos adimplentes\":\n    do time(\"time televendas\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 30 dias\n\nparametros \"Televendas: 14 dias para clientes sem venda\":\n    do time(\"time televendas\")\n    quando sem venda\n    frequencia de 14 dias\n",
+   "premissas": [
+    "Os filtros 'quando ramo 17' e 'quando pessoa fisica' não aparecem nos exemplos nem no manual fornecidos; a sintaxe é uma suposição e precisa ser validada.",
+    "Ramo 17 e pessoa física foram escritos em blocos separados de não agendar, no início do campo, para valer antes das demais regras.",
+    "Times 'time campo' (todosdecampo) e 'time televendas' (todostelevendas) com esses nomes.",
+    "Bloco final do campo sem filtro cobre 'o resto não agenda'.",
+    "No televendas, inadimplentes (ativos, inativos ou sem venda) não são agendados, pois o bloco vem primeiro.",
+    "Sem prazo de preferência de dias úteis, pois a descrição não pede."
+   ],
+   "perguntas": [
+    "Qual é a sintaxe correta do GOBR para filtrar por ramo de atividade e por pessoa física?",
+    "No campo, clientes sem venda que sejam ramo 17 ou pessoa física devem mesmo ficar sem agendamento?",
+    "No campo, clientes sem venda inadimplentes recebem 21 dias, ou também não devem ser agendados?",
+    "No campo, ativos inadimplentes e inativos caem em 'o resto não agenda'. Está correto?",
+    "No televendas, clientes sem venda inadimplentes não são agendados, em vez de 14 dias. É isso mesmo?",
+    "Ramo 17 e pessoa física também devem ficar sem agenda no televendas?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "6dc96ecbd63f879b33b6f6316738560c5aaaf74e1b3b630ad4556289ec98f299",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [
+    {
+     "codigo": "sem_regra_final",
+     "texto": "Não há bloco final sem filtro para a fonte time(time televendas): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+    }
+   ],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

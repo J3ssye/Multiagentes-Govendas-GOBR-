@@ -1,0 +1,4 @@
+TIME: campo
+GRUPO: Ativos | CRITÉRIO: pedido nos últimos 30 dias
+GRUPO: Inativos | AÇÃO: quando der
+clientes do ramo 12 toda segunda

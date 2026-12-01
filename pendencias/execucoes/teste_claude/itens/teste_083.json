@@ -1,0 +1,70 @@
+{
+ "id": "teste_083",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 5,
+ "perguntas": 5,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_001.gobr",
+  "referencias/regra_053.gobr",
+  "referencias/regra_041.gobr"
+ ],
+ "tokens": {
+  "entrada": 4142,
+  "saida": 671,
+  "chamadas": 1
+ },
+ "segundos": 7.11,
+ "leitura": null,
+ "gobr": "version 1.0\n\ntime \"empresa toda\":\n    vendedores todos\n\ncarteira \"empresa toda\":\n    clientes carteirafixa(\"empresa toda\")\n\nparametros \"Frequencia dinamica: inativos\":\n    da carteira(\"empresa toda\")\n    quando inativos para o vendedor\n    frequencia de inativos da empresa\n\nparametros \"Frequencia dinamica: ativos\":\n    da carteira(\"empresa toda\")\n    quando ativos para o vendedor\n    frequencia de ativos da empresa\n\nparametros \"Frequencia dinamica: clientes sem vendas\":\n    da carteira(\"empresa toda\")\n    quando sem venda\n    frequencia de inativos da empresa\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\ntime \"empresa toda\":\n    vendedores todos\n\ncarteira \"empresa toda\":\n    clientes carteirafixa(\"empresa toda\")\n\nparametros \"Frequencia dinamica: inativos\":\n    da carteira(\"empresa toda\")\n    quando inativos para o vendedor\n    frequencia de inativos da empresa\n\nparametros \"Frequencia dinamica: ativos\":\n    da carteira(\"empresa toda\")\n    quando ativos para o vendedor\n    frequencia de ativos da empresa\n\nparametros \"Frequencia dinamica: clientes sem vendas\":\n    da carteira(\"empresa toda\")\n    quando sem venda\n    frequencia de inativos da empresa\n",
+   "premissas": [
+    "Aplicado à carteira fixa de todos os vendedores da empresa (time 'empresa toda').",
+    "Atividade (ativo/inativo) calculada pelo histórico de compras com o próprio vendedor.",
+    "Clientes que nunca compraram usam a frequência média dos inativos da empresa, como nas regras de exemplo.",
+    "Ordem dos blocos: inativos, ativos, sem vendas.",
+    "Preferência de dias do vendedor não foi incluída, pois a descrição não a menciona."
+   ],
+   "perguntas": [
+    "Clientes sem vendas devem usar a média dos inativos ou outra frequência?",
+    "Os vendedores de televendas entram nesta regra ou devem ter regra própria?",
+    "Deve-se manter a preferência de dias do vendedor?",
+    "Clientes que não se enquadrarem em nenhum bloco mantêm a configuração anterior. Isso é aceitável ou é necessário um bloco final?",
+    "Clientes inadimplentes devem ter tratamento diferente (por exemplo, não agendar)?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "138dc9a1226a0dd2fc904083997e6ec013f35a80af341aae3f963d542f9d5f16",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [
+    {
+     "codigo": "sem_regra_final",
+     "texto": "Não há bloco final sem filtro para a fonte carteira(empresa toda): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+    }
+   ],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

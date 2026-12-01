@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"empresa toda\\\":\\n    vendedores todos\\n\\ncarteira \\\"empresa toda\\\":\\n    clientes carteirafixa(\\\"empresa toda\\\")\\n\\nparametros \\\"Regra Customizavel: 14 dias para clientes sem vendas\\\":\\n    da carteira(\\\"empresa toda\\\")\\n    quando sem vendas\\n    frequencia de 14 dias\\n\\nparametros \\\"Regra Customizavel: 30 dias para clientes adimplentes\\\":\\n    da carteira(\\\"empresa toda\\\")\\n    quando adimplentes\\n    frequencia de 30 dias\\n\\nparametros \\\"Regra Customizavel: nao agendar inadimplentes\\\":\\n    da carteira(\\\"empresa toda\\\")\\n    quando inadimplentes\\n    nao agendar\", \"premissas\": [\"Todos os vendedores da empresa (vendedores todos), usando a carteira fixa de cada um.\", \"Bloco de clientes sem vendas vem primeiro, para que quem nunca comprou receba 14 dias e não caia na regra de adimplentes.\", \"Assumi que 'adimplentes' inclui clientes ativos e inativos, sem distinção de atividade.\", \"Sem preferência de dias da semana, pois a descrição não menciona.\", \"Nomes de time, carteira e blocos escolhidos por mim.\"], \"perguntas\": [\"Cliente que nunca comprou e está inadimplente: deve ser agendado a cada 14 dias ou não agendado?\", \"Cliente sem vendas é considerado adimplente? Se não houver pendência financeira, ele fica no bloco de 14 dias.\", \"Clientes ativos e inativos adimplentes têm mesma frequência de 30 dias mesmo?\", \"Deseja preferência de dias úteis (segunda a sexta) nos agendamentos?\", \"Clientes que não se enquadrem em nenhum bloco mantêm a parametrização anterior; é isso mesmo ou deseja um bloco final sem filtro?\"]}",
+ "tokens_entrada": 3849,
+ "tokens_saida": 904,
+ "tokens_raciocinio": null,
+ "tokens_total": 4753,
+ "segundos": 6.55,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:24:12-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 6.546,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "5d4a6ab5502b9e01c1d31d6f2b747cc8d49fcdd3a41f2dc30a71911a6b962653",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:24:18-03:00",
+ "chave": "067b59f7a1bc5c10b4c529d9cd61bb12c4fc1e3497228757e1c973515b24b84d"
+}

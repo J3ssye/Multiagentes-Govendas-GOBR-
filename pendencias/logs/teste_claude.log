@@ -1,0 +1,29 @@
+Carregando modelos e índices...
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-m3'.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 6411.30it/s]
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'cross-encoder/mmarco-mMiniLMv2-L12-H384-v1'.
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  45%|████▌     | 91/201 [00:00<00:00, 854.59it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 1563.40it/s]
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-reranker-v2-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-reranker-v2-m3'.
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   2%|▏         | 8/393 [00:00<00:04, 78.84it/s]Loading weights:   4%|▍         | 17/393 [00:00<00:04, 77.84it/s]Loading weights:   7%|▋         | 28/393 [00:00<00:04, 90.80it/s]Loading weights:  10%|█         | 40/393 [00:00<00:03, 94.15it/s]Loading weights:  13%|█▎        | 50/393 [00:00<00:04, 72.11it/s]Loading weights:  15%|█▌        | 60/393 [00:00<00:04, 75.57it/s]Loading weights:  19%|█▊        | 73/393 [00:00<00:03, 88.91it/s]Loading weights:  21%|██        | 83/393 [00:01<00:05, 54.70it/s]Loading weights:  23%|██▎       | 91/393 [00:01<00:05, 52.33it/s]Loading weights:  25%|██▌       | 100/393 [00:01<00:04, 59.20it/s]Loading weights:  28%|██▊       | 110/393 [00:01<00:04, 67.88it/s]Loading weights:  32%|███▏      | 127/393 [00:01<00:03, 81.49it/s]Loading weights:  40%|███▉      | 156/393 [00:01<00:01, 124.49it/s]Loading weights:  46%|████▌     | 179/393 [00:02<00:01, 134.60it/s]Loading weights:  52%|█████▏    | 205/393 [00:02<00:01, 163.31it/s]Loading weights:  57%|█████▋    | 223/393 [00:02<00:01, 133.08it/s]Loading weights:  61%|██████    | 239/393 [00:02<00:01, 79.54it/s] Loading weights: 100%|██████████| 393/393 [00:02<00:00, 141.22it/s]
+  1/20
+  2/20
+  3/20
+  4/20
+  5/20
+  6/20
+  7/20
+  8/20
+  9/20
+  10/20
+  11/20
+  12/20
+  13/20
+  14/20
+  15/20
+  16/20
+  17/20
+  18/20
+  19/20
+  20/20
+Gravados resultados_teste_claude.json e resultados_teste_claude.md.
+rc=0

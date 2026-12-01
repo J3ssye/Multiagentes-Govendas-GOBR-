@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"time televendas\\\":\\n    vendedores todostelevendas\\n\\ncarteira \\\"carteira televendas\\\":\\n    clientes carteirafixa(\\\"time televendas\\\")\\n\\nparametros \\\"Regra Customizavel: 15 dias para ativos adimplentes (televendas)\\\":\\n    da carteira(\\\"carteira televendas\\\")\\n    quando ativos para o vendedor e adimplentes\\n    frequencia de 15 dias\\n\\nparametros \\\"Regra Customizavel: 30 dias para ativos inadimplentes (televendas)\\\":\\n    da carteira(\\\"carteira televendas\\\")\\n    quando ativos para o vendedor e inadimplentes\\n    frequencia de 30 dias\\n\\nparametros \\\"Regra Customizavel: 7 dias para inativos adimplentes (televendas)\\\":\\n    da carteira(\\\"carteira televendas\\\")\\n    quando inativos para o vendedor e adimplentes\\n    frequencia de 7 dias\\n\\nparametros \\\"Regra Customizavel: Nao agendar inativos inadimplentes (televendas)\\\":\\n    da carteira(\\\"carteira televendas\\\")\\n    quando inativos para o vendedor e inadimplentes\\n    nao agendar\\n\\nparametros \\\"Regra Customizavel: 15 dias para clientes sem vendas (televendas)\\\":\\n    da carteira(\\\"carteira televendas\\\")\\n    quando sem vendas\\n    frequencia de 15 dias\", \"premissas\": [\"Fonte de clientes: carteira fixa do time de televendas (vendedores todostelevendas), como nas regras de exemplo.\", \"Nomes de time e carteira ('time televendas', 'carteira televendas') são escolhidos por mim.\", \"'Ativo' e 'inativo' são medidos pelo histórico do cliente com o próprio vendedor (ativos/inativos para o vendedor).\", \"'Nunca comprou' foi modelado como 'sem vendas'.\", \"Os blocos seguem a ordem da descrição; 'sem vendas' fica por último.\", \"Não foi criado bloco final sem filtro, pois a descrição não pede.\"], \"perguntas\": [\"Clientes que não se encaixam em nenhum bloco (ex.: prospects) mantêm a configuração anterior. Quer uma frequência padrão para eles?\", \"Clientes sem vendas que sejam inadimplentes devem seguir 15 dias, ou também deveriam ser 'não agendar'/outra frequência?\", \"A descrição cobre só televendas. Há regra para o time de campo?\", \"Inativos adimplentes com 7 dias é mais frequente que ativos (15 dias). Isso é intencional?\", \"Os 'inativos' e 'ativos' usam o critério padrão do sistema ou há um prazo específico de dias sem compra?\"]}",
+ "tokens_entrada": 6941,
+ "tokens_saida": 982,
+ "tokens_raciocinio": null,
+ "tokens_total": 7923,
+ "segundos": 6.66,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:26:56-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 6.665,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "66cfa38a647a535eec4a6b26ce49515c8767349cfd66b53c52e826cdaf05bf7b",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:27:03-03:00",
+ "chave": "afa6d8fd1acc452dbacbef3b6558094fe2a57e78ca138104bbe72bb81bcf4a1d"
+}
