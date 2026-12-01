@@ -84,14 +84,14 @@ def main() -> None:
 
 TEMPLATE = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Agente de regras GOBR</title>
 <style>
-@page { size: A4; margin: 13mm 14mm; }
-body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #1d2330; }
+@page { size: A4; margin: 10mm 13mm; }
+body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 9.2pt; line-height: 1.33; color: #1d2330; }
 h1 { font-size: 17pt; margin: 0 0 2px; color: #13306b; }
 h2 { font-size: 11.6pt; color: #13306b; margin: 11px 0 4px; border-bottom: 1.5px solid #c9d4ea; padding-bottom: 2px; }
 .sub { color: #5a6478; font-size: 9pt; margin-bottom: 6px; }
 p { margin: 3px 0 5px; text-align: justify; }
 ul { margin: 2px 0 5px 16px; padding: 0; } li { margin: 1.5px 0; }
-table { border-collapse: collapse; width: 100%; font-size: 8.7pt; margin: 4px 0 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 8.4pt; margin: 4px 0 6px; }
 th, td { border: 1px solid #d3daea; padding: 3px 5px; vertical-align: top; text-align: left; }
 th { background: #eef2fa; } td.f { color: #5a6478; font-size: 7.8pt; }
 .fluxo { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 5px 0 6px; font-size: 8.6pt; }
