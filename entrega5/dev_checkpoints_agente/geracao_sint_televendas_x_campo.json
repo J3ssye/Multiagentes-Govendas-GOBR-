@@ -1,0 +1,44 @@
+{
+ "id": "sint_televendas_x_campo",
+ "rota": "regras",
+ "status": "erro_infra",
+ "erro": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+ "n_tentativas": 0,
+ "aceita_na_1a": false,
+ "aceita_ao_fim": false,
+ "retentativa_consultou_manual": false,
+ "consulta_manual": null,
+ "tokens": {
+  "entrada": 0,
+  "saida": 0,
+  "raciocinio": 0,
+  "total": 0,
+  "chamadas": 0
+ },
+ "tempos_s": {
+  "rotear": 0.0,
+  "buscar_regras": 2.943,
+  "montar_contexto": 0.005,
+  "gerar": 687.485,
+  "busca": 2.943,
+  "turno": 690.433
+ },
+ "regras": [
+  {
+   "regra_id": "referencias/regra_058.gobr",
+   "nota": 9.294917106628418
+  },
+  {
+   "regra_id": "referencias/regra_048.gobr",
+   "nota": 8.466073036193848
+  },
+  {
+   "regra_id": "referencias/regra_122.gobr",
+   "nota": 8.289031028747559
+  }
+ ],
+ "manual": [],
+ "g8": null,
+ "g9": null,
+ "tentativas": []
+}

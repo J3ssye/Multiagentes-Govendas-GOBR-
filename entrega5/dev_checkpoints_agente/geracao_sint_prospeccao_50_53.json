@@ -1,0 +1,44 @@
+{
+ "id": "sint_prospeccao_50_53",
+ "rota": "regras",
+ "status": "erro_infra",
+ "erro": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+ "n_tentativas": 0,
+ "aceita_na_1a": false,
+ "aceita_ao_fim": false,
+ "retentativa_consultou_manual": false,
+ "consulta_manual": null,
+ "tokens": {
+  "entrada": 0,
+  "saida": 0,
+  "raciocinio": 0,
+  "total": 0,
+  "chamadas": 0
+ },
+ "tempos_s": {
+  "rotear": 0.0,
+  "buscar_regras": 2.456,
+  "montar_contexto": 0.006,
+  "gerar": 323.713,
+  "busca": 2.456,
+  "turno": 326.175
+ },
+ "regras": [
+  {
+   "regra_id": "referencias/regra_106.gobr",
+   "nota": 0.15994015336036682
+  },
+  {
+   "regra_id": "referencias/regra_062.gobr",
+   "nota": -0.4302166700363159
+  },
+  {
+   "regra_id": "referencias/regra_087.gobr",
+   "nota": -0.5839839577674866
+  }
+ ],
+ "manual": [],
+ "g8": null,
+ "g9": null,
+ "tentativas": []
+}

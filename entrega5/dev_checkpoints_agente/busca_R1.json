@@ -1,0 +1,155 @@
+{
+ "config": {
+  "id": "R1",
+  "n": 5,
+  "modelo": "BAAI/bge-reranker-v2-m3",
+  "max_length": 2048,
+  "chars": 1000,
+  "nome": "R1",
+  "descricao": "híbrido + BAAI/bge-reranker-v2-m3 (N=5, texto curto (1000 caracteres))"
+ },
+ "excluida": false,
+ "excluida_por": null,
+ "n_consultas": 14,
+ "metricas": {
+  "n": 14,
+  "hit@1": 0.6428571428571429,
+  "hit@3": 0.7857142857142857,
+  "hit@5": 0.8571428571428571,
+  "hit@10": 0.9285714285714286,
+  "MRR": 0.7227633477633477
+ },
+ "hit3_frac": "11/14",
+ "mrr_frac": "4007/5544",
+ "latencia_s": 8.937,
+ "por_consulta": [
+  {
+   "id": "img_infinitto",
+   "posicao": 9,
+   "tempos_s": [
+    5.073,
+    5.317
+   ],
+   "min_s": 5.073
+  },
+  {
+   "id": "img_maxlub",
+   "posicao": 3,
+   "tempos_s": [
+    7.414,
+    8.987
+   ],
+   "min_s": 7.414
+  },
+  {
+   "id": "img_v1vidros",
+   "posicao": 4,
+   "tempos_s": [
+    7.465,
+    7.205
+   ],
+   "min_s": 7.205
+  },
+  {
+   "id": "sint_ramos_12_19",
+   "posicao": 1,
+   "tempos_s": [
+    6.764,
+    5.899
+   ],
+   "min_s": 5.899
+  },
+  {
+   "id": "sint_vendedora_sandra",
+   "posicao": 1,
+   "tempos_s": [
+    6.016,
+    7.442
+   ],
+   "min_s": 6.016
+  },
+  {
+   "id": "sint_prospeccao_50_53",
+   "posicao": 1,
+   "tempos_s": [
+    8.593,
+    16.386
+   ],
+   "min_s": 8.593
+  },
+  {
+   "id": "sint_quinzenal_mensal",
+   "posicao": 11,
+   "tempos_s": [
+    9.495,
+    8.937
+   ],
+   "min_s": 8.937
+  },
+  {
+   "id": "sint_bloqueios_rota_hoje",
+   "posicao": 1,
+   "tempos_s": [
+    10.496,
+    7.477
+   ],
+   "min_s": 7.477
+  },
+  {
+   "id": "sint_bloqueio_30d_prospect_14_ativo_7",
+   "posicao": 1,
+   "tempos_s": [
+    4.93,
+    5.247
+   ],
+   "min_s": 4.93
+  },
+  {
+   "id": "sint_televendas_x_campo",
+   "posicao": 1,
+   "tempos_s": [
+    7.169,
+    5.964
+   ],
+   "min_s": 5.964
+  },
+  {
+   "id": "sint_ramo_e_ciclo_de_vida",
+   "posicao": 1,
+   "tempos_s": [
+    5.943,
+    5.887
+   ],
+   "min_s": 5.887
+  },
+  {
+   "id": "sint_campo_pf_ramo17",
+   "posicao": 1,
+   "tempos_s": [
+    5.31,
+    5.524
+   ],
+   "min_s": 5.31
+  },
+  {
+   "id": "sint_30_dias_sem_choque",
+   "posicao": 3,
+   "tempos_s": [
+    5.078,
+    5.115
+   ],
+   "min_s": 5.078
+  },
+  {
+   "id": "sint_regra_grande_regioes",
+   "posicao": 1,
+   "tempos_s": [
+    5.895,
+    5.434
+   ],
+   "min_s": 5.434
+  }
+ ],
+ "divergencias": [],
+ "medido_em": "2026-11-16T20:47:58-03:00"
+}

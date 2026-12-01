@@ -1,0 +1,119 @@
+{
+ "id": "img_maxlub",
+ "rota": "regras",
+ "status": "aceita",
+ "erro": null,
+ "n_tentativas": 1,
+ "aceita_na_1a": true,
+ "aceita_ao_fim": true,
+ "retentativa_consultou_manual": false,
+ "consulta_manual": null,
+ "tokens": {
+  "entrada": 4280,
+  "saida": 575,
+  "raciocinio": 4575,
+  "total": 9430,
+  "chamadas": 1
+ },
+ "tempos_s": {
+  "rotear": 0.0,
+  "buscar_regras": 3.619,
+  "montar_contexto": 0.01,
+  "gerar": 215.757,
+  "validar": 0.002,
+  "busca": 3.619,
+  "turno": 219.388
+ },
+ "regras": [
+  {
+   "regra_id": "referencias/regra_160.gobr",
+   "nota": 7.454185485839844
+  },
+  {
+   "regra_id": "referencias/regra_194.gobr",
+   "nota": 6.049581050872803
+  },
+  {
+   "regra_id": "referencias/regra_239.gobr",
+   "nota": 5.981627941131592
+  }
+ ],
+ "manual": [],
+ "g8": {
+  "mesmo_n_blocos": false,
+  "mesmos_tipos_de_acao": true,
+  "mesmas_frequencias": true,
+  "gerada": {
+   "blocos_parametros": 8,
+   "tipos_de_acao": [
+    "frequencia",
+    "nao_agendar"
+   ],
+   "frequencias": [
+    7,
+    14,
+    21,
+    28
+   ]
+  },
+  "referencia": {
+   "blocos_parametros": 10,
+   "tipos_de_acao": [
+    "frequencia",
+    "nao_agendar"
+   ],
+   "frequencias": [
+    7,
+    14,
+    21,
+    28
+   ]
+  }
+ },
+ "g9": {
+  "premissas": 3,
+  "perguntas": 3,
+  "avisos": 0
+ },
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Não agendar clientes com data da rota na semana\":\n    do time(\"televendas\")\n    quando data da rota na semana\n    nao agendar\n\nparametros \"Prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 14 dias\n\nparametros \"Ativos\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 60 dias\n    frequencia de 14 dias\n\nparametros \"Risco de inatividade\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n    frequencia de 7 dias\n\nparametros \"Inativos 90 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 120 dias\n    frequencia de 14 dias\n\nparametros \"Inativos 120 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 150 dias\n    frequencia de 21 dias\n\nparametros \"Inativos 150 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 180 dias\n    frequencia de 28 dias\n\nparametros \"Clientes não mapeados\":\n    do time(\"televendas\")\n    nao agendar\n",
+   "premissas": [
+    "Definido o time 'televendas' com vendedores todostelevendas ativados.",
+    "Prospects avaliados antes das faixas de inatividade utilizando o ciclo de vida prospect.",
+    "Clientes sem compras há mais de 180 dias caem no bloco final e não são agendados."
+   ],
+   "perguntas": [
+    "Como parametrizar o bloqueio de clientes inadimplentes, visto que a sintaxe correspondente não consta no contexto?",
+    "Como configurar a capacidade de 35 clientes por dia, já que não há parâmetro de capacidade disponível no contexto?",
+    "Clientes sem compras há mais de 180 dias devem de fato ficar sem agendamento?"
+   ],
+   "saida_valida": true,
+   "recusas": [],
+   "avisos": [],
+   "aceita": true,
+   "consultou_manual": false,
+   "tokens": {
+    "tokens_entrada": 4280,
+    "tokens_saida": 575,
+    "tokens_raciocinio": 4575,
+    "tokens_total": 9430
+   },
+   "segundos": 215.76,
+   "resumo": {
+    "blocos_parametros": 8,
+    "tipos_de_acao": [
+     "frequencia",
+     "nao_agendar"
+    ],
+    "frequencias": [
+     7,
+     14,
+     21,
+     28
+    ]
+   }
+  }
+ ]
+}

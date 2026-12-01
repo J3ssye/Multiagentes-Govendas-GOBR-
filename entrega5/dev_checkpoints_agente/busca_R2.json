@@ -1,0 +1,24 @@
+{
+ "config": {
+  "id": "R2",
+  "n": 10,
+  "modelo": "BAAI/bge-reranker-v2-m3",
+  "max_length": 2048,
+  "chars": 1000,
+  "nome": "R2",
+  "descricao": "híbrido + BAAI/bge-reranker-v2-m3 (N=10, texto curto (1000 caracteres))"
+ },
+ "excluida": true,
+ "excluida_por": {
+  "consulta": "sint_televendas_x_campo",
+  "tempos_s": [
+   14.104,
+   14.413
+  ],
+  "limite_s": 12.345
+ },
+ "n_consultas": 14,
+ "consultas_medidas": 9,
+ "divergencias": [],
+ "medido_em": "2026-11-16T20:51:46-03:00"
+}

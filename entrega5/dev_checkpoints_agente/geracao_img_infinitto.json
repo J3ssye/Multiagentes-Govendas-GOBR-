@@ -1,0 +1,44 @@
+{
+ "id": "img_infinitto",
+ "rota": "regras",
+ "status": "erro_infra",
+ "erro": "ServerError: 504 DEADLINE_EXCEEDED. {'error': {'code': 504, 'message': 'Deadline expired before operation could complete.', 'status': 'DEADLINE_EXCEEDED'}}",
+ "n_tentativas": 0,
+ "aceita_na_1a": false,
+ "aceita_ao_fim": false,
+ "retentativa_consultou_manual": false,
+ "consulta_manual": null,
+ "tokens": {
+  "entrada": 0,
+  "saida": 0,
+  "raciocinio": 0,
+  "total": 0,
+  "chamadas": 0
+ },
+ "tempos_s": {
+  "rotear": 0.0,
+  "buscar_regras": 2.751,
+  "montar_contexto": 0.007,
+  "gerar": 610.666,
+  "busca": 2.751,
+  "turno": 613.424
+ },
+ "regras": [
+  {
+   "regra_id": "exemplos/RegraMaxlub.gobr",
+   "nota": 8.922683715820312
+  },
+  {
+   "regra_id": "referencias/regra_149.gobr",
+   "nota": 8.858098983764648
+  },
+  {
+   "regra_id": "referencias/regra_224.gobr",
+   "nota": 8.770203590393066
+  }
+ ],
+ "manual": [],
+ "g8": null,
+ "g9": null,
+ "tentativas": []
+}
