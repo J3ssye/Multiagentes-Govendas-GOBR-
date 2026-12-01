@@ -1,0 +1,7 @@
+# Interface local (pendencias/app.py): as dependências do agente (Entregas 1 a 5) mais o que a rodada de
+# pendências usa (pymupdf para PDF só com imagem, httpx para o redator Claude) e o Streamlit.
+-r ../entrega5/requirements.txt
+pymupdf
+httpx
+streamlit>=1.40
+pandas

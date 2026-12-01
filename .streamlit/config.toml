@@ -1,0 +1,8 @@
+# Interface local (pendencias/app.py): só nesta máquina, sem pergunta de e-mail na primeira execução.
+[server]
+address = "localhost"
+port = 8501
+headless = true
+
+[browser]
+gatherUsageStats = false
