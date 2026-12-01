@@ -251,9 +251,35 @@ def main(argv=None) -> int:
     p.add_argument("--arquivo", help="PDF, PNG ou JPG com a regra")
     p.add_argument("--ficha", help="arquivo de texto com a ficha no padrão de entrada")
     p.add_argument("--modelo-entrada", action="store_true", help="mostra o padrão de entrada e sai")
+    p.add_argument("--sessao", action="store_true", help="várias entradas; modelos carregados uma vez")
     a = p.parse_args(argv)
     if a.modelo_entrada:
         print(ep.INSTRUCOES_FICHA)
+        return 0
+    if a.sessao:
+        grafo = montar()
+        print("Entrada: uma mensagem; 'arquivo: CAMINHO' (PDF/PNG/JPG); 'ficha: CAMINHO' (texto no padrão); "
+              "'modelo' mostra a ficha; linha vazia ou 'sair' encerra.")
+        while True:
+            try:
+                linha = input("entrada> ").strip()
+            except EOFError:
+                break
+            if not linha or linha.lower() == "sair":
+                break
+            if linha.lower() == "modelo":
+                print(ep.INSTRUCOES_FICHA)
+                continue
+            try:
+                if linha.lower().startswith("arquivo:"):
+                    res = executar(grafo, "", linha.split(":", 1)[1].strip())
+                elif linha.lower().startswith("ficha:"):
+                    res = executar(grafo, Path(linha.split(":", 1)[1].strip()).read_text(encoding="utf-8"))
+                else:
+                    res = executar(grafo, linha)
+                print(formatar(res), "\n")
+            except Exception as e:  # noqa: BLE001  (a sessão continua; a mensagem não leva a chave)
+                print(f"Erro neste turno: {type(e).__name__}: {str(e)[:300]}\n")
         return 0
     mensagem = Path(a.ficha).read_text(encoding="utf-8") if a.ficha else a.mensagem
     if not mensagem and not a.arquivo:

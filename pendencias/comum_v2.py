@@ -110,12 +110,25 @@ def conferir_regra(caminho: Path = ARQ_REGRA_V2, esperado: str | None = None) ->
     return obtido == (HASH_REGRA_V2 if esperado is None else esperado), obtido
 
 
+_RE_LINHA_CHAVE = re.compile(r"^CHAVE_ANTHROPIC = .*$", re.M)
+
+
+def sem_linha_da_chave(texto: str) -> str:
+    """O texto com a linha CHAVE_ANTHROPIC zerada: a chave nunca entra em hash, diff conferido nem commit."""
+    return _RE_LINHA_CHAVE.sub('CHAVE_ANTHROPIC = ""', texto.replace("\r\n", "\n"))
+
+
+def sha256_codigo(arq: Path) -> str:
+    return hashlib.sha256(sem_linha_da_chave(Path(arq).read_text(encoding="utf-8")).encode("utf-8")).hexdigest()
+
+
 def versao_do_codigo() -> dict:
-    """sha256 (LF) de cada arquivo de código desta rodada e dos importados, e o commit atual do repositório."""
+    """sha256 (LF; no llm.py, sem a linha da chave) de cada arquivo de código desta rodada e dos importados, e o
+    commit atual do repositório."""
     arquivos = {}
     for nome in ARQUIVOS_DE_CODIGO:
         arq = AQUI / nome
-        arquivos[f"pendencias/{nome}"] = cf.sha256_arquivo(arq, lf=True) if arq.exists() else None
+        arquivos[f"pendencias/{nome}"] = sha256_codigo(arq) if arq.exists() else None
     for rel in ARQUIVOS_IMPORTADOS:
         arquivos[rel] = cf.sha256_arquivo(RAIZ / rel, lf=True)
     rc, commit = ca._git(RAIZ, "rev-parse", "HEAD")

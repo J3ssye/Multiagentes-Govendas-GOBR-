@@ -132,6 +132,16 @@ def formatar_md(r: dict, titulo: str) -> str:
     return "\n".join(linhas) + "\n"
 
 
+def _so_a_chave_mudou(arq: Path) -> bool:
+    """llm.py difere do commit só na linha CHAVE_ANTHROPIC (a chave fica fora do git). Não lê nem mostra a chave:
+    compara o arquivo commitado com o atual, ambos com essa linha zerada."""
+    import subprocess
+    r = subprocess.run(["git", "--no-optional-locks", "-C", str(v2.RAIZ), "show", f"HEAD:pendencias/{arq.name}"],
+                       capture_output=True, encoding="utf-8", errors="replace", timeout=30)
+    return r.returncode == 0 and v2.sem_linha_da_chave(r.stdout).strip() == \
+        v2.sem_linha_da_chave(arq.read_text(encoding="utf-8")).strip()
+
+
 def trava_teste(nome: str) -> list[str]:
     problemas = []
     ok, _ = v2.conferir_regra()
@@ -143,7 +153,7 @@ def trava_teste(nome: str) -> list[str]:
     for arq in [*(v2.AQUI / n for n in v2.ARQUIVOS_DE_CODIGO if (v2.AQUI / n).exists()),
                 v2.AQUI / "entrada_padrao.py", v2.AQUI / "escolha_roteador.json"]:
         e = ca.estado_git(arq)
-        if not e["commitado"]:
+        if not e["commitado"] and not (arq.name == "llm.py" and _so_a_chave_mudou(arq)):
             problemas.append(f"código: {e['erro']}")
     dev_json, _ = v2.arquivos_resultado("dev", nome)
     e = ca.estado_git(dev_json)
