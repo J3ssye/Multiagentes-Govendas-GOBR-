@@ -34,6 +34,7 @@ import agente_v2 as ag  # noqa: E402
 import comum_v2 as v2  # noqa: E402
 import entrada_padrao as ep  # noqa: E402
 import llm  # noqa: E402
+import roteador_v2 as rv2  # noqa: E402
 from comum_v2 import ca  # noqa: E402
 
 PASTA_INTERATIVA = v2.PASTA_EXECUCOES / "interativo"
@@ -499,6 +500,64 @@ def aba_observabilidade() -> None:
                        file_name="observabilidade_gobr.csv")
 
 
+def triagem_rapida(mensagem: str) -> dict | None:
+    """O leitor e a triagem do agente v2 (agente_v2.py:84-98, 158-160) sem carregar modelo nenhum.
+
+    Devolve o resultado do turno quando ele termina antes da busca (ficha com problema ou assunto fora do
+    escopo), para que esses casos respondam na hora; senão None e o turno vai ao agente completo.
+    """
+    t0 = time.perf_counter()
+    if ep.eh_ficha(mensagem):
+        f = ep.analisar(mensagem)
+        if not f.problemas:
+            return None
+        return {"status": "erro_entrada", "agentes": ["leitor"], "mensagem": mensagem,
+                "resposta": "A ficha tem problemas:\n" + "\n".join(f"- {p}" for p in f.problemas) + "\n\n"
+                + ep.INSTRUCOES_FICHA, "segundos": round(time.perf_counter() - t0, 2)}
+    r = rv2.rotear_v2(mensagem, variante_roteador())
+    if r["rota"] != "nenhum":
+        return None
+    return {"status": "fora_do_escopo", "agentes": ["leitor", "triagem"], "rota": "nenhum",
+            "motivo_rota": r["motivo"], "mensagem": mensagem,
+            "resposta": ca.MSG_FORA_DO_ESCOPO + "\n\nPadrão de entrada:\n" + ep.INSTRUCOES_FICHA,
+            "segundos": round(time.perf_counter() - t0, 2)}
+
+
+def rodar_agente(provedor: str, usar_cache: bool, mensagem: str, arquivo, precos: dict, descricao: str):
+    """O turno completo no grafo do agente v2. Em falha mostra o erro, registra o turno e para a página."""
+    try:
+        grafo, observado = carregar_agente(provedor, usar_cache)
+    except Exception as e:  # noqa: BLE001
+        st.error(f"Não consegui carregar o agente: {type(e).__name__}: {e}")
+        st.stop()
+    observado.chamadas = []
+    t0 = time.perf_counter()
+    try:
+        with st.spinner("Os agentes estão trabalhando..."):
+            res = ag.executar(grafo, mensagem, arquivo)
+    except Exception as e:  # noqa: BLE001
+        if isinstance(e, llm.ErroDeCliente):
+            if e.codigo_http in (None, 401, 403):
+                texto = ("Chave do redator ausente ou inválida. Confira "
+                         f"{'ANTHROPIC_API_KEY' if provedor == 'claude' else 'GOOGLE_API_KEY'} em "
+                         ".streamlit/secrets.toml e recarregue a página.")
+            else:
+                texto = f"O modelo recusou o pedido (HTTP {e.codigo_http}): {str(e)[:300]}"
+        elif isinstance(e, llm.ParadaPorCota):
+            texto = f"Cota diária esgotada. Volta em {e.retomar_em}."
+        elif isinstance(e, llm.FalhaDeInfra):
+            texto = f"Falha do serviço do modelo ({e.classe}) depois das esperas. Tente de novo mais tarde."
+        else:
+            texto = f"Erro neste turno: {type(e).__name__}: {str(e)[:300]}"
+        falho = {"status": "erro", "segundos": round(time.perf_counter() - t0, 2)}
+        resumo = resumo_do_turno(falho, list(observado.chamadas), precos, descricao, provedor)
+        st.session_state.setdefault("historico", []).append(resumo)
+        gravar_log(resumo)
+        st.error(texto)
+        st.stop()
+    return res, list(observado.chamadas)
+
+
 def main() -> None:
     st.set_page_config(page_title="Agente de regras GOBR", layout="wide")
     st.title("Agente de regras GOBR")
@@ -515,37 +574,11 @@ def main() -> None:
         pedido = entrada_do_usuario()
         if pedido is not None:
             mensagem, arquivo, descricao = pedido
-            try:
-                grafo, observado = carregar_agente(provedor, usar_cache)
-            except Exception as e:  # noqa: BLE001
-                st.error(f"Não consegui carregar o agente: {type(e).__name__}: {e}")
-                st.stop()
-            observado.chamadas = []
-            t0 = time.perf_counter()
-            try:
-                with st.spinner("Os agentes estão trabalhando..."):
-                    res = ag.executar(grafo, mensagem, arquivo)
-            except Exception as e:  # noqa: BLE001
-                if isinstance(e, llm.ErroDeCliente):
-                    if e.codigo_http in (None, 401, 403):
-                        texto = ("Chave do redator ausente ou inválida. Confira "
-                                 f"{'ANTHROPIC_API_KEY' if provedor == 'claude' else 'GOOGLE_API_KEY'} em "
-                                 ".streamlit/secrets.toml e reinicie a interface.")
-                    else:
-                        texto = f"O modelo recusou o pedido (HTTP {e.codigo_http}): {str(e)[:300]}"
-                elif isinstance(e, llm.ParadaPorCota):
-                    texto = f"Cota diária esgotada. Volta em {e.retomar_em}."
-                elif isinstance(e, llm.FalhaDeInfra):
-                    texto = f"Falha do serviço do modelo ({e.classe}) depois das esperas. Tente de novo mais tarde."
-                else:
-                    texto = f"Erro neste turno: {type(e).__name__}: {str(e)[:300]}"
-                falho = {"status": "erro", "segundos": round(time.perf_counter() - t0, 2)}
-                resumo = resumo_do_turno(falho, list(observado.chamadas), precos, descricao, provedor)
-                st.session_state.setdefault("historico", []).append(resumo)
-                gravar_log(resumo)
-                st.error(texto)
-                st.stop()
-            chamadas = list(observado.chamadas)
+            rapido = triagem_rapida(mensagem) if arquivo is None else None
+            if rapido is not None:
+                res, chamadas = rapido, []
+            else:
+                res, chamadas = rodar_agente(provedor, usar_cache, mensagem, arquivo, precos, descricao)
             resumo = resumo_do_turno(res, chamadas, precos, descricao, provedor)
             st.session_state.setdefault("historico", []).append(resumo)
             gravar_log(resumo)
