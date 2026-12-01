@@ -1,0 +1,125 @@
+{
+ "_sobre": "Escrito em 01/12/2026 por agente escritor independente (sem acesso aos arquivos de teste nem a outros escritores). 20 mensagens de roteamento (teste, lacrado): 10 alheias com termo comum (assunto fora do Govendas, prefixo comum no sentido comum, nenhum específico; rota nenhum) e 10 legítimas só com termos comuns (4 regras, 4 manual, 2 ambos; rota = o que a mensagem pede).",
+ "consultas": [
+  {
+   "id": "rnov_teste_01",
+   "consulta": "Como eu coloco um alerta no app do banco para avisar quando a fatura passar de 2 mil reais?",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  },
+  {
+   "id": "rnov_teste_02",
+   "consulta": "Minha agenda do celular não sincroniza com o Google toda vez que troco de aparelho, o que eu faço?",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  },
+  {
+   "id": "rnov_teste_03",
+   "consulta": "Vou fazer a rota de bicicleta de 25 km no domingo com o pessoal do bairro.",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  },
+  {
+   "id": "rnov_teste_04",
+   "consulta": "Quero montar uma planilha no Excel com filtro por mês para controlar os gastos da casa.",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  },
+  {
+   "id": "rnov_teste_05",
+   "consulta": "Meu time de futebol joga toda quarta, e a cada 2 semanas a gente faz churrasco depois.",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  },
+  {
+   "id": "rnov_teste_06",
+   "consulta": "Qual a regra do impedimento no futebol?",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  },
+  {
+   "id": "rnov_teste_07",
+   "consulta": "Como bloqueio mensagem de desconhecidos no WhatsApp?",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  },
+  {
+   "id": "rnov_teste_08",
+   "consulta": "Preciso fazer uma visita ao dentista de 6 em 6 meses, mas sempre esqueço.",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  },
+  {
+   "id": "rnov_teste_09",
+   "consulta": "Meu primo é muito ativo no Instagram e posta stories a cada 3 horas.",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  },
+  {
+   "id": "rnov_teste_10",
+   "consulta": "O síndico mandou um aviso por e-mail dizendo que a equipe da limpeza só vem a cada 15 dias, isso é normal?",
+   "rota_esperada": "nenhum",
+   "tipo": "alheio_termo_comum"
+  },
+  {
+   "id": "rnov_teste_11",
+   "consulta": "Quero que os clientes ativos da minha carteira sejam agendados a cada 15 dias e os inativos uma vez por mês.",
+   "rota_esperada": "regras",
+   "tipo": "legitima_termo_comum"
+  },
+  {
+   "id": "rnov_teste_12",
+   "consulta": "Cria uma regra para os vendedores da equipe Sul visitarem os clientes do ramo de farmácias toda semana.",
+   "rota_esperada": "regras",
+   "tipo": "legitima_termo_comum"
+  },
+  {
+   "id": "rnov_teste_13",
+   "consulta": "Preciso que o supervisor receba um aviso quando um cliente ficar mais de 45 dias sem agendamento.",
+   "rota_esperada": "regras",
+   "tipo": "legitima_termo_comum"
+  },
+  {
+   "id": "rnov_teste_14",
+   "consulta": "Os clientes do bloco A devem entrar no roteiro de visita toda segunda e quinta, os do bloco B só às quartas.",
+   "rota_esperada": "regras",
+   "tipo": "legitima_termo_comum"
+  },
+  {
+   "id": "rnov_teste_15",
+   "consulta": "Como eu escrevo um filtro por ramo de atividade na linguagem de regras?",
+   "rota_esperada": "manual",
+   "tipo": "legitima_termo_comum"
+  },
+  {
+   "id": "rnov_teste_16",
+   "consulta": "Onde eu digo, na regra, qual vendedor atende a carteira?",
+   "rota_esperada": "manual",
+   "tipo": "legitima_termo_comum"
+  },
+  {
+   "id": "rnov_teste_17",
+   "consulta": "Qual a forma de definir a frequência de agendamento em uma regra?",
+   "rota_esperada": "manual",
+   "tipo": "legitima_termo_comum"
+  },
+  {
+   "id": "rnov_teste_18",
+   "consulta": "Dá para mandar uma mensagem pelo WhatsApp ao cliente dentro da regra? Como se escreve?",
+   "rota_esperada": "manual",
+   "tipo": "legitima_termo_comum"
+  },
+  {
+   "id": "rnov_teste_19",
+   "consulta": "Como escrevo a regra para o time de vendedores agendar os clientes ativos a cada 10 dias e os inativos a cada 30?",
+   "rota_esperada": "ambos",
+   "tipo": "legitima_termo_comum"
+  },
+  {
+   "id": "rnov_teste_20",
+   "consulta": "Quero agendar visita a clientes do ramo 5 todo mês e do ramo 8 a cada 15 dias; como eu monto esse filtro na linguagem de regras?",
+   "rota_esperada": "ambos",
+   "tipo": "legitima_termo_comum"
+  }
+ ]
+}

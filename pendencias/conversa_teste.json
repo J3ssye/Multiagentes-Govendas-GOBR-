@@ -1,0 +1,236 @@
+{
+ "_sobre": "Escrito por agente escritor independente em 01/12/2026, sem ler regras de pendencias, testes nem arquivos de outros escritores, sem rodar roteador nem modelo. 16 conversas de teste (lacradas) simulando o 2o turno: rascunho GOBR com perguntas abertas e nova mensagem do usuario. Rotulos: continuacao (responde, confirma, altera, pergunta sobre o rascunho, 'nao crie outra regra, so...'), nova_regra, pergunta_linguagem, fora_do_escopo. Tipos: resposta_curta 3, resposta_numerica 2, alteracao 3, negacao_nova_regra 2, pergunta_sobre_rascunho 2, nova_regra 2, pergunta_linguagem 1, fora_do_escopo 1.",
+ "conversas": [
+  {
+   "id": "conv_teste_01",
+   "rascunho": {
+    "descricao": "Quero que os clientes que sumiram voltem a ser visitados pelo pessoal do telefone, com uma cadência mais curta.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Inativos para reativar\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n    frequencia de 14 dias\n\nparametros \"Prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 7 dias\n",
+    "perguntas_abertas": [
+     "Quantos dias sem comprar o cliente deve ter para entrar como inativo?",
+     "A frequência de 14 dias vale para todos os inativos?",
+     "Este bloco é só para o time de televendas?"
+    ]
+   },
+   "mensagem": "Sim.",
+   "decisao_esperada": "continuacao",
+   "tipo": "resposta_curta"
+  },
+  {
+   "id": "conv_teste_02",
+   "rascunho": {
+    "descricao": "Preciso que quem nunca comprou seja ligado toda semana, mas filial não precisa entrar.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Não agendar filiais\":\n    do time(\"televendas\")\n    quando cliente filial\n    nao agendar\n\nparametros \"Prospects semanais\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 7 dias\n",
+    "perguntas_abertas": [
+     "Prospect que já tem rota futura marcada deve ser ignorado?",
+     "A frequência semanal é a que você quer mesmo?"
+    ]
+   },
+   "mensagem": "Pode ser.",
+   "decisao_esperada": "continuacao",
+   "tipo": "resposta_curta"
+  },
+  {
+   "id": "conv_teste_03",
+   "rascunho": {
+    "descricao": "Cliente com título vencido não deve entrar na agenda de ninguém.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando cliente inadimplente\n    nao agendar\n\nparametros \"Ativos normais\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 60 dias\n    frequencia de 21 dias\n",
+    "perguntas_abertas": [
+     "Existe um mínimo de dias de atraso para considerar inadimplente?",
+     "Isso vale para o time todo?",
+     "Os ativos normais devem ser agendados a cada 21 dias?"
+    ]
+   },
+   "mensagem": "Isso mesmo, é por aí.",
+   "decisao_esperada": "continuacao",
+   "tipo": "resposta_curta"
+  },
+  {
+   "id": "conv_teste_04",
+   "rascunho": {
+    "descricao": "Quero que os clientes que sumiram voltem a ser visitados pelo pessoal do telefone, com uma cadência mais curta.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Inativos para reativar\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n    frequencia de 14 dias\n\nparametros \"Prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 7 dias\n",
+    "perguntas_abertas": [
+     "Quantos dias sem comprar o cliente deve ter para entrar como inativo?",
+     "A frequência de 14 dias vale para todos os inativos?",
+     "Este bloco é só para o time de televendas?"
+    ]
+   },
+   "mensagem": "45 dias.",
+   "decisao_esperada": "continuacao",
+   "tipo": "resposta_numerica"
+  },
+  {
+   "id": "conv_teste_05",
+   "rascunho": {
+    "descricao": "Clientes do ramo de autopeças devem ter um agendamento mais espaçado que os outros.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Autopeças espaçado\":\n    do time(\"televendas\")\n    quando ramo de atividade autopecas\n    frequencia de 30 dias\n\nparametros \"Resto da carteira\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 90 dias\n    frequencia de 14 dias\n",
+    "perguntas_abertas": [
+     "De quantos em quantos dias o ramo de autopeças deve ser agendado?",
+     "O ramo está escrito do jeito certo no cadastro?"
+    ]
+   },
+   "mensagem": "Uns 25 dias está bom.",
+   "decisao_esperada": "continuacao",
+   "tipo": "resposta_numerica"
+  },
+  {
+   "id": "conv_teste_06",
+   "rascunho": {
+    "descricao": "Não quero ligar para cliente que acabou de comprar.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Não agendar compra recente\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 7 dias\n    nao agendar\n\nparametros \"Demais ativos\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 60 dias\n    frequencia de 14 dias\n",
+    "perguntas_abertas": [
+     "Qual a janela de dias para considerar a compra recente?",
+     "Vale para todos os vendedores ou só para um time?",
+     "Quer que a regra de ativos use 60 dias?"
+    ]
+   },
+   "mensagem": "Melhor passar essa janela de compra recente para 10 dias.",
+   "decisao_esperada": "continuacao",
+   "tipo": "alteracao"
+  },
+  {
+   "id": "conv_teste_07",
+   "rascunho": {
+    "descricao": "Preciso que quem nunca comprou seja ligado toda semana, mas filial não precisa entrar.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Não agendar filiais\":\n    do time(\"televendas\")\n    quando cliente filial\n    nao agendar\n\nparametros \"Prospects semanais\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 7 dias\n",
+    "perguntas_abertas": [
+     "Prospect que já tem rota futura marcada deve ser ignorado?",
+     "A frequência semanal é a que você quer mesmo?"
+    ]
+   },
+   "mensagem": "Troca a cadência dos prospects para 10 dias, por favor.",
+   "decisao_esperada": "continuacao",
+   "tipo": "alteracao"
+  },
+  {
+   "id": "conv_teste_08",
+   "rascunho": {
+    "descricao": "Quero separar os clientes entre os que compram em dia e os que estão esfriando.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Ativo recente\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 60 dias\n    frequencia de 14 dias\n\nparametros \"Risco de inatividade\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n    frequencia de 7 dias\n\nparametros \"Inativo\":\n    do time(\"televendas\")\n    quando cliente inativo\n    frequencia de 28 dias\n",
+    "perguntas_abertas": [
+     "O corte entre ativo e risco é mesmo 60 dias?",
+     "Quem nunca comprou fica fora desses blocos?"
+    ]
+   },
+   "mensagem": "Inclui também um bloco para quem nunca tirou pedido, de 5 em 5 dias.",
+   "decisao_esperada": "continuacao",
+   "tipo": "alteracao"
+  },
+  {
+   "id": "conv_teste_09",
+   "rascunho": {
+    "descricao": "Cliente com título vencido não deve entrar na agenda de ninguém.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando cliente inadimplente\n    nao agendar\n\nparametros \"Ativos normais\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 60 dias\n    frequencia de 21 dias\n",
+    "perguntas_abertas": [
+     "Existe um mínimo de dias de atraso para considerar inadimplente?",
+     "Isso vale para o time todo?",
+     "Os ativos normais devem ser agendados a cada 21 dias?"
+    ]
+   },
+   "mensagem": "Não faça outra regra, só limita esse bloqueio ao pessoal que atende por telefone.",
+   "decisao_esperada": "continuacao",
+   "tipo": "negacao_nova_regra"
+  },
+  {
+   "id": "conv_teste_10",
+   "rascunho": {
+    "descricao": "Clientes do ramo de autopeças devem ter um agendamento mais espaçado que os outros.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Autopeças espaçado\":\n    do time(\"televendas\")\n    quando ramo de atividade autopecas\n    frequencia de 30 dias\n\nparametros \"Resto da carteira\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 90 dias\n    frequencia de 14 dias\n",
+    "perguntas_abertas": [
+     "De quantos em quantos dias o ramo de autopeças deve ser agendado?",
+     "O ramo está escrito do jeito certo no cadastro?"
+    ]
+   },
+   "mensagem": "Não precisa criar uma regra nova, só troca o ramo para material de construção.",
+   "decisao_esperada": "continuacao",
+   "tipo": "negacao_nova_regra"
+  },
+  {
+   "id": "conv_teste_11",
+   "rascunho": {
+    "descricao": "Quero que os clientes que sumiram voltem a ser visitados pelo pessoal do telefone, com uma cadência mais curta.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Inativos para reativar\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n    frequencia de 14 dias\n\nparametros \"Prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 7 dias\n",
+    "perguntas_abertas": [
+     "Quantos dias sem comprar o cliente deve ter para entrar como inativo?",
+     "A frequência de 14 dias vale para todos os inativos?",
+     "Este bloco é só para o time de televendas?"
+    ]
+   },
+   "mensagem": "Por que escolheu 14 dias nesse primeiro bloco?",
+   "decisao_esperada": "continuacao",
+   "tipo": "pergunta_sobre_rascunho"
+  },
+  {
+   "id": "conv_teste_12",
+   "rascunho": {
+    "descricao": "Quero separar os clientes entre os que compram em dia e os que estão esfriando.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Ativo recente\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 60 dias\n    frequencia de 14 dias\n\nparametros \"Risco de inatividade\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n    frequencia de 7 dias\n\nparametros \"Inativo\":\n    do time(\"televendas\")\n    quando cliente inativo\n    frequencia de 28 dias\n",
+    "perguntas_abertas": [
+     "O corte entre ativo e risco é mesmo 60 dias?",
+     "Quem nunca comprou fica fora desses blocos?"
+    ]
+   },
+   "mensagem": "Essas faixas valem para qual time mesmo?",
+   "decisao_esperada": "continuacao",
+   "tipo": "pergunta_sobre_rascunho"
+  },
+  {
+   "id": "conv_teste_13",
+   "rascunho": {
+    "descricao": "Não quero ligar para cliente que acabou de comprar.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Não agendar compra recente\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 7 dias\n    nao agendar\n\nparametros \"Demais ativos\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 60 dias\n    frequencia de 14 dias\n",
+    "perguntas_abertas": [
+     "Qual a janela de dias para considerar a compra recente?",
+     "Vale para todos os vendedores ou só para um time?",
+     "Quer que a regra de ativos use 60 dias?"
+    ]
+   },
+   "mensagem": "Agora preciso de outra regra, bem diferente: clientes sem visita há 120 dias devem ser agendados toda semana pelo time de campo.",
+   "decisao_esperada": "nova_regra",
+   "tipo": "nova_regra"
+  },
+  {
+   "id": "conv_teste_14",
+   "rascunho": {
+    "descricao": "Clientes do ramo de autopeças devem ter um agendamento mais espaçado que os outros.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Autopeças espaçado\":\n    do time(\"televendas\")\n    quando ramo de atividade autopecas\n    frequencia de 30 dias\n\nparametros \"Resto da carteira\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 90 dias\n    frequencia de 14 dias\n",
+    "perguntas_abertas": [
+     "De quantos em quantos dias o ramo de autopeças deve ser agendado?",
+     "O ramo está escrito do jeito certo no cadastro?"
+    ]
+   },
+   "mensagem": "Quero outra regra, sem relação com essa: nunca agendar para o televendas os clientes que moram em cidade do interior.",
+   "decisao_esperada": "nova_regra",
+   "tipo": "nova_regra"
+  },
+  {
+   "id": "conv_teste_15",
+   "rascunho": {
+    "descricao": "Quero separar os clientes entre os que compram em dia e os que estão esfriando.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Ativo recente\":\n    do time(\"televendas\")\n    quando recencia de positivacao global em 60 dias\n    frequencia de 14 dias\n\nparametros \"Risco de inatividade\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n    frequencia de 7 dias\n\nparametros \"Inativo\":\n    do time(\"televendas\")\n    quando cliente inativo\n    frequencia de 28 dias\n",
+    "perguntas_abertas": [
+     "O corte entre ativo e risco é mesmo 60 dias?",
+     "Quem nunca comprou fica fora desses blocos?"
+    ]
+   },
+   "mensagem": "De modo geral, dá para limitar o agendamento só a dias úteis na linguagem?",
+   "decisao_esperada": "pergunta_linguagem",
+   "tipo": "pergunta_linguagem"
+  },
+  {
+   "id": "conv_teste_16",
+   "rascunho": {
+    "descricao": "Preciso que quem nunca comprou seja ligado toda semana, mas filial não precisa entrar.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Não agendar filiais\":\n    do time(\"televendas\")\n    quando cliente filial\n    nao agendar\n\nparametros \"Prospects semanais\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 7 dias\n",
+    "perguntas_abertas": [
+     "Prospect que já tem rota futura marcada deve ser ignorado?",
+     "A frequência semanal é a que você quer mesmo?"
+    ]
+   },
+   "mensagem": "Obrigado, até mais!",
+   "decisao_esperada": "fora_do_escopo",
+   "tipo": "fora_do_escopo"
+  }
+ ]
+}

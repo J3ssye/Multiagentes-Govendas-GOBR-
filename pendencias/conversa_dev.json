@@ -1,0 +1,237 @@
+{
+ "_sobre": "Itens de CONVERSA do desenvolvimento (2º turno), escritos em 01/12/2026 por um agente escritor independente (subagente Claude do fluxo das pendências), sem rodar roteador nem código do agente, sem chamar modelo de linguagem, sem internet e sem abrir os arquivos de teste nem os de outros escritores. Estilo e regras de rótulo tirados de entrega5/consultas_roteamento_dev.json, entrega2/consultas_avaliacao.json, entrega3/consultas_manual_dev.json, entrega5/regra_agente.md (seções 5 e 8: o rótulo é o que a mensagem pede, não o que o roteador faz), exemplos/*.gobr e referencias/*.gobr. Cada item simula o 2º turno: o agente já devolveu um rascunho (descricao = mensagem original do usuário; gobr = regra curta com linha version e 2 a 5 blocos parametros; perguntas_abertas = 2 ou 3 perguntas do agente sobre pontos falhos ou ambíguos) e o usuário manda uma nova mensagem. decisao_esperada: continuacao = responde a uma pergunta aberta, confirma, altera ou complementa o rascunho, ou pergunta algo sobre ele, inclusive \"não crie outra regra, só ...\"; nova_regra = pede uma regra nova e diferente, que não é alteração do rascunho; pergunta_linguagem = pergunta geral sobre como se escreve algo na linguagem, sem relação com o rascunho nem com as perguntas abertas; fora_do_escopo = assunto alheio ao Govendas, inclusive cumprimento ou agradecimento sem pedido. Tipos: resposta_curta 3, resposta_numerica 2, alteracao 3, negacao_nova_regra 2, pergunta_sobre_rascunho 2 (todos continuacao), nova_regra 2, pergunta_linguagem 1, fora_do_escopo 1; 16 itens sobre 7 rascunhos diferentes (o mesmo rascunho aparece em mais de um item). As mensagens não precisam usar palavras do léxico do roteador. Marcadores como ID_MARCOS e ID_RICARDO são lacunas do rascunho que as perguntas abertas pedem ao usuário. Limitações: autoria única (rascunhos, perguntas, mensagens e rótulos do mesmo escritor); os GOBR foram conferidos só por um script de estrutura do próprio escritor (version, 2 a 5 blocos parametros, origem e ação em cada bloco, times e carteiras declarados), não pelo parser da Entrega 1.",
+ "conversas": [
+  {
+   "id": "conv_dev_01",
+   "rascunho": {
+    "descricao": "O televendas precisa ligar de 15 em 15 dias pra quem comprou de 45 dias pra cá; quem está parado há mais tempo, de 30 em 30. Cliente devendo, a gente não liga.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Bloqueios\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\n## Agendamento\n\nparametros \"Compraram nos últimos 45 dias: a cada 15 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 45 dias\n    frequencia de 15 dias\n\nparametros \"Parados há mais de 45 dias: a cada 30 dias\":\n    do time(\"televendas\")\n    frequencia de 30 dias",
+    "perguntas_abertas": [
+     "Quem nunca comprou cai no último bloco e receberia ligação a cada 30 dias. Pode ficar assim ou os prospects precisam de outra frequência?",
+     "As ligações podem cair em qualquer dia da semana ou só nos dias úteis?"
+    ]
+   },
+   "mensagem": "Deixa como está.",
+   "decisao_esperada": "continuacao",
+   "tipo": "resposta_curta"
+  },
+  {
+   "id": "conv_dev_02",
+   "rascunho": {
+    "descricao": "Preciso de uma regra pra recuperar inativo: quem está de 60 a 120 dias sem comprar recebe ligação toda semana, e quem passou de 120, a cada 21 dias. Empresa baixada na Receita fica de fora.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Bloqueios\n\nparametros \"Não agendar baixados na Receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n\n## Recuperação de inativos\n\nparametros \"Sem comprar de 60 a 120 dias: semanal\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 60 dias e 120 dias\n    frequencia de 7 dias\n\nparametros \"Sem comprar há mais de 120 dias: a cada 21 dias\":\n    do time(\"televendas\")\n    quando fora da recencia de positivacao em 120 dias\n    frequencia de 21 dias",
+    "perguntas_abertas": [
+     "Quem comprou nos últimos 60 dias não entra em nenhum bloco e fica sem ligação. A ideia é essa?",
+     "Quem nunca comprou pode cair no bloco de mais de 120 dias. Esses clientes devem receber ligação a cada 21 dias ou ficar de fora?",
+     "Contei os dias sem compra com o vendedor do cliente, e não com a empresa toda. Está certo assim?"
+    ]
+   },
+   "mensagem": "Quem está com exatamente 120 dias sem comprar cai em qual dos dois blocos?",
+   "decisao_esperada": "continuacao",
+   "tipo": "pergunta_sobre_rascunho"
+  },
+  {
+   "id": "conv_dev_03",
+   "rascunho": {
+    "descricao": "Tenho dois vendedores só pra prospecção, o Marcos e a Luana. Eles ligam a cada 10 dias pra quem nunca comprou com a gente; quem já virou cliente sai da agenda deles.",
+    "gobr": "version 1.0\n\n# Trocar pelos ids do Marcos e da Luana no Govendas\ntime \"prospeccao\":\n    vendedores porid(\"ID_MARCOS\",\"ID_LUANA\")\n\ncarteira \"prospeccao\":\n    clientes carteirafixa(\"prospeccao\")\n\nparametros \"Prospecção: nunca comprou, a cada 10 dias\":\n    da carteira(\"prospeccao\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 10 dias\n\nparametros \"Prospecção: quem já comprou sai da agenda\":\n    da carteira(\"prospeccao\")\n    nao agendar",
+    "perguntas_abertas": [
+     "Quais são os ids do Marcos e da Luana no Govendas? Deixei marcadores no lugar deles.",
+     "Considerei \"nunca comprou\" com a empresa toda, e não só com os dois. Está certo?"
+    ]
+   },
+   "mensagem": "Marcos é o 214 e a Luana, 227.",
+   "decisao_esperada": "continuacao",
+   "tipo": "resposta_numerica"
+  },
+  {
+   "id": "conv_dev_04",
+   "rascunho": {
+    "descricao": "Meus vendedores de rua precisam passar na curva A toda semana, na curva B a cada 15 dias e na C uma vez por mês. Visita só em dia útil.",
+    "gobr": "version 1.0\n\ntime \"campo\":\n    vendedores todosdecampo ativados\n\n## Visitas por curva ABC\n\nparametros \"Curva A: visita semanal\":\n    do time(\"campo\")\n    quando curva A com a empresa\n    frequencia semanal()\n    preferencia nos dias uteis\n\nparametros \"Curva B: visita a cada 15 dias\":\n    do time(\"campo\")\n    quando curva B com a empresa\n    frequencia de 15 dias\n    preferencia nos dias uteis\n\nparametros \"Curva C: visita mensal\":\n    do time(\"campo\")\n    quando curva C com a empresa\n    frequencia de 30 dias\n    preferencia nos dias uteis",
+    "perguntas_abertas": [
+     "Clientes sem curva definida, como quem nunca comprou, não entram em nenhum bloco e ficam sem visita. Quer um bloco final para eles? Com qual frequência?",
+     "Usei a curva ABC calculada sobre a empresa toda. É essa que vocês acompanham?",
+     "Na curva C, \"uma vez por mês\" virou visita a cada 30 dias. Pode ser assim?"
+    ]
+   },
+   "mensagem": "Muda a curva B pra cada 10 dias. E a curva A pode cair no sábado também.",
+   "decisao_esperada": "continuacao",
+   "tipo": "alteracao"
+  },
+  {
+   "id": "conv_dev_05",
+   "rascunho": {
+    "descricao": "Quando o representante de rua tiver visita marcada pro cliente naquela semana, o televendas deixa ele quieto. No resto, ativo recebe ligação a cada 14 dias; prospect, a cada 7.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\ntime \"externos\":\n    vendedores todosdecampo ativados\n\n## Bloqueio\n\nparametros \"Não ligar para quem tem rota na semana\":\n    do time(\"televendas\")\n    quando data da rota na semana\n    nao agendar\n\n## Agendamento\n\nparametros \"Prospects: a cada 7 dias\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 7 dias\n    sem choque no time(\"externos\")\n\nparametros \"Ativos: a cada 14 dias\":\n    do time(\"televendas\")\n    quando ativos para o vendedor\n    frequencia de 14 dias\n    sem choque no time(\"externos\")\n\nparametros \"Demais clientes: sem ligação\":\n    do time(\"televendas\")\n    nao agendar",
+    "perguntas_abertas": [
+     "Os demais clientes, como os inativos, caem no último bloco e ficam sem ligação. Eles devem ter alguma frequência?",
+     "Além de tirar da agenda quem tem rota na semana, coloquei \"sem choque\" com o time de campo nos blocos de agendamento. Quer manter as duas proteções ou só o bloqueio?"
+    ]
+   },
+   "mensagem": "Não crie outra regra, não. Aproveita essa mesma e coloca os inativos pra receber ligação a cada 30 dias.",
+   "decisao_esperada": "continuacao",
+   "tipo": "negacao_nova_regra"
+  },
+  {
+   "id": "conv_dev_06",
+   "rascunho": {
+    "descricao": "Na equipe do supervisor Ricardo, farmácia (ramo 12) recebe ligação toda semana e hospital (ramo 19), a cada 15 dias.",
+    "gobr": "version 1.0\n\n# Trocar pelo id do supervisor Ricardo\ntime \"equipe ricardo\":\n    vendedores todostelevendas dos supervisores(\"ID_RICARDO\")\n\nparametros \"Farmácias (ramo 12): semanal\":\n    do time(\"equipe ricardo\")\n    quando ramo de atividade igual(\"12\")\n    frequencia semanal()\n\nparametros \"Hospitais (ramo 19): a cada 15 dias\":\n    do time(\"equipe ricardo\")\n    quando ramo de atividade igual(\"19\")\n    frequencia de 15 dias",
+    "perguntas_abertas": [
+     "Qual é o id do supervisor Ricardo no Govendas?",
+     "Clientes dos outros ramos ficam fora da agenda. Quer um bloco para eles ou é para não agendar mesmo?",
+     "Considerei só os vendedores de televendas do Ricardo. Ele tem vendedor de campo também?"
+    ]
+   },
+   "mensagem": "E pra equipe da Kátia, que cuida de Anápolis e Goianésia, quero uma regra à parte: lá o cliente ativo é visitado de 21 em 21 dias e o inativo de 35 em 35.",
+   "decisao_esperada": "nova_regra",
+   "tipo": "nova_regra"
+  },
+  {
+   "id": "conv_dev_07",
+   "rascunho": {
+    "descricao": "Queria que a agenda acompanhasse o ritmo de compra de cada cliente: quem compra toda semana recebe ligação toda semana, quem compra uma vez por mês recebe uma vez por mês. Só não pode passar de 45 dias nem ficar abaixo de 7.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\nparametros \"Compra única: a cada 15 dias\":\n    do time(\"televendas\")\n    quando unica compra com a empresa\n    frequencia de 15 dias\n\nparametros \"Ritmo de compra do cliente\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n    frequencia do historico ou no minimo de 7 dias e no maximo de 45 dias\n\nparametros \"Demais clientes: a cada 30 dias\":\n    do time(\"televendas\")\n    frequencia de 30 dias",
+    "perguntas_abertas": [
+     "Quem comprou uma única vez ainda não tem ritmo de compra, então coloquei ligação a cada 15 dias. Serve?",
+     "Considerei com ritmo de compra quem comprou nos últimos 90 dias. Esse corte está bom?",
+     "Quem passou de 90 dias sem comprar ficou com ligação a cada 30 dias. Prefere outra frequência ou tirar da agenda?"
+    ]
+   },
+   "mensagem": "Fechado.",
+   "decisao_esperada": "continuacao",
+   "tipo": "resposta_curta"
+  },
+  {
+   "id": "conv_dev_08",
+   "rascunho": {
+    "descricao": "O televendas precisa ligar de 15 em 15 dias pra quem comprou de 45 dias pra cá; quem está parado há mais tempo, de 30 em 30. Cliente devendo, a gente não liga.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Bloqueios\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\n## Agendamento\n\nparametros \"Compraram nos últimos 45 dias: a cada 15 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 45 dias\n    frequencia de 15 dias\n\nparametros \"Parados há mais de 45 dias: a cada 30 dias\":\n    do time(\"televendas\")\n    frequencia de 30 dias",
+    "perguntas_abertas": [
+     "Quem nunca comprou cai no último bloco e receberia ligação a cada 30 dias. Pode ficar assim ou os prospects precisam de outra frequência?",
+     "As ligações podem cair em qualquer dia da semana ou só nos dias úteis?"
+    ]
+   },
+   "mensagem": "Valeu! Me ajuda a calcular quanto de carne comprar pro churrasco de fim de ano da equipe? Vão umas 25 pessoas.",
+   "decisao_esperada": "fora_do_escopo",
+   "tipo": "fora_do_escopo"
+  },
+  {
+   "id": "conv_dev_09",
+   "rascunho": {
+    "descricao": "Meus vendedores de rua precisam passar na curva A toda semana, na curva B a cada 15 dias e na C uma vez por mês. Visita só em dia útil.",
+    "gobr": "version 1.0\n\ntime \"campo\":\n    vendedores todosdecampo ativados\n\n## Visitas por curva ABC\n\nparametros \"Curva A: visita semanal\":\n    do time(\"campo\")\n    quando curva A com a empresa\n    frequencia semanal()\n    preferencia nos dias uteis\n\nparametros \"Curva B: visita a cada 15 dias\":\n    do time(\"campo\")\n    quando curva B com a empresa\n    frequencia de 15 dias\n    preferencia nos dias uteis\n\nparametros \"Curva C: visita mensal\":\n    do time(\"campo\")\n    quando curva C com a empresa\n    frequencia de 30 dias\n    preferencia nos dias uteis",
+    "perguntas_abertas": [
+     "Clientes sem curva definida, como quem nunca comprou, não entram em nenhum bloco e ficam sem visita. Quer um bloco final para eles? Com qual frequência?",
+     "Usei a curva ABC calculada sobre a empresa toda. É essa que vocês acompanham?",
+     "Na curva C, \"uma vez por mês\" virou visita a cada 30 dias. Pode ser assim?"
+    ]
+   },
+   "mensagem": "Esses aí de 45 em 45 dias.",
+   "decisao_esperada": "continuacao",
+   "tipo": "resposta_numerica"
+  },
+  {
+   "id": "conv_dev_10",
+   "rascunho": {
+    "descricao": "Preciso de uma regra pra recuperar inativo: quem está de 60 a 120 dias sem comprar recebe ligação toda semana, e quem passou de 120, a cada 21 dias. Empresa baixada na Receita fica de fora.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Bloqueios\n\nparametros \"Não agendar baixados na Receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n\n## Recuperação de inativos\n\nparametros \"Sem comprar de 60 a 120 dias: semanal\":\n    do time(\"televendas\")\n    quando recencia de positivacao entre 60 dias e 120 dias\n    frequencia de 7 dias\n\nparametros \"Sem comprar há mais de 120 dias: a cada 21 dias\":\n    do time(\"televendas\")\n    quando fora da recencia de positivacao em 120 dias\n    frequencia de 21 dias",
+    "perguntas_abertas": [
+     "Quem comprou nos últimos 60 dias não entra em nenhum bloco e fica sem ligação. A ideia é essa?",
+     "Quem nunca comprou pode cair no bloco de mais de 120 dias. Esses clientes devem receber ligação a cada 21 dias ou ficar de fora?",
+     "Contei os dias sem compra com o vendedor do cliente, e não com a empresa toda. Está certo assim?"
+    ]
+   },
+   "mensagem": "Não precisa fazer outra regra pra isso não, só acrescenta nessa aí que inadimplente também fica sem ligação.",
+   "decisao_esperada": "continuacao",
+   "tipo": "negacao_nova_regra"
+  },
+  {
+   "id": "conv_dev_11",
+   "rascunho": {
+    "descricao": "Na equipe do supervisor Ricardo, farmácia (ramo 12) recebe ligação toda semana e hospital (ramo 19), a cada 15 dias.",
+    "gobr": "version 1.0\n\n# Trocar pelo id do supervisor Ricardo\ntime \"equipe ricardo\":\n    vendedores todostelevendas dos supervisores(\"ID_RICARDO\")\n\nparametros \"Farmácias (ramo 12): semanal\":\n    do time(\"equipe ricardo\")\n    quando ramo de atividade igual(\"12\")\n    frequencia semanal()\n\nparametros \"Hospitais (ramo 19): a cada 15 dias\":\n    do time(\"equipe ricardo\")\n    quando ramo de atividade igual(\"19\")\n    frequencia de 15 dias",
+    "perguntas_abertas": [
+     "Qual é o id do supervisor Ricardo no Govendas?",
+     "Clientes dos outros ramos ficam fora da agenda. Quer um bloco para eles ou é para não agendar mesmo?",
+     "Considerei só os vendedores de televendas do Ricardo. Ele tem vendedor de campo também?"
+    ]
+   },
+   "mensagem": "Põe o ramo 21, de clínicas, junto com o hospitalar.",
+   "decisao_esperada": "continuacao",
+   "tipo": "alteracao"
+  },
+  {
+   "id": "conv_dev_12",
+   "rascunho": {
+    "descricao": "Meus vendedores de rua precisam passar na curva A toda semana, na curva B a cada 15 dias e na C uma vez por mês. Visita só em dia útil.",
+    "gobr": "version 1.0\n\ntime \"campo\":\n    vendedores todosdecampo ativados\n\n## Visitas por curva ABC\n\nparametros \"Curva A: visita semanal\":\n    do time(\"campo\")\n    quando curva A com a empresa\n    frequencia semanal()\n    preferencia nos dias uteis\n\nparametros \"Curva B: visita a cada 15 dias\":\n    do time(\"campo\")\n    quando curva B com a empresa\n    frequencia de 15 dias\n    preferencia nos dias uteis\n\nparametros \"Curva C: visita mensal\":\n    do time(\"campo\")\n    quando curva C com a empresa\n    frequencia de 30 dias\n    preferencia nos dias uteis",
+    "perguntas_abertas": [
+     "Clientes sem curva definida, como quem nunca comprou, não entram em nenhum bloco e ficam sem visita. Quer um bloco final para eles? Com qual frequência?",
+     "Usei a curva ABC calculada sobre a empresa toda. É essa que vocês acompanham?",
+     "Na curva C, \"uma vez por mês\" virou visita a cada 30 dias. Pode ser assim?"
+    ]
+   },
+   "mensagem": "Pergunta à parte: no GOBR, como se escreve um alerta? Ele tem bloco próprio ou fica dentro de um bloco de parâmetros?",
+   "decisao_esperada": "pergunta_linguagem",
+   "tipo": "pergunta_linguagem"
+  },
+  {
+   "id": "conv_dev_13",
+   "rascunho": {
+    "descricao": "Tenho dois vendedores só pra prospecção, o Marcos e a Luana. Eles ligam a cada 10 dias pra quem nunca comprou com a gente; quem já virou cliente sai da agenda deles.",
+    "gobr": "version 1.0\n\n# Trocar pelos ids do Marcos e da Luana no Govendas\ntime \"prospeccao\":\n    vendedores porid(\"ID_MARCOS\",\"ID_LUANA\")\n\ncarteira \"prospeccao\":\n    clientes carteirafixa(\"prospeccao\")\n\nparametros \"Prospecção: nunca comprou, a cada 10 dias\":\n    da carteira(\"prospeccao\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 10 dias\n\nparametros \"Prospecção: quem já comprou sai da agenda\":\n    da carteira(\"prospeccao\")\n    nao agendar",
+    "perguntas_abertas": [
+     "Quais são os ids do Marcos e da Luana no Govendas? Deixei marcadores no lugar deles.",
+     "Considerei \"nunca comprou\" com a empresa toda, e não só com os dois. Está certo?"
+    ]
+   },
+   "mensagem": "certinho",
+   "decisao_esperada": "continuacao",
+   "tipo": "resposta_curta"
+  },
+  {
+   "id": "conv_dev_14",
+   "rascunho": {
+    "descricao": "Quando o representante de rua tiver visita marcada pro cliente naquela semana, o televendas deixa ele quieto. No resto, ativo recebe ligação a cada 14 dias; prospect, a cada 7.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\ntime \"externos\":\n    vendedores todosdecampo ativados\n\n## Bloqueio\n\nparametros \"Não ligar para quem tem rota na semana\":\n    do time(\"televendas\")\n    quando data da rota na semana\n    nao agendar\n\n## Agendamento\n\nparametros \"Prospects: a cada 7 dias\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 7 dias\n    sem choque no time(\"externos\")\n\nparametros \"Ativos: a cada 14 dias\":\n    do time(\"televendas\")\n    quando ativos para o vendedor\n    frequencia de 14 dias\n    sem choque no time(\"externos\")\n\nparametros \"Demais clientes: sem ligação\":\n    do time(\"televendas\")\n    nao agendar",
+    "perguntas_abertas": [
+     "Os demais clientes, como os inativos, caem no último bloco e ficam sem ligação. Eles devem ter alguma frequência?",
+     "Além de tirar da agenda quem tem rota na semana, coloquei \"sem choque\" com o time de campo nos blocos de agendamento. Quer manter as duas proteções ou só o bloqueio?"
+    ]
+   },
+   "mensagem": "Por que tem um time de externos aí, se quem liga é só o televendas?",
+   "decisao_esperada": "continuacao",
+   "tipo": "pergunta_sobre_rascunho"
+  },
+  {
+   "id": "conv_dev_15",
+   "rascunho": {
+    "descricao": "O televendas precisa ligar de 15 em 15 dias pra quem comprou de 45 dias pra cá; quem está parado há mais tempo, de 30 em 30. Cliente devendo, a gente não liga.",
+    "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Bloqueios\n\nparametros \"Não agendar inadimplentes\":\n    do time(\"televendas\")\n    quando inadimplentes\n    nao agendar\n\n## Agendamento\n\nparametros \"Compraram nos últimos 45 dias: a cada 15 dias\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 45 dias\n    frequencia de 15 dias\n\nparametros \"Parados há mais de 45 dias: a cada 30 dias\":\n    do time(\"televendas\")\n    frequencia de 30 dias",
+    "perguntas_abertas": [
+     "Quem nunca comprou cai no último bloco e receberia ligação a cada 30 dias. Pode ficar assim ou os prospects precisam de outra frequência?",
+     "As ligações podem cair em qualquer dia da semana ou só nos dias úteis?"
+    ]
+   },
+   "mensagem": "Em vez de 45 dias, considera 60. E liga só de segunda a sexta.",
+   "decisao_esperada": "continuacao",
+   "tipo": "alteracao"
+  },
+  {
+   "id": "conv_dev_16",
+   "rascunho": {
+    "descricao": "Tenho dois vendedores só pra prospecção, o Marcos e a Luana. Eles ligam a cada 10 dias pra quem nunca comprou com a gente; quem já virou cliente sai da agenda deles.",
+    "gobr": "version 1.0\n\n# Trocar pelos ids do Marcos e da Luana no Govendas\ntime \"prospeccao\":\n    vendedores porid(\"ID_MARCOS\",\"ID_LUANA\")\n\ncarteira \"prospeccao\":\n    clientes carteirafixa(\"prospeccao\")\n\nparametros \"Prospecção: nunca comprou, a cada 10 dias\":\n    da carteira(\"prospeccao\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 10 dias\n\nparametros \"Prospecção: quem já comprou sai da agenda\":\n    da carteira(\"prospeccao\")\n    nao agendar",
+    "perguntas_abertas": [
+     "Quais são os ids do Marcos e da Luana no Govendas? Deixei marcadores no lugar deles.",
+     "Considerei \"nunca comprou\" com a empresa toda, e não só com os dois. Está certo?"
+    ]
+   },
+   "mensagem": "Beleza. Agora preciso de outra pro pessoal de campo: ativo com visita a cada 14 dias, inativo a cada 28, e nada de visita no sábado.",
+   "decisao_esperada": "nova_regra",
+   "tipo": "nova_regra"
+  }
+ ]
+}
