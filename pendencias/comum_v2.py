@@ -77,7 +77,7 @@ ARQ_CONFIG_V2 = AQUI / "config_v2.json"           # escolhas do desenvolvimento 
 
 # Código desta rodada e das entregas importadas: o sha256 vai nos resultados e na trava do teste (N16).
 ARQUIVOS_DE_CODIGO = ("comum_v2.py", "llm.py", "exigencias.py", "roteador_v2.py", "memoria_v2.py", "imagem.py",
-                      "agente_v2.py", "avaliar_v2.py", "reranker_diag.py")
+                      "agente_v2.py", "avaliar_v2.py", "reranker_diag.py", "auditar_ponte.py")
 ARQUIVOS_IMPORTADOS = ("entrega5/comum_agente.py", "entrega5/agente.py", "entrega6/memoria.py",
                        "entrega4/comum_fluxo.py", "entrega1/gobr_parser.py")
 
