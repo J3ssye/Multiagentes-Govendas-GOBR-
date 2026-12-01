@@ -22,6 +22,22 @@ python pendencias/avaliar_v2.py teste --redator claude                # teste, u
 
 Não commite a chave: `python pendencias/checar_diff.py` (rodado antes de cada commit) barra o diff que a tiver.
 
+## Interface local (Streamlit)
+
+```powershell
+python -m venv .venv; .venv\Scripts\Activate.ps1
+pip install torch --index-url https://download.pytorch.org/whl/cpu    # opcional: torch só de CPU, bem menor
+pip install -r pendencias/requirements-app.txt
+streamlit run pendencias/app.py                                       # abre em http://localhost:8501
+```
+
+- **Aba Agente:** texto livre, ficha ou PDF/imagem, com exemplos da demonstração prontos. Mostra os agentes percorridos, a rota, o GOBR (com download), o status e os pontos de atenção (premissas, perguntas, não conferíveis).
+- **Observabilidade por turno:** tempo total e tempo no modelo, chamadas novas e do cache, tokens de entrada e saída, retentativas e **custo estimado** (tokens × preço oficial por milhão: Claude Sonnet 5.5 US$ 2 / US$ 10; Gemini no plano gratuito, US$ 0). A tabela mostra cada chamada ao modelo.
+- **Aba Observabilidade:** custo total, custo médio por GOBR, taxa de aceite e tempo mediano, da sessão ou de todas as sessões (`execucoes/interativo/observabilidade.jsonl`, fora do git), com gráficos e exportação CSV.
+- **Chave:** a digitada na barra lateral fica só na memória do processo; nunca é gravada.
+- **Cache:** ligado, um pedido idêntico volta do disco sem custo; desligue na barra lateral para medir de novo.
+- A interface não altera o agente: usa `agente_v2.montar` e `agente_v2.executar` e só registra as chamadas do redator.
+
 ## Padrão de entrada (a ficha)
 
 A pessoa preenche uma linha por item, na ordem de prioridade. É o formato das imagens de exemplo do enunciado:

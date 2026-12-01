@@ -1,0 +1,452 @@
+# -*- coding: utf-8 -*-
+"""Interface local (Streamlit) do agente GOBR v2, com observabilidade por geração.
+
+    pip install -r pendencias/requirements-app.txt
+    streamlit run pendencias/app.py            # na pasta `trabalho`
+
+O que a tela mostra em cada turno:
+- os agentes percorridos, a rota, o GOBR (com download), o status e os pontos de atenção;
+- cada chamada ao modelo: tipo, tokens, segundos, tentativas, se veio do cache e o custo estimado;
+- o histórico da sessão e de todas as sessões (gravado em execucoes/interativo/observabilidade.jsonl).
+
+Não altera o agente: usa `agente_v2.montar` e `agente_v2.executar` e envolve o redator num registrador de chamadas.
+O custo é uma ESTIMATIVA: tokens medidos x preço oficial por milhão (PRECOS_PADRAO), só exibido.
+A chave digitada na barra lateral fica só na memória do processo (variável de ambiente), nunca em arquivo.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import tempfile
+import time
+from datetime import datetime
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+if str(AQUI) not in sys.path:
+    sys.path.insert(0, str(AQUI))
+
+import pandas as pd  # noqa: E402
+import streamlit as st  # noqa: E402
+
+import agente_v2 as ag  # noqa: E402
+import comum_v2 as v2  # noqa: E402
+import entrada_padrao as ep  # noqa: E402
+import llm  # noqa: E402
+from comum_v2 import ca  # noqa: E402
+
+PASTA_INTERATIVA = v2.PASTA_EXECUCOES / "interativo"
+ARQ_LOG = PASTA_INTERATIVA / "observabilidade.jsonl"
+
+# Preço por milhão de tokens (US$), fixo: Claude Sonnet 5.5 pela tabela oficial da Anthropic (12/2026);
+# Gemini no plano gratuito usado no projeto (20 pedidos por dia), que não cobra.
+PRECOS_PADRAO = {
+    "claude": {"modelo": llm.MODELO_CLAUDE, "entrada": 2.00, "saida": 10.00},
+    "gemini": {"modelo": v2.MODELO_GEMINI, "entrada": 0.0, "saida": 0.0},
+}
+
+EXEMPLOS = {
+    "Fora do escopo (Google Agenda)": ("texto", "Qual a melhor forma de marcar uma reunião com um cliente no Google Agenda?"),
+    "Pergunta sobre a linguagem": ("texto", "Como escrevo um filtro de clientes inadimplentes em GOBR?"),
+    "Texto livre": ("texto", "Ativos a cada 14 dias e inativos a cada 30. Não agendar inadimplentes."),
+    "Ficha válida": ("ficha", v2.RAIZ / "pendencias" / "fichas" / "exemplo_valido.txt"),
+    "Ficha com erro": ("ficha", v2.RAIZ / "pendencias" / "fichas" / "exemplo_com_erro.txt"),
+    "PDF da Maxlub": ("arquivo", v2.RAIZ / "exemplos" / "RegraMaxlub.pdf"),
+    "PDF da V1 Vidros": ("arquivo", v2.RAIZ / "exemplos" / "V1Vidros-RegraComercial.pdf"),
+}
+
+
+# ------------------------------------------------------------------ registro das chamadas ----
+class SemCache(llm.CachePorChamada):
+    """Não lê nem grava checkpoint: toda chamada vai ao modelo (e é paga)."""
+
+    def ler(self, chave):
+        return None
+
+    def gravar(self, chave, registro):
+        return {**registro, "chave": chave}
+
+
+class RedatorObservado:
+    """Envolve um redator de llm.py e guarda cada chamada (ou falha) do turno em `chamadas`."""
+
+    def __init__(self, base):
+        self.base = base
+        self.chamadas: list[dict] = []
+
+    def __getattr__(self, nome):
+        return getattr(self.base, nome)
+
+    def _rodar(self, tipo, funcao, *args):
+        inicio = time.perf_counter()
+        try:
+            r = funcao(*args)
+        except llm.FalhaLLM as e:
+            self.chamadas.append({"tipo": tipo, "provedor": getattr(self.base, "provedor", "?"),
+                                  "modelo": getattr(self.base, "modelo", "?"), "erro": type(e).__name__,
+                                  "segundos": round(time.perf_counter() - inicio, 2),
+                                  "tentativas": [dict(t) for t in (e.tentativas or [])]})
+            raise
+        self.chamadas.append({**r, "segundos_parede": round(time.perf_counter() - inicio, 2)})
+        return r
+
+    def gerar(self, sistema, usuario):
+        return self._rodar("gerar", self.base.gerar, sistema, usuario)
+
+    def responder(self, pergunta, contexto):
+        return self._rodar("responder", self.base.responder, pergunta, contexto)
+
+    def ler_imagem(self, caminho):
+        return self._rodar("ler_imagem", self.base.ler_imagem, caminho)
+
+
+def custo_da_chamada(c: dict, precos: dict) -> float:
+    """US$ estimados. Chamada servida do cache ou que falhou custa 0 aqui (falhas podem ter sido cobradas)."""
+    if c.get("do_checkpoint") or c.get("erro"):
+        return 0.0
+    p = precos.get(c.get("provedor"), {"entrada": 0.0, "saida": 0.0})
+    entrada = c.get("tokens_entrada") or 0
+    saida = (c.get("tokens_saida") or 0) + (c.get("tokens_raciocinio") or 0)
+    return (entrada * p["entrada"] + saida * p["saida"]) / 1_000_000
+
+
+def variante_roteador() -> str:
+    arq = v2.AQUI / "escolha_roteador.json"
+    try:
+        return json.loads(arq.read_text(encoding="utf-8"))["variante_escolhida"]
+    except (OSError, ValueError, KeyError):
+        return "V1"
+
+
+@st.cache_resource(show_spinner="Carregando modelos e índices (uma vez por processo, cerca de 2 minutos)...")
+def carregar_buscador():
+    """A parte lenta (embedding, índices, rerankers): carregada uma vez e compartilhada pelos redatores."""
+    cfg = ca.carregar_config_agente()
+    buscador = ca.Buscador()
+    buscador.preparar(cfg)
+    return cfg, buscador
+
+
+@st.cache_resource(show_spinner=False)
+def carregar_agente(provedor: str, usar_cache: bool):
+    """O grafo do agente v2 com o redator envolvido pelo registrador (o mesmo que agente_v2.montar faz)."""
+    cfg, buscador = carregar_buscador()
+    pasta = PASTA_INTERATIVA / "chamadas"
+    cache = llm.CachePorChamada(pasta) if usar_cache else SemCache(pasta)
+    if provedor == "gemini":
+        base = llm.RedatorGemini(cache=cache, contador=llm.ContadorDeCota(v2.PASTA_COTA))
+    else:
+        base = llm.RedatorClaude(cache=cache)
+    observado = RedatorObservado(base)
+    deps = ag.Deps(buscar_regras=lambda c, excluir=(): buscador.buscar_regras(c, cfg, excluir=excluir),
+                   buscar_manual=buscador.buscar_manual, redator=observado, variante=variante_roteador())
+    return ag.construir_grafo(deps), observado
+
+
+# ------------------------------------------------------------------ histórico ----
+def ler_log() -> list[dict]:
+    if not ARQ_LOG.exists():
+        return []
+    linhas = []
+    for linha in ARQ_LOG.read_text(encoding="utf-8").splitlines():
+        try:
+            linhas.append(json.loads(linha))
+        except ValueError:
+            continue
+    return linhas
+
+
+def gravar_log(registro: dict) -> None:
+    PASTA_INTERATIVA.mkdir(parents=True, exist_ok=True)
+    with ARQ_LOG.open("a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(registro, ensure_ascii=False) + "\n")
+
+
+def resumo_do_turno(res: dict, chamadas: list[dict], precos: dict, entrada_desc: str, provedor: str) -> dict:
+    novas = [c for c in chamadas if not c.get("do_checkpoint") and not c.get("erro")]
+    tempo_modelo = sum(c.get("segundos_parede") or c.get("segundos") or 0 for c in novas)
+    total = res.get("segundos") or 0
+    return {
+        "quando": datetime.now().isoformat(timespec="seconds"),
+        "redator": provedor,
+        "entrada": entrada_desc[:80],
+        "status": res.get("status"),
+        "rota": res.get("rota"),
+        "tentativas_gobr": len(res.get("tentativas") or []),
+        "segundos": total,
+        "segundos_modelo": round(tempo_modelo, 2),
+        "chamadas_novas": len(novas),
+        "do_cache": sum(1 for c in chamadas if c.get("do_checkpoint")),
+        "retentativas": sum(max(len(c.get("tentativas") or []) - 1, 0) for c in chamadas
+                            if not c.get("do_checkpoint")),
+        "tokens_entrada": sum(c.get("tokens_entrada") or 0 for c in novas),
+        "tokens_saida": sum((c.get("tokens_saida") or 0) + (c.get("tokens_raciocinio") or 0) for c in novas),
+        "custo_usd": round(sum(custo_da_chamada(c, precos) for c in chamadas), 6),
+    }
+
+
+# ------------------------------------------------------------------ telas ----
+def barra_lateral() -> tuple[str, bool, dict, float]:
+    st.sidebar.header("Configuração")
+    provedor = st.sidebar.radio("Redator (modelo que escreve o GOBR)", ["claude", "gemini"],
+                                format_func=lambda p: f"{p} ({PRECOS_PADRAO[p]['modelo']})")
+    if provedor == "claude":
+        if not llm.chave_anthropic():
+            chave = st.sidebar.text_input("Chave da Anthropic", type="password",
+                                          help="Fica só na memória deste processo. Ou defina ANTHROPIC_API_KEY.")
+            if chave:
+                os.environ["ANTHROPIC_API_KEY"] = chave.strip()
+        st.sidebar.caption("Chave da Anthropic: " + ("encontrada" if llm.chave_anthropic() else "faltando"))
+    else:
+        tem = bool(os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY"))
+        if not tem:
+            chave = st.sidebar.text_input("Chave do Gemini", type="password",
+                                          help="Fica só na memória deste processo. Ou defina GOOGLE_API_KEY.")
+            if chave:
+                os.environ["GOOGLE_API_KEY"] = chave.strip()
+        try:
+            cont = llm.ContadorDeCota(v2.PASTA_COTA)
+            st.sidebar.caption(f"Cota do Gemini hoje: {cont.contar()} de {v2.COTA_DIARIA_GEMINI} tentativas")
+        except Exception:  # noqa: BLE001
+            pass
+
+    usar_cache = st.sidebar.toggle("Reaproveitar respostas iguais (cache)", value=True,
+                                   help="Pedido idêntico já feito volta do disco, sem custo. Desligue para medir de novo.")
+
+    return provedor, usar_cache
+
+
+def formatar_custo(usd: float) -> str:
+    return f"US$ {usd:.4f}"
+
+
+def tabela_de_precos() -> pd.DataFrame:
+    return pd.DataFrame([{"redator": p, "modelo": d["modelo"], "US$ por milhão, entrada": d["entrada"],
+                          "US$ por milhão, saída": d["saida"]} for p, d in PRECOS_PADRAO.items()])
+
+
+def entrada_do_usuario():
+    """Devolve (mensagem, caminho_arquivo, descrição) ou None se nada foi pedido."""
+    st.subheader("Entrada")
+    exemplo = st.selectbox("Carregar um exemplo da demonstração", ["—"] + list(EXEMPLOS))
+    modo_padrao, valor = EXEMPLOS.get(exemplo, ("texto", ""))
+    modos = ["texto", "ficha", "arquivo"]
+    modo = st.radio("Tipo de entrada", modos, index=modos.index(modo_padrao), horizontal=True,
+                    format_func={"texto": "Texto livre", "ficha": "Ficha padrão", "arquivo": "PDF ou imagem"}.get)
+
+    if modo == "texto":
+        texto = st.text_area("Descreva a regra ou faça uma pergunta",
+                             value=valor if modo_padrao == "texto" else "", height=140)
+        if st.button("Executar", type="primary") and texto.strip():
+            return texto, None, texto
+    elif modo == "ficha":
+        inicial = ""
+        if modo_padrao == "ficha" and Path(valor).exists():
+            inicial = Path(valor).read_text(encoding="utf-8")
+        with st.expander("Como preencher a ficha"):
+            st.code(ep.INSTRUCOES_FICHA, language=None)
+        texto = st.text_area("Ficha", value=inicial or ep.MODELO_FICHA, height=220)
+        if st.button("Executar", type="primary") and texto.strip():
+            return texto, None, "ficha: " + texto.strip().splitlines()[0]
+    else:
+        caminho_exemplo = Path(valor) if modo_padrao == "arquivo" else None
+        enviado = st.file_uploader("PDF, PNG ou JPG com a regra", type=["pdf", "png", "jpg", "jpeg"])
+        if caminho_exemplo is not None and enviado is None:
+            st.caption(f"Exemplo selecionado: {caminho_exemplo.name}"
+                       + ("" if caminho_exemplo.exists() else " (arquivo não encontrado)"))
+        if st.button("Executar", type="primary", disabled=enviado is None and not
+                     (caminho_exemplo is not None and caminho_exemplo.exists())):
+            if enviado is not None:
+                sufixo = Path(enviado.name).suffix.lower()
+                tmp = Path(tempfile.gettempdir()) / f"gobr_entrada_{int(time.time())}{sufixo}"
+                tmp.write_bytes(enviado.getvalue())
+                return "", tmp, "arquivo: " + enviado.name
+            return "", caminho_exemplo, "arquivo: " + caminho_exemplo.name
+    return None
+
+
+def mostrar_resultado(res: dict, chamadas: list[dict], resumo: dict, precos: dict) -> None:
+    status = res.get("status")
+    rotulos = {"aceita": ("success", "Aceita: forma e exigências conferidas"),
+               "invalida": ("error", f"{ca.MARCA_NAO_VALIDADO}: ainda falta algo depois da correção"),
+               "fora_do_escopo": ("warning", "Fora do escopo: recusado sem chamar o modelo"),
+               "resposta_linguagem": ("info", "Resposta sobre a linguagem GOBR"),
+               "erro_entrada": ("warning", "Problema na entrada: nada foi gerado")}
+    tipo, texto = rotulos.get(status, ("info", str(status)))
+    getattr(st, tipo)(texto)
+
+    st.markdown("**Agentes percorridos:** " + " → ".join(res.get("agentes") or []))
+    if res.get("rota"):
+        st.caption(f"Rota: {res['rota']} — {res.get('motivo_rota')}")
+
+    c = st.columns(5)
+    c[0].metric("Tempo do turno", f"{resumo['segundos']:.1f} s")
+    c[1].metric("Tempo no modelo", f"{resumo['segundos_modelo']:.1f} s")
+    c[2].metric("Chamadas novas", resumo["chamadas_novas"], help=f"{resumo['do_cache']} vieram do cache")
+    c[3].metric("Tokens (entrada / saída)", f"{resumo['tokens_entrada']:,} / {resumo['tokens_saida']:,}".replace(",", "."))
+    c[4].metric("Custo estimado", formatar_custo(resumo["custo_usd"]),
+                help="Tokens medidos x preço por milhão (aba Observabilidade). Respostas do cache custam 0.")
+
+    if res.get("leitura"):
+        with st.expander(f"O que foi lido do arquivo ({res['leitura'].get('origem')})", expanded=True):
+            st.text(res["leitura"].get("texto") or "")
+            for aviso in res["leitura"].get("avisos") or []:
+                st.caption(f"Aviso: {aviso}")
+
+    if status in ("aceita", "invalida"):
+        t = res["tentativas"][-1]
+        st.subheader(f"GOBR ({len(res['tentativas'])} tentativa(s))")
+        st.code(res.get("gobr") or "", language=None)
+        st.download_button("Baixar .gobr", res.get("gobr") or "", file_name="regra_gerada.gobr")
+        if status == "invalida":
+            st.markdown("**O que ainda falta:**")
+            st.code(ca.formatar_recusas(t["para_correcao"]), language=None)
+        pontos = ([("Premissa", p) for p in t.get("premissas") or []]
+                  + [("Pergunta", p) for p in t.get("perguntas") or []]
+                  + [("Não conferível pelo GOBR", p) for p in t.get("nao_conferiveis") or []]
+                  + [("Aviso do validador", a.get("texto")) for a in t.get("avisos") or []])
+        if pontos:
+            st.markdown("**Pontos de atenção** (a proatividade do agente)")
+            for rotulo, p in pontos:
+                st.markdown(f"- **{rotulo}:** {p}")
+        with st.expander("Revisor: cada tentativa"):
+            for tent in res["tentativas"]:
+                st.markdown(f"**Tentativa {tent.get('n')}** — forma "
+                            f"{'ok' if tent.get('aceita_forma') else 'recusada'}, "
+                            f"{'aceita' if tent.get('aceita') else 'recusada'}")
+                if tent.get("faltando"):
+                    st.markdown("Exigências faltando: " + "; ".join(tent["faltando"]))
+                if tent.get("recusas"):
+                    st.code(ca.formatar_recusas(tent["recusas"]), language=None)
+    elif status == "resposta_linguagem":
+        st.markdown((res.get("resposta") or "").replace("$", r"\$"))
+    else:
+        st.text(res.get("resposta") or "")
+
+    st.subheader("Chamadas ao modelo neste turno")
+    if not chamadas:
+        st.caption("Nenhuma: este turno não gastou token.")
+    else:
+        linhas = []
+        for ch in chamadas:
+            linhas.append({
+                "tipo": ch.get("tipo"), "modelo": ch.get("modelo"),
+                "origem": "erro: " + ch["erro"] if ch.get("erro") else ("cache" if ch.get("do_checkpoint") else "API"),
+                "tokens entrada": ch.get("tokens_entrada"), "tokens saída": ch.get("tokens_saida"),
+                "tokens raciocínio": ch.get("tokens_raciocinio"), "segundos": ch.get("segundos"),
+                "tentativas": len(ch.get("tentativas") or []), "fim": ch.get("finish_reason"),
+                "custo US$": round(custo_da_chamada(ch, precos), 6),
+            })
+        st.dataframe(pd.DataFrame(linhas), hide_index=True)
+        falhas = [t for ch in chamadas if not ch.get("do_checkpoint")
+                  for t in (ch.get("tentativas") or []) if t.get("classe") not in (None, "ok")]
+        if falhas:
+            with st.expander(f"Tentativas com falha ({len(falhas)})"):
+                st.dataframe(pd.DataFrame(falhas), hide_index=True)
+
+
+def aba_observabilidade() -> None:
+    sessao = st.session_state.get("historico", [])
+    todos = ler_log()
+    with st.expander("Como o custo é calculado"):
+        st.markdown("Custo de cada chamada = tokens de entrada × preço de entrada + tokens de saída (com raciocínio) "
+                    "× preço de saída, por milhão. Resposta vinda do cache custa 0. É uma estimativa, não a fatura.")
+        st.dataframe(tabela_de_precos(), hide_index=True)
+    escopo = st.radio("Mostrar", ["Esta sessão", "Todas as sessões"], horizontal=True)
+    dados = sessao if escopo == "Esta sessão" else todos
+    if not dados:
+        st.info("Ainda não há turnos registrados.")
+        return
+    df = pd.DataFrame(dados)
+    custo = float(df["custo_usd"].sum())
+    gerados = df[df["status"].isin(["aceita", "invalida"])]
+    c = st.columns(5)
+    c[0].metric("Turnos", len(df))
+    c[1].metric("Custo total", formatar_custo(custo))
+    c[2].metric("Custo médio por GOBR",
+                formatar_custo(float(gerados["custo_usd"].mean())) if len(gerados) else "—")
+    c[3].metric("Aceitas", f"{int((df['status'] == 'aceita').sum())} de {len(gerados)}" if len(gerados) else "—")
+    c[4].metric("Tempo mediano", f"{float(df['segundos'].median()):.1f} s")
+
+    c1, c2 = st.columns(2)
+    with c1:
+        st.markdown("**Custo por turno (US$)**")
+        st.bar_chart(df.reset_index()[["index", "custo_usd"]].set_index("index"))
+    with c2:
+        st.markdown("**Tempo por turno (s): total e no modelo**")
+        st.line_chart(df.reset_index()[["index", "segundos", "segundos_modelo"]].set_index("index"))
+    st.markdown("**Status dos turnos**")
+    st.bar_chart(df["status"].value_counts())
+    st.dataframe(df, hide_index=True)
+    st.download_button("Baixar histórico (CSV)", df.to_csv(index=False).encode("utf-8"),
+                       file_name="observabilidade_gobr.csv")
+
+
+def main() -> None:
+    st.set_page_config(page_title="Agente de regras GOBR", layout="wide")
+    st.title("Agente de regras GOBR")
+    st.caption("Leitor → Triagem → Pesquisador → Redator (LLM) ⇄ Revisor. O código decide; o modelo só redige.")
+    provedor, usar_cache = barra_lateral()
+    precos = {p: {"entrada": d["entrada"], "saida": d["saida"]} for p, d in PRECOS_PADRAO.items()}
+
+    aba_agente, aba_obs, aba_sobre = st.tabs(["Agente", "Observabilidade", "Como funciona"])
+    with aba_agente:
+        pedido = entrada_do_usuario()
+        if pedido is not None:
+            mensagem, arquivo, descricao = pedido
+            try:
+                grafo, observado = carregar_agente(provedor, usar_cache)
+            except Exception as e:  # noqa: BLE001
+                st.error(f"Não consegui carregar o agente: {type(e).__name__}: {e}")
+                st.stop()
+            observado.chamadas = []
+            t0 = time.perf_counter()
+            try:
+                with st.spinner("Os agentes estão trabalhando..."):
+                    res = ag.executar(grafo, mensagem, arquivo)
+            except Exception as e:  # noqa: BLE001
+                if isinstance(e, llm.ErroDeCliente):
+                    if e.codigo_http in (None, 401, 403):
+                        texto = ("Chave do redator ausente ou inválida. Cole a chave certa na barra lateral "
+                                 f"({'Anthropic' if provedor == 'claude' else 'Gemini'}).")
+                    else:
+                        texto = f"O modelo recusou o pedido (HTTP {e.codigo_http}): {str(e)[:300]}"
+                elif isinstance(e, llm.ParadaPorCota):
+                    texto = f"Cota diária esgotada. Volta em {e.retomar_em}."
+                elif isinstance(e, llm.FalhaDeInfra):
+                    texto = f"Falha do serviço do modelo ({e.classe}) depois das esperas. Tente de novo mais tarde."
+                else:
+                    texto = f"Erro neste turno: {type(e).__name__}: {str(e)[:300]}"
+                falho = {"status": "erro", "segundos": round(time.perf_counter() - t0, 2)}
+                resumo = resumo_do_turno(falho, list(observado.chamadas), precos, descricao, provedor)
+                st.session_state.setdefault("historico", []).append(resumo)
+                gravar_log(resumo)
+                st.error(texto)
+                st.stop()
+            chamadas = list(observado.chamadas)
+            resumo = resumo_do_turno(res, chamadas, precos, descricao, provedor)
+            st.session_state.setdefault("historico", []).append(resumo)
+            gravar_log(resumo)
+            st.session_state["ultimo"] = (res, chamadas, resumo)
+        if "ultimo" in st.session_state:
+            st.divider()
+            mostrar_resultado(*st.session_state["ultimo"], precos=precos)
+
+    with aba_obs:
+        aba_observabilidade()
+
+    with aba_sobre:
+        st.markdown(
+            "- **Leitor:** PDF com texto é lido sem modelo; imagem é transcrita pelo redator no formato da ficha.\n"
+            "- **Triagem:** decide gerar regra, responder sobre a linguagem ou recusar, só com regras em código.\n"
+            "- **Pesquisador:** traz 3 regras parecidas (de 199) e trechos do manual (RAG).\n"
+            "- **Redator (LLM):** escreve o GOBR, as premissas e as perguntas.\n"
+            "- **Revisor:** confere a forma (parser) e se cada exigência da mensagem aparece no GOBR, sem modelo. "
+            "Se falta algo, o redator tem 1 correção; depois disso sai NÃO VALIDADO.\n\n"
+            "**Custo:** tokens medidos em cada chamada × preço oficial por milhão (tabela na aba Observabilidade). "
+            "Respostas do cache custam 0. É uma estimativa, não a fatura."
+        )
+
+
+main()
