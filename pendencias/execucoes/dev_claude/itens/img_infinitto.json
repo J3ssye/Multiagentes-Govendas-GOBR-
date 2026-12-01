@@ -1,0 +1,68 @@
+{
+ "id": "img_infinitto",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 7,
+ "perguntas": 6,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "exemplos/RegraMaxlub.gobr",
+  "referencias/regra_149.gobr",
+  "referencias/regra_224.gobr"
+ ],
+ "tokens": {
+  "entrada": 4869,
+  "saida": 1099,
+  "chamadas": 1
+ },
+ "segundos": 12.12,
+ "leitura": null,
+ "gobr": "version 1.0\n\n## Definição de time\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Regras de agendamento\n\nparametros \"Clientes Prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 7 dias\n\nparametros \"Clientes Ativos\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 60 dias\n    frequencia de 14 dias\n\nparametros \"Risco de Inatividade\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n    frequencia de 7 dias\n\nparametros \"Clientes Inativos\":\n    do time(\"televendas\")\n    frequencia de 28 dias\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\n## Definição de time\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n## Regras de agendamento\n\nparametros \"Clientes Prospects\":\n    do time(\"televendas\")\n    quando no ciclo de vida prospect com a empresa\n    frequencia de 7 dias\n\nparametros \"Clientes Ativos\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 60 dias\n    frequencia de 14 dias\n\nparametros \"Risco de Inatividade\":\n    do time(\"televendas\")\n    quando recencia de positivacao em 90 dias\n    frequencia de 7 dias\n\nparametros \"Clientes Inativos\":\n    do time(\"televendas\")\n    frequencia de 28 dias\n",
+   "premissas": [
+    "Assumi o time \"televendas\" com vendedores todostelevendas ativados, como nos exemplos.",
+    "Prospects vêm primeiro para não caírem nos blocos de recência nem no bloco final.",
+    "Risco de inatividade (60 a 90 dias) não tem filtro próprio de 60 dias: quem tem pedido em 60 dias já foi capturado pelo bloco Ativos, que vem antes.",
+    "Inativos (mais de 90 dias) é o bloco final sem filtro: pega todo cliente que sobrou, com frequência de 28 dias.",
+    "Usei recência de positivacao comum (vendas do próprio grupo de vendedores), não a global.",
+    "Não incluí bloqueios (baixados na Receita, inadimplentes, rota na semana), porque a descrição não os cita.",
+    "Não defini preferência de dias da semana."
+   ],
+   "perguntas": [
+    "Clientes baixados na Receita Federal, inadimplentes ou com rota na semana devem deixar de ser agendados?",
+    "A recência deve considerar só pedidos do grupo de vendedores do time ou pedidos com qualquer vendedor da empresa (global)?",
+    "O bloco final de inativos deve incluir clientes sem pedido que não sejam prospects? Eles podem cair nele, e talvez devam ter outro tratamento.",
+    "Existe um limite de dias sem compra a partir do qual o cliente não deve mais ser ligado, ou todos os inativos continuam na agenda a cada 28 dias?",
+    "Existe preferência de dias da semana para as ligações, por exemplo só dias úteis?",
+    "O time é o de televendas ativados? Se for outro grupo de vendedores, qual?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "a43b7c6510ea32dca2320487588fee72240333d0af70fa6d9a5ee06699d230ff",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

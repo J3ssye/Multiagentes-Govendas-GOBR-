@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\n## Definição de times\\n\\ntime \\\"televendas\\\":\\n    vendedores todostelevendas\\n\\n## Regras de não agendamento\\n\\nparametros \\\"Não agendar inadimplentes\\\":\\n    do time(\\\"televendas\\\")\\n    quando inadimplentes\\n    nao agendar\\n\\nparametros \\\"Não agendar bloqueados\\\":\\n    do time(\\\"televendas\\\")\\n    quando bloqueados\\n    nao agendar\\n\\nparametros \\\"Não agendar clientes com compra em 20d\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao em 20 dias\\n    nao agendar\\n\\n## Regras de agendamento\\n\\nparametros \\\"Agendar para o dia seguinte clientes com rota hoje\\\":\\n    do time(\\\"televendas\\\")\\n    quando data da rota hoje\\n    frequencia de 1 dia\\n\\nparametros \\\"Freq. de 7d para 'Prospect'\\\":\\n    do time(\\\"televendas\\\")\\n    quando no ciclo de vida prospect com a empresa\\n    frequencia de 7 dias\\n\\n## Não agendar inativos (após prospects, que nunca compraram)\\n\\nparametros \\\"Não agendar inativos para a empresa\\\":\\n    do time(\\\"televendas\\\")\\n    quando fora da recencia de positivacao global em 90 dias\\n    nao agendar\\n\\nparametros \\\"Freq. de 15d para 'Compra única'\\\":\\n    do time(\\\"televendas\\\")\\n    quando unica compra com a empresa\\n    frequencia de 15 dias\\n\\nparametros \\\"Freq. do histórico para 'Compra regularmente'\\\":\\n    do time(\\\"televendas\\\")\\n    quando frequencia historica menor que 31 dias\\n    frequencia do historico ou no minimo de 5 dias e no maximo de 30 dias\\n\\nparametros \\\"Freq. de 15d para 'Em ruptura'\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao global entre 31 dias e 90 dias\\n    frequencia de 15 dias\\n\\n## Regra final\\n\\nparametros \\\"Não agendar demais clientes\\\":\\n    do time(\\\"televendas\\\")\\n    nao agendar\", \"premissas\": [\"Adicionado bloco para cliente com rota hoje, usando o filtro 'data da rota hoje' (por analogia a 'data da rota no mês anterior').\", \"'Agendado para o dia seguinte' modelado como frequencia de 1 dia, pois não há ação específica no contexto.\", \"Time único 'televendas' com todostelevendas.\", \"Bloco de rota hoje fica depois dos bloqueios e antes de prospect, compra única, regular e ruptura.\", \"Inativo para a empresa modelado como sem compra global há mais de 90 dias, posicionado após prospects.\", \"Compra regular entendida como frequência histórica menor que 31 dias.\", \"Bloco final sem filtro com 'nao agendar' para o que sobrar.\"], \"perguntas\": [\"Cliente com rota hoje e compra nos últimos 20 dias, inadimplente ou bloqueado deve continuar sem agendar? Hoje os bloqueios vêm antes.\", \"Cliente com rota hoje que é inativo ou prospect deve ser agendado para amanhã? Hoje a regra de rota vem antes e vale para todos.\", \"'Dia seguinte' deve ser o próximo dia útil ou o dia corrido? Frequência de 1 dia pode não refletir isso.\", \"Quem comprou entre 21 e 30 dias e tem frequência histórica baixa segue o histórico ou entra em ruptura (31 a 90)? Há lacuna entre 21 e 30 dias sem histórico regular.\", \"Inativo para a empresa significa sem compra global há mais de 90 dias, ou outro critério?\"]}",
+ "tokens_entrada": 9337,
+ "tokens_saida": 1938,
+ "tokens_raciocinio": null,
+ "tokens_total": 11275,
+ "segundos": 13.83,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:05:55-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 13.829,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "d187c013f55637d0ddf41cf017cd3b0fc2a6eb18b82d05319a4f2f0878cba825",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:06:09-03:00",
+ "chave": "a41515d33830e17543f5034e047b9842733195fe138dc573693ddf514fb579f8"
+}

@@ -1,0 +1,70 @@
+{
+ "id": "sint_ramos_12_19",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 5,
+ "perguntas": 5,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_059.gobr",
+  "referencias/regra_136.gobr",
+  "referencias/regra_206.gobr"
+ ],
+ "tokens": {
+  "entrada": 6610,
+  "saida": 1172,
+  "chamadas": 1
+ },
+ "segundos": 11.71,
+ "leitura": null,
+ "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas\n\n## Não agendar ramos fora de 12 a 19\n\nparametros \"Não agendar ramos de atividade fora de 12 a 19\":\n    do time(\"televendas\")\n    quando ramo de atividade diferente(\"12\",\"13\",\"14\",\"15\",\"16\",\"17\",\"18\",\"19\")\n    nao agendar\n\n## Agendamento dos ramos permitidos\n\nparametros \"Freq. 7d para ramo de atividade 12\":\n    do time(\"televendas\")\n    quando ramo de atividade igual(\"12\")\n    frequencia de 7 dias\n\nparametros \"Freq. 14d para ramos de atividade 13 a 19\":\n    do time(\"televendas\")\n    quando ramo de atividade igual(\"13\",\"14\",\"15\",\"16\",\"17\",\"18\",\"19\")\n    frequencia de 14 dias\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\ntime \"televendas\":\n    vendedores todostelevendas\n\n## Não agendar ramos fora de 12 a 19\n\nparametros \"Não agendar ramos de atividade fora de 12 a 19\":\n    do time(\"televendas\")\n    quando ramo de atividade diferente(\"12\",\"13\",\"14\",\"15\",\"16\",\"17\",\"18\",\"19\")\n    nao agendar\n\n## Agendamento dos ramos permitidos\n\nparametros \"Freq. 7d para ramo de atividade 12\":\n    do time(\"televendas\")\n    quando ramo de atividade igual(\"12\")\n    frequencia de 7 dias\n\nparametros \"Freq. 14d para ramos de atividade 13 a 19\":\n    do time(\"televendas\")\n    quando ramo de atividade igual(\"13\",\"14\",\"15\",\"16\",\"17\",\"18\",\"19\")\n    frequencia de 14 dias\n",
+   "premissas": [
+    "A descrição não cita time nem carteira; assumi o time \"televendas\" com todostelevendas, como na regra Hospidrogas.",
+    "\"Ramos de 12 a 19\" é um intervalo inclusivo de códigos: 12, 13, 14, 15, 16, 17, 18 e 19.",
+    "Os números dos ramos são os códigos de ramo de atividade do sistema, não posições de uma lista.",
+    "Os blocos são avaliados em ordem. Primeiro vem o bloqueio dos ramos fora do intervalo, depois o ramo 12 (7 dias) e por fim os ramos 13 a 19 (14 dias).",
+    "As frequências valem para qualquer ciclo de vida (ativo, inativo e prospect), pois a descrição não faz distinção."
+   ],
+   "perguntas": [
+    "Qual é o time ou a carteira de vendedores que essa regra deve atender? Usei todostelevendas por suposição.",
+    "Os códigos de ramo 13 a 19 existem todos no cadastro? Há algum código dentro do intervalo que não deva ser agendado?",
+    "Clientes sem ramo de atividade preenchido devem ficar sem agendamento? Depende de como o sistema trata \"diferente\" para ramo vazio.",
+    "A frequência deve ser a mesma para prospects, ativos e inativos do ramo permitido?",
+    "Filiais e clientes inadimplentes dos ramos permitidos devem ser agendados ou bloqueados?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "6d9e74638cc5b356f86c8c0a4c2bdd2b3ac4b9cb2724c9693451cd51ca5104e0",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [
+    {
+     "codigo": "sem_regra_final",
+     "texto": "Não há bloco final sem filtro para a fonte time(televendas): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+    }
+   ],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

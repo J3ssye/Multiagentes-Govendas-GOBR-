@@ -1,0 +1,24 @@
+{
+ "id": "img_v1vidros",
+ "rota": null,
+ "status": "erro_entrada",
+ "n_tentativas": 0,
+ "G1_forma_1a": false,
+ "E1_completa_1a": false,
+ "aceita_ao_fim": false,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 0,
+ "perguntas": 0,
+ "agentes": [
+  "leitor"
+ ],
+ "regras": [],
+ "tokens": null,
+ "segundos": 10.18,
+ "leitura": "redator",
+ "gobr": null,
+ "tentativas": []
+}

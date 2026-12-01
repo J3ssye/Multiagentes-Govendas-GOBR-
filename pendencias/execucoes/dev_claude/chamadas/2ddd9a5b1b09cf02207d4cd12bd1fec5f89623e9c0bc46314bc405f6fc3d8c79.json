@@ -1,0 +1,36 @@
+{
+ "tipo": "ler_imagem",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "TIME: [não consta]\nGRUPO: Regra 01: Clientes Ativos | CRITÉRIO: Clientes com pedido nos ultimos 30 dias | AÇÃO: a cada 14 dias\nGRUPO: Regra 02: Risco de Inatividade | CRITÉRIO: Clientes com pedido nos ultimos 45 dias, mas estão a 30 dias sem comprar | AÇÃO: a cada 7 dias\nGRUPO: Regra 03: Inativos | CRITÉRIO: Clientes sem pedidos a mais de 45 dias | AÇÃO: a cada 14 dias\nGRUPO: Regra 04: Clientes Prospects | CRITÉRIO: Clientes em ciclo de vida prospect | AÇÃO: a cada 7 dias\nGRUPO: Agendar Inadiplentes | CRITÉRIO: Clientes inadiplentes autorizados para agendamento | AÇÃO: [não informado]\nNÃO AGENDAR: Clientes baixados na receita\nDIAS: [não consta]\nOBSERVAÇÃO: Título da imagem: \"Regra Comercial V1 Vidros\". Para o grupo \"Agendar Inadiplentes\" não há frequência em dias. Rodapé: \"Presented with xmind\".",
+ "tokens_entrada": 1166,
+ "tokens_saida": 1320,
+ "tokens_raciocinio": null,
+ "tokens_total": 2486,
+ "segundos": 10.03,
+ "finish_reason": "end_turn",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:10:01-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 10.032,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": null,
+  "usuario_sha256": "c388864c8a1cc565509555fbc7ce9015d09f94a6c1216a2c53db35bb4010aaae",
+  "schema_sha256": null,
+  "imagem_sha256": "484483260ef3523d8fc659eaf9a4d7d53dafc8d5cb307a8d8ea9f944e600b201"
+ },
+ "gravado_em": "2026-12-01T18:10:11-03:00",
+ "chave": "2ddd9a5b1b09cf02207d4cd12bd1fec5f89623e9c0bc46314bc405f6fc3d8c79"
+}

@@ -1,0 +1,68 @@
+{
+ "id": "sint_vendedora_sandra",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 8,
+ "perguntas": 5,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_081.gobr",
+  "referencias/regra_211.gobr",
+  "referencias/regra_062.gobr"
+ ],
+ "tokens": {
+  "entrada": 5287,
+  "saida": 1654,
+  "chamadas": 1
+ },
+ "segundos": 17.37,
+ "leitura": null,
+ "gobr": "version 1.0\n\ntime \"sandra\":\n    vendedores porid(\"945\")\n\ntime \"empresa toda\":\n    vendedores todos\n\ncarteira \"empresa toda\":\n    clientes carteirafixa(\"empresa toda\")\n\nparametros \"Sandra: semanal em dias uteis\":\n    do time(\"sandra\")\n    frequencia semanal()\n    preferencia nos dias uteis\n\nparametros \"Demais vendedores: 30 dias para inativos e inadimplentes\":\n    da carteira(\"empresa toda\")\n    quando inativos para o vendedor e inadimplentes\n    frequencia de 30 dias\n    preferencia nos dias uteis\n\nparametros \"Demais vendedores: 7 dias para inativos adimplentes\":\n    da carteira(\"empresa toda\")\n    quando inativos para o vendedor\n    frequencia de 7 dias\n    preferencia nos dias uteis\n\nparametros \"Demais vendedores: 14 dias para o restante\":\n    da carteira(\"empresa toda\")\n    frequencia de 14 dias\n    preferencia nos dias uteis\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\ntime \"sandra\":\n    vendedores porid(\"945\")\n\ntime \"empresa toda\":\n    vendedores todos\n\ncarteira \"empresa toda\":\n    clientes carteirafixa(\"empresa toda\")\n\nparametros \"Sandra: semanal em dias uteis\":\n    do time(\"sandra\")\n    frequencia semanal()\n    preferencia nos dias uteis\n\nparametros \"Demais vendedores: 30 dias para inativos e inadimplentes\":\n    da carteira(\"empresa toda\")\n    quando inativos para o vendedor e inadimplentes\n    frequencia de 30 dias\n    preferencia nos dias uteis\n\nparametros \"Demais vendedores: 7 dias para inativos adimplentes\":\n    da carteira(\"empresa toda\")\n    quando inativos para o vendedor\n    frequencia de 7 dias\n    preferencia nos dias uteis\n\nparametros \"Demais vendedores: 14 dias para o restante\":\n    da carteira(\"empresa toda\")\n    frequencia de 14 dias\n    preferencia nos dias uteis\n",
+   "premissas": [
+    "Sandra tem o time \"sandra\" com porid(\"945\"); o bloco dela vem primeiro e captura todos os clientes dela, sem filtro.",
+    "Os demais vendedores são avaliados depois, na carteira fixa de toda a empresa; os clientes da Sandra já foram capturados pelo primeiro bloco.",
+    "\"Sempre em dia útil\" vale para todos os blocos (preferencia nos dias uteis).",
+    "\"Clientes dela\" são os clientes que pertencem ao time da Sandra.",
+    "\"Inativo\" e \"ativo\" são avaliados em relação ao próprio vendedor.",
+    "\"Inativo adimplente\" vem depois de \"inativo e inadimplente\"; o bloco só com \"inativos\" pega os adimplentes.",
+    "O \"restante\" (ativos e sem vendas, adimplentes ou não) fica no último bloco, sem filtro, com 14 dias.",
+    "\"Toda semana\" é frequencia semanal()."
+   ],
+   "perguntas": [
+    "Os clientes sem vendas dos demais vendedores devem ficar em 14 dias (restante), ou ter outra regra?",
+    "Os ativos inadimplentes devem ser agendados em 14 dias, ou ter tratamento especial?",
+    "A Sandra deve ter regra semanal também para clientes inadimplentes ou inativos? Hoje ela atende todos toda semana.",
+    "A carteira da Sandra é a carteira fixa dela, ou todos os clientes ligados a ela por qualquer critério?",
+    "Os clientes de outros vendedores que não estão em carteira fixa devem entrar na regra de 14 dias?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "5768bb4c6cc18d8d531f4b337266204c948413b3d2e1956e1fca83ff39a4d29f",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

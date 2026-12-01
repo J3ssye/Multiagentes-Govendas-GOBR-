@@ -1,0 +1,75 @@
+{
+ "id": "sint_televendas_x_campo",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 6,
+ "perguntas": 5,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_058.gobr",
+  "referencias/regra_048.gobr",
+  "referencias/regra_122.gobr"
+ ],
+ "tokens": {
+  "entrada": 5168,
+  "saida": 1056,
+  "chamadas": 1
+ },
+ "segundos": 11.93,
+ "leitura": null,
+ "gobr": "version 1.0\n\ntime \"time televendas\":\n    vendedores todostelevendas\n\ntime \"time campo\":\n    vendedores todosdecampo\n\ncarteira \"carteira televendas\":\n    clientes carteirafixa(\"time televendas\")\n\ncarteira \"carteira campo\":\n    clientes carteirafixa(\"time campo\")\n\n### Parametros televendas\n\nparametros \"14 dias para clientes sem venda (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando sem vendas\n    frequencia de 14 dias\n\nparametros \"14 dias para clientes ativos (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando ativos para o vendedor\n    frequencia de 14 dias\n\nparametros \"60 dias para clientes inativos (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor\n    frequencia de 60 dias\n\n### Parametros campo\n\nparametros \"7 dias para ativos adimplentes (campo)\":\n    da carteira(\"carteira campo\")\n    quando ativos para o vendedor e adimplentes\n    frequencia de 7 dias\n\nparametros \"14 dias para ativos inadimplentes (campo)\":\n    da carteira(\"carteira campo\")\n    quando ativos para o vendedor e inadimplentes\n    frequencia de 14 dias\n\nparametros \"30 dias para inativos adimplentes (campo)\":\n    da carteira(\"carteira campo\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 30 dias\n\nparametros \"60 dias para inativos inadimplentes (campo)\":\n    da carteira(\"carteira campo\")\n    quando inativos para o vendedor e inadimplentes\n    frequencia de 60 dias\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\ntime \"time televendas\":\n    vendedores todostelevendas\n\ntime \"time campo\":\n    vendedores todosdecampo\n\ncarteira \"carteira televendas\":\n    clientes carteirafixa(\"time televendas\")\n\ncarteira \"carteira campo\":\n    clientes carteirafixa(\"time campo\")\n\n### Parametros televendas\n\nparametros \"14 dias para clientes sem venda (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando sem vendas\n    frequencia de 14 dias\n\nparametros \"14 dias para clientes ativos (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando ativos para o vendedor\n    frequencia de 14 dias\n\nparametros \"60 dias para clientes inativos (televendas)\":\n    da carteira(\"carteira televendas\")\n    quando inativos para o vendedor\n    frequencia de 60 dias\n\n### Parametros campo\n\nparametros \"7 dias para ativos adimplentes (campo)\":\n    da carteira(\"carteira campo\")\n    quando ativos para o vendedor e adimplentes\n    frequencia de 7 dias\n\nparametros \"14 dias para ativos inadimplentes (campo)\":\n    da carteira(\"carteira campo\")\n    quando ativos para o vendedor e inadimplentes\n    frequencia de 14 dias\n\nparametros \"30 dias para inativos adimplentes (campo)\":\n    da carteira(\"carteira campo\")\n    quando inativos para o vendedor e adimplentes\n    frequencia de 30 dias\n\nparametros \"60 dias para inativos inadimplentes (campo)\":\n    da carteira(\"carteira campo\")\n    quando inativos para o vendedor e inadimplentes\n    frequencia de 60 dias\n",
+   "premissas": [
+    "Televendas e campo usam carteira fixa dos times todostelevendas e todosdecampo.",
+    "Nomes dos times e das carteiras escolhidos por mim.",
+    "No televendas, o bloco de sem venda vem primeiro para não depender de como ativos/inativos tratam quem nunca comprou.",
+    "No televendas a adimplência não influencia a frequência.",
+    "No campo não há regra para quem nunca comprou; a descrição não a cita.",
+    "Não coloquei bloco final sem filtro; clientes não cobertos mantêm a parametrização atual."
+   ],
+   "perguntas": [
+    "Qual frequência vale para clientes do campo que nunca compraram (e prospects)?",
+    "Clientes do televendas que não se enquadram em nenhum bloco devem ter uma regra final (sem filtro) ou manter a parametrização atual?",
+    "No televendas, inadimplentes devem ter tratamento diferente (ex.: não agendar ou prazo menor)?",
+    "Clientes do campo fora dos blocos devem ter um bloco final com frequência padrão?",
+    "Confirma que 'ativo' e 'inativo' seguem o histórico de compras com o próprio vendedor?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "8755b8ba6315d59bb266c6eb29de0cb7728d279df9635e36348b2ef4b54b0fe3",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [
+    {
+     "codigo": "sem_regra_final",
+     "texto": "Não há bloco final sem filtro para a fonte carteira(carteira televendas): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+    },
+    {
+     "codigo": "sem_regra_final",
+     "texto": "Não há bloco final sem filtro para a fonte carteira(carteira campo): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+    }
+   ],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

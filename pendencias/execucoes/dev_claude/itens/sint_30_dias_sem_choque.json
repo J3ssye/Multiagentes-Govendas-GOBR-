@@ -1,0 +1,112 @@
+{
+ "id": "sint_30_dias_sem_choque",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 2,
+ "G1_forma_1a": true,
+ "E1_completa_1a": false,
+ "aceita_ao_fim": true,
+ "faltando_1a": [
+  "grupo nunca comprou (todos os clientes do campo e do televendas, ativos, inativos e sem venda, a cada 30 dias, de segunda a sexta, e o televendas nao pode cair no mesmo dia do time de campo)",
+  "grupo sem choque (todos os clientes do campo e do televendas, ativos, inativos e sem venda, a cada 30 dias, de segunda a sexta, e o televendas nao pode cair no mesmo dia do time de campo)"
+ ],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 0,
+ "premissas": 5,
+ "perguntas": 4,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_022.gobr",
+  "referencias/regra_102.gobr",
+  "referencias/regra_070.gobr"
+ ],
+ "tokens": {
+  "entrada": 9809,
+  "saida": 2274,
+  "chamadas": 2
+ },
+ "segundos": 39.1,
+ "leitura": null,
+ "gobr": "version 1.0\n\ntime \"campo\":\n    vendedores todosdecampo\n\ntime \"televendas\":\n    vendedores todostelevendas\n\ncarteira \"carteira campo\":\n    clientes carteirafixa(\"campo\")\n\n## Parametros campo\nparametros \"30 dias para clientes sem venda (campo)\":\n    do time(\"campo\")\n    quando sem venda\n    frequencia de 30 dias\n    preferencia nos dias uteis\n\nparametros \"30 dias para todos os clientes (campo)\":\n    do time(\"campo\")\n    frequencia de 30 dias\n    preferencia nos dias uteis\n\n## Parametros televendas\nparametros \"30 dias para clientes sem venda (televendas) sem choque com campo\":\n    do time(\"televendas\")\n    quando sem venda\n    frequencia de 30 dias\n    preferencia nos dias uteis\n    sem choque na carteira(\"carteira campo\")\n\nparametros \"30 dias para todos os clientes (televendas) sem choque com campo\":\n    do time(\"televendas\")\n    frequencia de 30 dias\n    preferencia nos dias uteis\n    sem choque na carteira(\"carteira campo\")\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\ntime \"campo\":\n    vendedores todosdecampo\n\ntime \"televendas\":\n    vendedores todostelevendas\n\nparametros \"30 dias para todos os clientes (campo)\":\n    do time(\"campo\")\n    frequencia de 30 dias\n    preferencia nos dias uteis\n\nparametros \"30 dias para todos os clientes (televendas)\":\n    do time(\"televendas\")\n    frequencia de 30 dias\n    preferencia nos dias uteis\n",
+   "premissas": [
+    "Times de campo e televendas definidos com vendedores todosdecampo e todostelevendas, como nos exemplos.",
+    "Blocos sem filtro de clientes, pois todos (ativos, inativos e sem venda) recebem a mesma regra.",
+    "Frequência de 30 dias e preferência nos dias úteis (segunda a sexta) para os dois times.",
+    "A restrição de o televendas não cair no mesmo dia do campo não foi modelada: não há sintaxe para ela no contexto disponível.",
+    "Fonte por time (não por carteira fixa), pois a descrição fala de todos os clientes de cada time."
+   ],
+   "perguntas": [
+    "Como garantir que o televendas não caia no mesmo dia do campo? A linguagem disponível não tem esse recurso. Pode ser tratado fora do GOBR ou por outra regra?",
+    "Um cliente atendido pelos dois times (campo e televendas) deve seguir quais dias para cada time? Por exemplo, dias da semana separados para cada um?",
+    "Clientes sem venda devem mesmo ser agendados a cada 30 dias, ou preferem não agendar como em outras regras?",
+    "Os clientes do televendas são todos os do time ou só os da carteira fixa do televendas?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "750068fe601d75a88d37e5750d9b062c2975252440ec12bc3ea0bffb1e4029a2",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [],
+   "faltando": [
+    "grupo nunca comprou (todos os clientes do campo e do televendas, ativos, inativos e sem venda, a cada 30 dias, de segunda a sexta, e o televendas nao pode cair no mesmo dia do time de campo)",
+    "grupo sem choque (todos os clientes do campo e do televendas, ativos, inativos e sem venda, a cada 30 dias, de segunda a sexta, e o televendas nao pode cair no mesmo dia do time de campo)"
+   ],
+   "nao_conferiveis": [],
+   "aceita": false,
+   "para_correcao": [
+    {
+     "codigo": "exigencia_faltando",
+     "linha": null,
+     "texto": "a mensagem pede grupo nunca comprou (todos os clientes do campo e do televendas, ativos, inativos e sem venda, a cada 30 dias, de segunda a sexta, e o televendas nao pode cair no mesmo dia do time de campo)"
+    },
+    {
+     "codigo": "exigencia_faltando",
+     "linha": null,
+     "texto": "a mensagem pede grupo sem choque (todos os clientes do campo e do televendas, ativos, inativos e sem venda, a cada 30 dias, de segunda a sexta, e o televendas nao pode cair no mesmo dia do time de campo)"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "gobr": "version 1.0\n\ntime \"campo\":\n    vendedores todosdecampo\n\ntime \"televendas\":\n    vendedores todostelevendas\n\ncarteira \"carteira campo\":\n    clientes carteirafixa(\"campo\")\n\n## Parametros campo\nparametros \"30 dias para clientes sem venda (campo)\":\n    do time(\"campo\")\n    quando sem venda\n    frequencia de 30 dias\n    preferencia nos dias uteis\n\nparametros \"30 dias para todos os clientes (campo)\":\n    do time(\"campo\")\n    frequencia de 30 dias\n    preferencia nos dias uteis\n\n## Parametros televendas\nparametros \"30 dias para clientes sem venda (televendas) sem choque com campo\":\n    do time(\"televendas\")\n    quando sem venda\n    frequencia de 30 dias\n    preferencia nos dias uteis\n    sem choque na carteira(\"carteira campo\")\n\nparametros \"30 dias para todos os clientes (televendas) sem choque com campo\":\n    do time(\"televendas\")\n    frequencia de 30 dias\n    preferencia nos dias uteis\n    sem choque na carteira(\"carteira campo\")\n",
+   "premissas": [
+    "Dias úteis interpretados como segunda a sexta (preferencia nos dias uteis).",
+    "Clientes sem venda (nunca compraram) têm bloco próprio, com a mesma frequência de 30 dias.",
+    "O bloco final sem filtro de cada time cobre os clientes ativos e inativos.",
+    "A carteira de campo é a carteira fixa do time \"campo\", usada na cláusula de sem choque.",
+    "Só o televendas evita choque; o campo é avaliado primeiro e não tem restrição.",
+    "Os nomes dos times e da carteira são inventados (campo, televendas, carteira campo)."
+   ],
+   "perguntas": [
+    "O choque deve considerar só a carteira fixa do campo, ou também clientes de campo em outras carteiras e rotas?",
+    "O que fazer se um cliente estiver nos dois times? Ele continua com a frequência de 30 dias e sem choque?",
+    "Clientes inadimplentes devem ter tratamento diferente, ou entram nos 30 dias como os demais?",
+    "O critério de choque deve ser por dia da semana ou por data exata de atendimento?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "19c63d7f401800e219d1a58082c17a1927a231b65c7548de3c084bbf8757fbd2",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [],
+   "faltando": [],
+   "nao_conferiveis": [],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}

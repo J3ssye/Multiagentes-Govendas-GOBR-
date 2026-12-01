@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\n## Definição de times\\n\\ntime \\\"televendas\\\":\\n    vendedores todostelevendas ativados\\n\\n## Regras de não agendamento\\n\\nparametros \\\"Não agendar inadimplentes\\\":\\n    do time(\\\"televendas\\\")\\n    quando inadimplente\\n    nao agendar\\n\\nparametros \\\"Não agendar clientes com data da rota na semana\\\":\\n    do time(\\\"televendas\\\")\\n    quando data da rota na semana\\n    nao agendar\\n\\n## Parâmetros de agendamento\\n\\nparametros \\\"Prospects\\\":\\n    do time(\\\"televendas\\\")\\n    quando no ciclo de vida prospect com a empresa\\n    frequencia de 14 dias\\n\\nparametros \\\"Clientes ativos\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao em 60 dias\\n    frequencia de 14 dias\\n\\nparametros \\\"Risco de inatividade\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao em 90 dias\\n    frequencia de 7 dias\\n\\nparametros \\\"Inativos 90 dias\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao em 120 dias\\n    frequencia de 14 dias\\n\\nparametros \\\"Inativos 120 dias\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao em 150 dias\\n    frequencia de 21 dias\\n\\nparametros \\\"Inativos 150 dias\\\":\\n    do time(\\\"televendas\\\")\\n    quando recencia de positivacao em 180 dias\\n    frequencia de 28 dias\", \"premissas\": [\"Adicionado bloco 'Não agendar inadimplentes' com a condição 'quando inadimplente'; essa sintaxe não aparece nos exemplos e foi assumida.\", \"Os blocos de não agendamento (inadimplentes e rota na semana) vêm primeiro, para valerem sobre todas as frequências.\", \"Time 'televendas' formado por todostelevendas ativados, como nos exemplos.\", \"Cada faixa de recência usa 'recencia de positivacao em N dias'; a ordem dos blocos faz com que cada cliente caia na faixa certa.\", \"Prospects recebem 14 dias e são avaliados antes das faixas de recência.\", \"A rota na semana é tratada como o bloco de não conflito com o externo (Sales Force).\", \"A capacidade de 35 clientes por dia não foi modelada, porque não há sintaxe para isso no contexto.\"], \"perguntas\": [\"Qual é a condição correta para inadimplência no GOBR (por exemplo, bloqueio financeiro ou título vencido)? Há quantos dias de atraso o cliente passa a contar como inadimplente?\", \"Clientes sem compra há mais de 180 dias, e que não são prospects, ficam sem regra. Devem ser não agendados ou receber uma frequência?\", \"A capacidade de 35 clientes por dia deve ser configurada em outro lugar? Ela limita a agenda do vendedor?\", \"Um prospect na rota da semana ou inadimplente deve mesmo ficar sem agenda? Pela ordem dos blocos, sim.\", \"Quem tem compra com outro vendedor deve contar como recente? Usei a recência de positivação sem o filtro 'global'. Quer usar a global?\", \"A rota da semana vem do Sales Force. Existe algum atraso ou conflito de sincronização que precise ser tratado?\"]}",
+ "tokens_entrada": 5998,
+ "tokens_saida": 1576,
+ "tokens_raciocinio": null,
+ "tokens_total": 7574,
+ "segundos": 17.26,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:09:44-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 17.265,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "44f0291d9a3a2cc139d4dfa53a9c5889a062516c17631acca870c59fb0bfc0e8",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:10:01-03:00",
+ "chave": "acbb775e8582f6db6f4e36ec15019ff9c6036cc5c5de30b1db6be9cf93803412"
+}

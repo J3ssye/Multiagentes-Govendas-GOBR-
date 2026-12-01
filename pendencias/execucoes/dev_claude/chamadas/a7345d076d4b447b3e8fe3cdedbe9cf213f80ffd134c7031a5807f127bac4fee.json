@@ -1,0 +1,36 @@
+{
+ "tipo": "gerar",
+ "provedor": "claude",
+ "modelo": "claude-sonnet-5-5",
+ "texto": "{\"gobr\": \"version 1.0\\n\\ntime \\\"time televendas\\\":\\n    vendedores todostelevendas\\n\\ntime \\\"time campo\\\":\\n    vendedores todosdecampo\\n\\n###\\n# PARAMETROS CAMPO\\n# ATENCAO: a exclusao de ramo 17 e de pessoa fisica (nao agendar) NAO foi escrita,\\n# pois nao ha sintaxe conhecida para esses filtros. Ela deveria ser o primeiro bloco do campo.\\n\\nparametros \\\"Campo: 30 dias para ativos adimplentes\\\":\\n    do time(\\\"time campo\\\")\\n    quando ativos para o vendedor e adimplentes\\n    frequencia de 30 dias\\n\\nparametros \\\"Campo: 21 dias para clientes sem venda\\\":\\n    do time(\\\"time campo\\\")\\n    quando sem venda\\n    frequencia de 21 dias\\n\\nparametros \\\"Campo: nao agendar demais clientes\\\":\\n    do time(\\\"time campo\\\")\\n    nao agendar\\n\\n###\\n# PARAMETROS TELEVENDAS\\n\\nparametros \\\"Televendas: nao agendar inadimplentes\\\":\\n    do time(\\\"time televendas\\\")\\n    quando inadimplentes\\n    nao agendar\\n\\nparametros \\\"Televendas: 14 dias para ativos adimplentes\\\":\\n    do time(\\\"time televendas\\\")\\n    quando ativos para o vendedor e adimplentes\\n    frequencia de 14 dias\\n\\nparametros \\\"Televendas: 30 dias para inativos adimplentes\\\":\\n    do time(\\\"time televendas\\\")\\n    quando inativos para o vendedor e adimplentes\\n    frequencia de 30 dias\\n\\nparametros \\\"Televendas: 14 dias para clientes sem venda\\\":\\n    do time(\\\"time televendas\\\")\\n    quando sem venda\\n    frequencia de 14 dias\", \"premissas\": [\"Não há sintaxe conhecida no contexto para filtrar por ramo de atividade nem por pessoa física; por isso a exclusão do ramo 17 e de pessoa física NÃO foi implementada.\", \"Usei como fonte o time inteiro (do time), não a carteira fixa, pois a descrição não menciona carteira.\", \"Nomes dos times assumidos: 'time televendas' (todostelevendas) e 'time campo' (todosdecampo).\", \"No campo, 'o resto não agenda' virou um bloco final sem filtro com nao agendar.\", \"No campo, 'sem venda 21 dias' vale para qualquer sem venda, adimplente ou não.\", \"No televendas, o bloco de inadimplentes vem primeiro, então tem precedência sobre os demais, inclusive sem venda.\", \"Não coloquei preferência por dias úteis, pois a descrição não pediu.\"], \"perguntas\": [\"Como identificar ramo 17 e pessoa física na parametrização? Hoje esses clientes do campo podem cair em 'ativos adimplentes' ou 'sem venda' e ser agendados indevidamente.\", \"No televendas, cliente sem venda e inadimplente deve ser não agendado (como está) ou receber 14 dias?\", \"No televendas, quem não é inadimplente nem ativo/inativo/sem venda fica sem regra e mantém a parametrização anterior. Isso é aceitável ou deve haver um bloco final?\", \"No campo, ativos inadimplentes e inativos (adimplentes ou não) ficam em 'não agendar'. É essa a intenção?\", \"No campo, sem venda inadimplente deve ter 21 dias ou não agendar?\", \"As regras valem para o time todo ou só para a carteira fixa de cada time?\", \"Deseja preferência por dias úteis em alguma frequência?\"]}",
+ "tokens_entrada": 5848,
+ "tokens_saida": 1980,
+ "tokens_raciocinio": null,
+ "tokens_total": 7828,
+ "segundos": 14.65,
+ "finish_reason": "tool_use",
+ "tentativas": [
+  {
+   "hora": "2026-12-01T18:06:56-03:00",
+   "classe": "ok",
+   "codigo_http": null,
+   "mensagem": null,
+   "segundos": 14.648,
+   "espera_s": null,
+   "retry_delay_s": null
+  }
+ ],
+ "descritor": {
+  "provedor": "claude",
+  "modelo": "claude-sonnet-5-5",
+  "parametros": {
+   "max_tokens": 16000
+  },
+  "sistema_sha256": "7fbf2032be9e0c89e147380da8625672bee9233a7a609f19206a12bb5e210fd7",
+  "usuario_sha256": "1937d832127db5fafcb789d1fe41dad82a7f5b643ffac11a32be6fa79418a3ee",
+  "schema_sha256": "07b134871ecb88b338f6178eb6c5d5d6cb960361cd33d39aab1bd79e2d06a834",
+  "imagem_sha256": null
+ },
+ "gravado_em": "2026-12-01T18:07:11-03:00",
+ "chave": "a7345d076d4b447b3e8fe3cdedbe9cf213f80ffd134c7031a5807f127bac4fee"
+}

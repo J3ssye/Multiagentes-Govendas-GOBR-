@@ -1,0 +1,77 @@
+{
+ "id": "sint_regra_grande_regioes",
+ "rota": "regras",
+ "status": "aceita",
+ "n_tentativas": 1,
+ "G1_forma_1a": true,
+ "E1_completa_1a": true,
+ "aceita_ao_fim": true,
+ "faltando_1a": [],
+ "faltando_fim": [],
+ "recusas_fim": [],
+ "nao_conferiveis": 1,
+ "premissas": 5,
+ "perguntas": 10,
+ "agentes": [
+  "leitor",
+  "triagem",
+  "pesquisador",
+  "redator",
+  "revisor"
+ ],
+ "regras": [
+  "referencias/regra_246.gobr",
+  "referencias/regra_174.gobr",
+  "referencias/regra_173.gobr"
+ ],
+ "tokens": {
+  "entrada": 9415,
+  "saida": 1531,
+  "chamadas": 1
+ },
+ "segundos": 24.46,
+ "leitura": null,
+ "gobr": "version 1.0\n\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n\n## Parâmetros de não agendamento\n\nparametros \"Não agendar clientes baixados na receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n",
+ "tentativas": [
+  {
+   "n": 1,
+   "gobr": "version 1.0\n\n\n## Definição de times\n\ntime \"televendas\":\n    vendedores todostelevendas ativados\n\n\n## Parâmetros de não agendamento\n\nparametros \"Não agendar clientes baixados na receita\":\n    do time(\"televendas\")\n    quando status na receita federal definido como baixada\n    nao agendar\n",
+   "premissas": [
+    "Só o bloco de baixados na Receita Federal foi escrito, porque é o único item da descrição que tem sintaxe conhecida e critério claro.",
+    "O time \"televendas\" usa 'vendedores todostelevendas ativados', como nas regras de referência.",
+    "Não escrevi blocos de região, faturamento nem ramo. A descrição não traz frequências, faixas, códigos de ramo nem a sintaxe de filtro por região ou faturamento.",
+    "Não incluí bloco final 'nao agendar' sem filtro. Ele bloquearia todo o time e a regra só deve ter esse fallback se for essa a intenção.",
+    "O bloco de baixados fica primeiro, para que esses clientes nunca caiam nos blocos seguintes."
+   ],
+   "perguntas": [
+    "Como a região é definida: por UF do cliente, por estado do endereço ou por uma carteira já existente? Quais UFs entram em Sul, Sudeste, Centro-Oeste, Norte e Nordeste? O Espírito Santo, por exemplo, fica no Sudeste?",
+    "Quais são as faixas de faturamento (valores e período, por exemplo últimos 12 meses)? O faturamento é do cliente ou o que ele comprou com a empresa?",
+    "Quais ramos de atividade (códigos) entram em cada grupo? Os ramos variam por região ou valem para o país todo?",
+    "Qual a frequência (em dias) para cada combinação de região, faixa de faturamento e ramo? Pode mandar uma tabela.",
+    "Como separar clientes ativos de inativos? Qual a recência de compra, e ela vale para a empresa toda ou só para o vendedor?",
+    "Os prospects (nunca compraram) entram na regra? Com qual frequência?",
+    "Os inadimplentes e os clientes com rota do vendedor externo na semana devem ser bloqueados, além dos baixados na Receita?",
+    "Os clientes que não se enquadrarem em nenhum bloco devem ficar sem agendar ou manter a parametrização atual?",
+    "Clientes sem região, sem ramo ou sem faturamento cadastrado: qual regra devem seguir?",
+    "Como resolver a sobreposição entre critérios? Por exemplo, um cliente do Sul com faturamento alto e ramo de um grupo específico: qual critério vale primeiro?"
+   ],
+   "saida_valida": true,
+   "finish_reason": "tool_use",
+   "chave": "b561e1441ac54b8bb18d3fad720b12d96007d8fcdf2ec4cbb827a86ae8a20718",
+   "aceita_forma": true,
+   "recusas": [],
+   "avisos": [
+    {
+     "codigo": "sem_regra_final",
+     "texto": "Não há bloco final sem filtro para a fonte time(televendas): clientes que não se enquadram em nenhum bloco não recebem parametrização desta regra e mantêm a configuração que já tinham (regras incrementais, Manual §7.6)."
+    }
+   ],
+   "faltando": [],
+   "nao_conferiveis": [
+    "regra grande de televendas separada por regiao do pais (sul, sudeste, centro-oeste, norte e nordeste), por faturamento e por ramo de atividade do cliente, bloqueando os baixados na receita federal"
+   ],
+   "aceita": true,
+   "para_correcao": []
+  }
+ ]
+}
