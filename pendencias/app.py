@@ -11,7 +11,7 @@ O que a tela mostra em cada turno:
 
 Não altera o agente: usa `agente_v2.montar` e `agente_v2.executar` e envolve o redator num registrador de chamadas.
 O custo é uma ESTIMATIVA: tokens medidos x preço oficial por milhão (PRECOS_PADRAO), só exibido.
-A chave digitada na barra lateral fica só na memória do processo (variável de ambiente), nunca em arquivo.
+A chave vem do ambiente (ANTHROPIC_API_KEY / GOOGLE_API_KEY) ou de .streamlit/secrets.toml, que fica fora do git.
 """
 from __future__ import annotations
 
@@ -187,24 +187,35 @@ def resumo_do_turno(res: dict, chamadas: list[dict], precos: dict, entrada_desc:
 
 
 # ------------------------------------------------------------------ telas ----
-def barra_lateral() -> tuple[str, bool, dict, float]:
+CHAVES = ("ANTHROPIC_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEY")
+
+
+def carregar_chaves() -> None:
+    """Lê as chaves de .streamlit/secrets.toml (fora do git) para o ambiente do processo, se não vierem dele."""
+    try:
+        segredos = dict(st.secrets)
+    except Exception:  # noqa: BLE001  (sem secrets.toml)
+        return
+    for nome in CHAVES:
+        valor = str(segredos.get(nome) or "").strip()
+        if valor and not os.environ.get(nome):
+            os.environ[nome] = valor
+
+
+def barra_lateral() -> tuple[str, bool]:
     st.sidebar.header("Configuração")
     provedor = st.sidebar.radio("Redator (modelo que escreve o GOBR)", ["claude", "gemini"],
                                 format_func=lambda p: f"{p} ({PRECOS_PADRAO[p]['modelo']})")
     if provedor == "claude":
-        if not llm.chave_anthropic():
-            chave = st.sidebar.text_input("Chave da Anthropic", type="password",
-                                          help="Fica só na memória deste processo. Ou defina ANTHROPIC_API_KEY.")
-            if chave:
-                os.environ["ANTHROPIC_API_KEY"] = chave.strip()
-        st.sidebar.caption("Chave da Anthropic: " + ("encontrada" if llm.chave_anthropic() else "faltando"))
+        tem = bool(llm.chave_anthropic())
     else:
         tem = bool(os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY"))
-        if not tem:
-            chave = st.sidebar.text_input("Chave do Gemini", type="password",
-                                          help="Fica só na memória deste processo. Ou defina GOOGLE_API_KEY.")
-            if chave:
-                os.environ["GOOGLE_API_KEY"] = chave.strip()
+    if tem:
+        st.sidebar.caption("Chave do redator: configurada")
+    else:
+        st.sidebar.warning("Chave do redator não configurada: ponha em .streamlit/secrets.toml (veja o README). "
+                           "Fora do escopo e ficha com erro funcionam sem chave.")
+    if provedor == "gemini":
         try:
             cont = llm.ContadorDeCota(v2.PASTA_COTA)
             st.sidebar.caption(f"Cota do Gemini hoje: {cont.contar()} de {v2.COTA_DIARIA_GEMINI} tentativas")
@@ -492,6 +503,7 @@ def main() -> None:
     st.set_page_config(page_title="Agente de regras GOBR", layout="wide")
     st.title("Agente de regras GOBR")
     st.caption("Leitor → Triagem → Pesquisador → Redator (LLM) ⇄ Revisor. O código decide; o modelo só redige.")
+    carregar_chaves()
     provedor, usar_cache = barra_lateral()
     precos = {p: {"entrada": d["entrada"], "saida": d["saida"]} for p, d in PRECOS_PADRAO.items()}
 
@@ -516,8 +528,9 @@ def main() -> None:
             except Exception as e:  # noqa: BLE001
                 if isinstance(e, llm.ErroDeCliente):
                     if e.codigo_http in (None, 401, 403):
-                        texto = ("Chave do redator ausente ou inválida. Cole a chave certa na barra lateral "
-                                 f"({'Anthropic' if provedor == 'claude' else 'Gemini'}).")
+                        texto = ("Chave do redator ausente ou inválida. Confira "
+                                 f"{'ANTHROPIC_API_KEY' if provedor == 'claude' else 'GOOGLE_API_KEY'} em "
+                                 ".streamlit/secrets.toml e reinicie a interface.")
                     else:
                         texto = f"O modelo recusou o pedido (HTTP {e.codigo_http}): {str(e)[:300]}"
                 elif isinstance(e, llm.ParadaPorCota):

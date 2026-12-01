@@ -34,7 +34,7 @@ streamlit run pendencias/app.py                                       # abre em 
 - **Aba Agente:** texto livre, ficha ou PDF/imagem, com exemplos da demonstração prontos. Mostra os agentes percorridos, a rota, o GOBR (com download), o status e os pontos de atenção (premissas, perguntas, não conferíveis).
 - **Observabilidade por turno:** tempo total e tempo no modelo, chamadas novas e do cache, tokens de entrada e saída, retentativas e **custo estimado** (tokens × preço oficial por milhão: Claude Sonnet 5.5 US$ 2 / US$ 10; Gemini no plano gratuito, US$ 0). A tabela mostra cada chamada ao modelo.
 - **Aba Observabilidade:** custo total, custo médio por GOBR, taxa de aceite e tempo mediano, da sessão ou de todas as sessões (`execucoes/interativo/observabilidade.jsonl`, fora do git), com gráficos e exportação CSV.
-- **Chave:** a digitada na barra lateral fica só na memória do processo; nunca é gravada.
+- **Chave:** não é digitada na tela. Ponha `ANTHROPIC_API_KEY = "..."` (ou `GOOGLE_API_KEY`) em `.streamlit/secrets.toml`, na pasta `trabalho`, que está no `.gitignore`; ou defina a variável de ambiente antes de rodar.
 - **Cache:** ligado, um pedido idêntico volta do disco sem custo; desligue na barra lateral para medir de novo.
 - A interface não altera o agente: usa `agente_v2.montar` e `agente_v2.executar` e só registra as chamadas do redator.
 
