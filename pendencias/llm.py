@@ -718,7 +718,7 @@ CHAVE_ANTHROPIC = ""
 
 MODELO_CLAUDE = v2.MODELO_PONTE                       # claude-sonnet-5-5, o mesmo modelo registrado para a ponte
 URL_ANTHROPIC = "https://api.anthropic.com/v1/messages"
-PARAMETROS_CLAUDE = {"temperature": 0.2, "max_tokens": 16000}   # temperatura da Entrega 1; teto de saída do GOBR
+PARAMETROS_CLAUDE = {"max_tokens": 16000}   # o modelo não aceita temperature (desvio declarado no README)
 FERRAMENTA_GOBR = {
     "name": "responder_gobr",
     "description": "Devolve o GOBR completo, as premissas assumidas e as perguntas ao usuário.",
@@ -728,6 +728,20 @@ FERRAMENTA_GOBR = {
                                     "perguntas": {"type": "array", "items": {"type": "string"}}},
                      "required": ["gobr", "premissas", "perguntas"]},
 }
+
+
+INSTRUCAO_FERRAMENTA = ("\n- Entregue a resposta chamando a ferramenta responder_gobr (campos gobr, premissas e "
+                        "perguntas). Se não puder usar a ferramenta, responda só com o objeto JSON desses três campos.")
+
+
+def _json_do_texto(texto: str):
+    a, b = texto.find("{"), texto.rfind("}")
+    if a < 0 or b <= a:
+        return None
+    try:
+        return json.loads(texto[a:b + 1])
+    except ValueError:
+        return None
 
 
 def chave_anthropic(env=None) -> str | None:
@@ -751,8 +765,10 @@ class RedatorClaude:
         self.agora, self.avisar = agora or _agora_utc, avisar
 
     def gerar(self, sistema: str, usuario: str) -> dict:
+        # O modelo não aceita tool_choice forçado: a instrução pede a ferramenta e, se vier texto, o JSON é extraído.
+        sistema = sistema + INSTRUCAO_FERRAMENTA
         corpo = {"system": sistema, "messages": [{"role": "user", "content": usuario}],
-                 "tools": [FERRAMENTA_GOBR], "tool_choice": {"type": "tool", "name": FERRAMENTA_GOBR["name"]}}
+                 "tools": [FERRAMENTA_GOBR], "tool_choice": {"type": "auto"}}
         return self._executar("gerar", sistema, usuario, corpo, schema=FERRAMENTA_GOBR["input_schema"])
 
     def responder(self, pergunta: str, contexto: str) -> dict:
@@ -829,6 +845,8 @@ class RedatorClaude:
         blocos = dados.get("content") or []
         if tipo == "gerar":
             uso = next((b.get("input") for b in blocos if b.get("type") == "tool_use"), None)
+            if not isinstance(uso, dict):
+                uso = _json_do_texto("".join(b.get("text", "") for b in blocos if b.get("type") == "text"))
             texto = json.dumps(uso, ensure_ascii=False) if isinstance(uso, dict) else ""
         else:
             texto = "".join(b.get("text", "") for b in blocos if b.get("type") == "text").strip()

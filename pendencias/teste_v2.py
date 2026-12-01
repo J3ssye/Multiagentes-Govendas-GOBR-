@@ -87,7 +87,7 @@ def redator_claude_usa_ferramenta_cache_e_politica_de_erro():
                               aleatorio=lambda: 0.0)
         s = r.gerar("sis", "usu")
         assert json.loads(s["texto"])["gobr"] == BOM and s["tokens_entrada"] == 10 and len(s["tentativas"]) == 2
-        assert enviados[0]["tool_choice"]["name"] == "responder_gobr" and enviados[0]["temperature"] == 0.2
+        assert enviados[0]["tool_choice"]["type"] == "auto" and enviados[0]["tools"][0]["name"] == "responder_gobr"
         assert r.gerar("sis", "usu")["do_checkpoint"] and len(enviados) == 2          # 2ª vez: do checkpoint
         r2 = llm.RedatorClaude(cache=llm.CachePorChamada(Path(t) / "b"), enviar=lambda c: (401, {"error": {
             "message": "invalid x-api-key"}}), dormir=lambda s: None)
