@@ -1,0 +1,210 @@
+{
+ "corpus": {
+  "n": 249,
+  "recusas_indevidas": 11,
+  "limite": 12,
+  "itens": [
+   {
+    "id": "referencias/regra_011.gobr",
+    "erro_parser": null,
+    "faltando": [
+     "grupo bloqueados (no campo, clientes inativos inadimplentes sao bloqueados e os demais atendidos a cada 14 dias em dias uteis)"
+    ]
+   },
+   {
+    "id": "referencias/regra_066.gobr",
+    "erro_parser": null,
+    "faltando": [
+     "não agendar dias uteis (os clientes sao segmentados com base no status de atividade para o vendedor e na adimplencia, definindo frequencias de atendimento e dias preferenciais uteis (segunda a sexta) ou o nao agendamento)"
+    ]
+   },
+   {
+    "id": "referencias/regra_081.gobr",
+    "erro_parser": null,
+    "faltando": [
+     "grupo bloqueados (7 dias, preferencia de atendimento de segunda a sexta (demais dias bloqueados))"
+    ]
+   },
+   {
+    "id": "referencias/regra_132.gobr",
+    "erro_parser": null,
+    "faltando": [
+     "número 90 (na pratica, sem pedido com o vendedor ha 90 dias ou mais)"
+    ]
+   },
+   {
+    "id": "referencias/regra_150.gobr",
+    "erro_parser": null,
+    "faltando": [
+     "número 90 (na pratica, sem compra ha 90 dias ou mais)"
+    ]
+   },
+   {
+    "id": "referencias/regra_154.gobr",
+    "erro_parser": null,
+    "faltando": [
+     "número 12 (clientes nas cidades de apiuna, ascurra, benedito novo, blumenau, doutor pedrinho, gaspar, ibirama, indaial, pomerode, presidente getulio, rio dos cedros, timbo (12 cidades))",
+     "número 23 (clientes nas cidades de ararangua, biguacu, braco do norte, capivari de baixo, cocal do sul, criciuma e mais 23 (29 cidades no total))",
+     "número 29 (clientes nas cidades de ararangua, biguacu, braco do norte, capivari de baixo, cocal do sul, criciuma e mais 23 (29 cidades no total))",
+     "número 4 (clientes nas cidades de araquari, massaranduba, pirabeiraba, sao joao do itaperiu (4 cidades))",
+     "número 2 (clientes nas cidades de balneario camboriu, camboriu, canelinha, itajai, itapema, porto belo e mais 2 (8 cidades no total))",
+     "número 8 (clientes nas cidades de balneario camboriu, camboriu, canelinha, itajai, itapema, porto belo e mais 2 (8 cidades no total))"
+    ]
+   },
+   {
+    "id": "referencias/regra_183.gobr",
+    "erro_parser": null,
+    "faltando": [
+     "número 4 (os blocos 4 e 5 possuem a mesma acao de 14 dias, sendo que o bloco 5 exige adicionalmente um pedido nos ultimos 30 dias)"
+    ]
+   },
+   {
+    "id": "referencias/regra_193.gobr",
+    "erro_parser": null,
+    "faltando": [
+     "número 32 (clientes da carteira ramos_freq_14 (ramos 30, 583, 33, 26, 42, 34 e mais 26, totalizando 32 ramos) com pedido nos ultimos 60 dias com qualquer vendedor da empresa)"
+    ]
+   },
+   {
+    "id": "referencias/regra_213.gobr",
+    "erro_parser": null,
+    "faltando": [
+     "grupo dias uteis (os blocos seguintes segmentam as carteiras de segunda a sexta entre clientes ativos e inativos, aplicando frequencia fixa e preferencia para o dia correspondente)"
+    ]
+   },
+   {
+    "id": "referencias/regra_225.gobr",
+    "erro_parser": null,
+    "faltando": [
+     "não agendar inadimplentes (clientes ativos para o proprio vendedor que nao entraram no bloco anterior (inadimplentes))"
+    ]
+   },
+   {
+    "id": "referencias/regra_246.gobr",
+    "erro_parser": null,
+    "faltando": [
+     "número 8 (clientes da carteira ramos_4 com pedido nos ultimos 90 dias, englobando 8 ramos como vidracarias, eventos, promotores de venda e outros)"
+    ]
+   }
+  ]
+ },
+ "dev_pares": {
+  "n": 14,
+  "com_falta": 0,
+  "itens": [
+   {
+    "id": "img_infinitto",
+    "faltando": [],
+    "erro_parser": null,
+    "nao_conferiveis": 0,
+    "conferiveis": 6
+   },
+   {
+    "id": "img_maxlub",
+    "faltando": [],
+    "erro_parser": null,
+    "nao_conferiveis": 1,
+    "conferiveis": 12
+   },
+   {
+    "id": "img_v1vidros",
+    "faltando": [],
+    "erro_parser": null,
+    "nao_conferiveis": 1,
+    "conferiveis": 6
+   },
+   {
+    "id": "sint_ramos_12_19",
+    "faltando": [],
+    "erro_parser": null,
+    "nao_conferiveis": 0,
+    "conferiveis": 5
+   },
+   {
+    "id": "sint_vendedora_sandra",
+    "faltando": [],
+    "erro_parser": null,
+    "nao_conferiveis": 0,
+    "conferiveis": 5
+   },
+   {
+    "id": "sint_prospeccao_50_53",
+    "faltando": [],
+    "erro_parser": null,
+    "nao_conferiveis": 0,
+    "conferiveis": 6
+   },
+   {
+    "id": "sint_quinzenal_mensal",
+    "faltando": [],
+    "erro_parser": null,
+    "nao_conferiveis": 0,
+    "conferiveis": 5
+   },
+   {
+    "id": "sint_bloqueios_rota_hoje",
+    "faltando": [],
+    "erro_parser": null,
+    "nao_conferiveis": 0,
+    "conferiveis": 12
+   },
+   {
+    "id": "sint_bloqueio_30d_prospect_14_ativo_7",
+    "faltando": [],
+    "erro_parser": null,
+    "nao_conferiveis": 0,
+    "conferiveis": 6
+   },
+   {
+    "id": "sint_televendas_x_campo",
+    "faltando": [],
+    "erro_parser": null,
+    "nao_conferiveis": 0,
+    "conferiveis": 8
+   },
+   {
+    "id": "sint_ramo_e_ciclo_de_vida",
+    "faltando": [],
+    "erro_parser": null,
+    "nao_conferiveis": 1,
+    "conferiveis": 9
+   },
+   {
+    "id": "sint_campo_pf_ramo17",
+    "faltando": [],
+    "erro_parser": null,
+    "nao_conferiveis": 0,
+    "conferiveis": 8
+   },
+   {
+    "id": "sint_30_dias_sem_choque",
+    "faltando": [],
+    "erro_parser": null,
+    "nao_conferiveis": 0,
+    "conferiveis": 4
+   },
+   {
+    "id": "sint_regra_grande_regioes",
+    "faltando": [],
+    "erro_parser": null,
+    "nao_conferiveis": 1,
+    "conferiveis": 0
+   }
+  ]
+ },
+ "mutantes": {
+  "total": 58,
+  "detectados": 58,
+  "falhas": [],
+  "minimo": "9/10"
+ },
+ "maxlub_16_11": {
+  "faltando": [
+   "não agendar inadimplentes (nao agendar inadimplentes)"
+  ],
+  "nao_conferiveis": [
+   "capacidade de atendimento de 35 clientes por dia"
+  ],
+  "detectou_inadimplentes": true
+ }
+}

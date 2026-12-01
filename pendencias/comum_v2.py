@@ -45,6 +45,7 @@ DIAS_MAX_INFRA = 3
 MODELO_GEMINI = "gemini-3.8-flash"
 MODELO_PONTE = "claude-sonnet-5-5"
 PROVEDORES = ("gemini", "ponte")
+REDATORES = PROVEDORES + ("claude",)              # claude = API da Anthropic (desvio declarado no README)
 RECUSAS_V2 = ("saida_invalida", "linha_nao_reconhecida", "sem_bloco_parametros", "bloco_sem_fonte",
               "bloco_sem_acao", "nao_agendar_com_frequencia", "linha_de_corpo_nao_classificada",
               "cabecalho_parametros_invalido", "falha_do_parser", "exigencia_faltando")
@@ -84,7 +85,7 @@ ARQUIVOS_IMPORTADOS = ("entrega5/comum_agente.py", "entrega5/agente.py", "entreg
 
 def pasta_execucao(conjunto: str, redator: str) -> Path:
     """Checkpoints por item e por chamada, pedidos e respostas da ponte e log de uma execução."""
-    if conjunto not in ("dev", "teste") or redator not in PROVEDORES:
+    if conjunto not in ("dev", "teste") or redator not in REDATORES:
         raise ValueError(f"execução desconhecida: {conjunto}/{redator}")
     return PASTA_EXECUCOES / f"{conjunto}_{redator}"
 

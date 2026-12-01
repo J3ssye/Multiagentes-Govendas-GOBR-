@@ -1,0 +1,157 @@
+{
+ "variante_escolhida": "V1",
+ "regressao_v1_nas_44": [],
+ "resultados": {
+  "E5": {
+   "originais": {
+    "n": 44,
+    "rota": 40,
+    "desfecho": 42,
+    "erros": [
+     {
+      "id": "rdev_06",
+      "esperada": "nenhum",
+      "obtida": "manual",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rdev_12",
+      "esperada": "regras",
+      "obtida": "ambos",
+      "acerto": false,
+      "acerto_desfecho": true
+     },
+     {
+      "id": "rdev_13",
+      "esperada": "regras",
+      "obtida": "ambos",
+      "acerto": false,
+      "acerto_desfecho": true
+     },
+     {
+      "id": "rdev_15",
+      "esperada": "manual",
+      "obtida": "ambos",
+      "acerto": false,
+      "acerto_desfecho": false
+     }
+    ]
+   },
+   "novas": {
+    "n": 20,
+    "rota": 10,
+    "desfecho": 10,
+    "erros": [
+     {
+      "id": "rnov_dev_01",
+      "esperada": "nenhum",
+      "obtida": "ambos",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rnov_dev_03",
+      "esperada": "nenhum",
+      "obtida": "regras",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rnov_dev_06",
+      "esperada": "nenhum",
+      "obtida": "manual",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rnov_dev_07",
+      "esperada": "nenhum",
+      "obtida": "regras",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rnov_dev_10",
+      "esperada": "nenhum",
+      "obtida": "manual",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rnov_dev_12",
+      "esperada": "nenhum",
+      "obtida": "ambos",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rnov_dev_14",
+      "esperada": "nenhum",
+      "obtida": "regras",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rnov_dev_16",
+      "esperada": "nenhum",
+      "obtida": "regras",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rnov_dev_18",
+      "esperada": "nenhum",
+      "obtida": "ambos",
+      "acerto": false,
+      "acerto_desfecho": false
+     },
+     {
+      "id": "rnov_dev_20",
+      "esperada": "nenhum",
+      "obtida": "regras",
+      "acerto": false,
+      "acerto_desfecho": false
+     }
+    ]
+   }
+  },
+  "V1": {
+   "originais": {
+    "n": 44,
+    "rota": 41,
+    "desfecho": 43,
+    "erros": [
+     {
+      "id": "rdev_12",
+      "esperada": "regras",
+      "obtida": "ambos",
+      "acerto": false,
+      "acerto_desfecho": true
+     },
+     {
+      "id": "rdev_13",
+      "esperada": "regras",
+      "obtida": "ambos",
+      "acerto": false,
+      "acerto_desfecho": true
+     },
+     {
+      "id": "rdev_15",
+      "esperada": "manual",
+      "obtida": "ambos",
+      "acerto": false,
+      "acerto_desfecho": false
+     }
+    ]
+   },
+   "novas": {
+    "n": 20,
+    "rota": 20,
+    "desfecho": 20,
+    "erros": []
+   }
+  }
+ },
+ "nota": "rdev_06 já tinha sido visto antes da medição (entrega5/regra_agente.md:133, 145; entrega5/teste_plumbing_agente.py:232)."
+}
