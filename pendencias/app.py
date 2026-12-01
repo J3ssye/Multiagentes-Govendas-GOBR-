@@ -266,6 +266,86 @@ def entrada_do_usuario():
     return None
 
 
+AGENTES = [("leitor", "Leitor", False), ("triagem", "Triagem", False), ("pesquisador", "Pesquisador", False),
+           ("redator", "Redator", True), ("revisor", "Revisor", False), ("linguagem", "Linguagem", True)]
+
+
+def desenhar_fluxo(percorridos: list[str]) -> None:
+    """Os 6 agentes em linha; os percorridos ficam acesos (laranja = chama modelo), com ×2 quando repetem."""
+    caixas = []
+    for chave, nome, usa_llm in AGENTES:
+        vezes = percorridos.count(chave)
+        if vezes:
+            cor = "rgba(230,140,40,0.25)" if usa_llm else "rgba(60,120,220,0.22)"
+            borda = "rgb(230,140,40)" if usa_llm else "rgb(60,120,220)"
+            estilo = f"background:{cor};border:2px solid {borda};font-weight:600;"
+        else:
+            estilo = "background:transparent;border:1px dashed rgba(128,128,128,0.6);opacity:0.55;"
+        extra = f" ×{vezes}" if vezes > 1 else ""
+        selo = " · LLM" if usa_llm else ""
+        caixas.append(f"<span style='{estilo}padding:6px 12px;border-radius:8px;display:inline-block;"
+                      f"margin:2px 0;'>{nome}{extra}<small>{selo}</small></span>")
+    st.markdown("<div style='display:flex;flex-wrap:wrap;gap:6px;align-items:center;'>"
+                + "<span style='opacity:0.6'>→</span>".join(caixas) + "</div>", unsafe_allow_html=True)
+    st.caption("Aceso = agente que trabalhou neste pedido. Laranja chama modelo; azul é só código. "
+               "Quem escolhe o próximo agente é o supervisor em código.")
+
+
+def ler_resultados() -> dict:
+    saida = {}
+    for conjunto in ("dev", "teste"):
+        arq = v2.AQUI / f"resultados_{conjunto}_claude.json"
+        try:
+            saida[conjunto] = json.loads(arq.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
+    return saida
+
+
+def aba_resultados() -> None:
+    dados = ler_resultados()
+    if not dados:
+        st.info("Não achei pendencias/resultados_dev_claude.json nem resultados_teste_claude.json.")
+        return
+    st.markdown("Números da medição gravada no repositório (redator Claude). O teste rodou **uma vez**, "
+                "sem ajuste depois.")
+    teste = dados.get("teste", {}).get("geracao")
+    if teste:
+        c = st.columns(4)
+        c[0].metric("Aceitas ao fim (teste)", f"{teste['G2_aceita_ao_fim']} de {teste['n']}")
+        c[1].metric("Completas na 1ª tentativa", f"{teste['E1_forma_e_exigencias_na_1a']} de {teste['n']}")
+        c[2].metric("Esquecimentos pegos pelo revisor", teste["esquecidas_que_a_E5_aceitaria"],
+                    help="GOBR bem escrito, mas com exigência faltando: a Entrega 5 teria aceitado.")
+        c[3].metric("Tempo mediano por regra", f"{teste['segundos_mediana']:.1f} s")
+    linhas = []
+    for conjunto, d in dados.items():
+        g = d.get("geracao") or {}
+        linhas.append({"conjunto": conjunto, "n": g.get("n"), "forma na 1ª (G1)": g.get("G1_forma_na_1a"),
+                       "forma + exigências na 1ª (E1)": g.get("E1_forma_e_exigencias_na_1a"),
+                       "esquecidas que a E5 aceitaria": g.get("esquecidas_que_a_E5_aceitaria"),
+                       "aceitas ao fim (G2)": g.get("G2_aceita_ao_fim"), "NÃO VALIDADO": g.get("nao_validado"),
+                       "tokens entrada": g.get("tokens_entrada"), "tokens saída": g.get("tokens_saida"),
+                       "custo estimado US$": round(((g.get("tokens_entrada") or 0) * PRECOS_PADRAO["claude"]["entrada"]
+                                                    + (g.get("tokens_saida") or 0) * PRECOS_PADRAO["claude"]["saida"])
+                                                   / 1_000_000, 4)})
+    st.markdown("**Geração**")
+    st.dataframe(pd.DataFrame(linhas), hide_index=True)
+    rot = []
+    for conjunto, d in dados.items():
+        for variante, nome in (("E5", "roteador da Entrega 5"), ("V1", "roteador v2 (V1)")):
+            r = (d.get("roteamento") or {}).get(variante) or {}
+            for grupo in ("originais", "novas"):
+                x = r.get(grupo) or {}
+                if x:
+                    rot.append({"conjunto": conjunto, "roteador": nome, "mensagens": grupo,
+                                "rota certa": f"{x.get('rota')} de {x.get('n')}"})
+    if rot:
+        st.markdown("**Roteamento**")
+        st.dataframe(pd.DataFrame(rot), hide_index=True)
+    st.caption("“Aceita” = forma certa e exigências encontradas por código. Ninguém revisou ainda se as regras "
+               "fazem o que o gestor pediu.")
+
+
 def mostrar_resultado(res: dict, chamadas: list[dict], resumo: dict, precos: dict) -> None:
     status = res.get("status")
     rotulos = {"aceita": ("success", "Aceita: forma e exigências conferidas"),
@@ -276,7 +356,7 @@ def mostrar_resultado(res: dict, chamadas: list[dict], resumo: dict, precos: dic
     tipo, texto = rotulos.get(status, ("info", str(status)))
     getattr(st, tipo)(texto)
 
-    st.markdown("**Agentes percorridos:** " + " → ".join(res.get("agentes") or []))
+    desenhar_fluxo(res.get("agentes") or [])
     if res.get("rota"):
         st.caption(f"Rota: {res['rota']} — {res.get('motivo_rota')}")
 
@@ -296,18 +376,29 @@ def mostrar_resultado(res: dict, chamadas: list[dict], resumo: dict, precos: dic
 
     if status in ("aceita", "invalida"):
         t = res["tentativas"][-1]
-        st.subheader(f"GOBR ({len(res['tentativas'])} tentativa(s))")
-        st.code(res.get("gobr") or "", language=None)
-        st.download_button("Baixar .gobr", res.get("gobr") or "", file_name="regra_gerada.gobr")
-        if status == "invalida":
-            st.markdown("**O que ainda falta:**")
-            st.code(ca.formatar_recusas(t["para_correcao"]), language=None)
-        pontos = ([("Premissa", p) for p in t.get("premissas") or []]
-                  + [("Pergunta", p) for p in t.get("perguntas") or []]
-                  + [("Não conferível pelo GOBR", p) for p in t.get("nao_conferiveis") or []]
-                  + [("Aviso do validador", a.get("texto")) for a in t.get("avisos") or []])
-        if pontos:
-            st.markdown("**Pontos de atenção** (a proatividade do agente)")
+        primeira = res["tentativas"][0]
+        if primeira.get("aceita_forma") and primeira.get("faltando"):
+            depois = "e a correção resolveu" if status == "aceita" else "e nem a correção resolveu"
+            st.warning("**O revisor pegou o que a versão anterior deixaria passar.** A 1ª tentativa estava bem "
+                       "escrita, mas faltava: " + "; ".join(primeira["faltando"]) + f". A Entrega 5, que só "
+                       f"conferia a forma, teria aceitado esse GOBR. O revisor devolveu ao redator {depois}.")
+        col_gobr, col_pontos = st.columns([3, 2])
+        with col_gobr:
+            st.subheader(f"GOBR ({len(res['tentativas'])} tentativa(s))")
+            st.code(res.get("gobr") or "", language=None)
+            st.download_button("Baixar .gobr", res.get("gobr") or "", file_name="regra_gerada.gobr")
+        with col_pontos:
+            if status == "invalida":
+                st.markdown("**O que ainda falta:**")
+                st.code(ca.formatar_recusas(t["para_correcao"]), language=None)
+            pontos = ([("Premissa", p) for p in t.get("premissas") or []]
+                      + [("Pergunta", p) for p in t.get("perguntas") or []]
+                      + [("Não conferível pelo GOBR", p) for p in t.get("nao_conferiveis") or []]
+                      + [("Aviso do validador", a.get("texto")) for a in t.get("avisos") or []])
+            st.subheader("Pontos de atenção")
+            st.caption("O que o agente supôs, pergunta ou não consegue expressar: a proatividade pedida.")
+            if not pontos:
+                st.caption("Nenhum.")
             for rotulo, p in pontos:
                 st.markdown(f"- **{rotulo}:** {p}")
         with st.expander("Revisor: cada tentativa"):
@@ -323,6 +414,20 @@ def mostrar_resultado(res: dict, chamadas: list[dict], resumo: dict, precos: dic
         st.markdown((res.get("resposta") or "").replace("$", r"\$"))
     else:
         st.text(res.get("resposta") or "")
+
+    if res.get("regras") or res.get("manual"):
+        with st.expander("O que o pesquisador trouxe (RAG)"):
+            if res.get("regras"):
+                st.markdown("**Regras de exemplo parecidas** (das 199)")
+                st.dataframe(pd.DataFrame([{"posição": r.get("posicao"), "regra": r.get("regra_id"),
+                                            "título": r.get("titulo"), "nota": round(r.get("nota") or 0, 3)}
+                                           for r in res["regras"]]), hide_index=True)
+            if res.get("manual"):
+                st.markdown("**Trechos do manual** (dos 94)")
+                st.dataframe(pd.DataFrame([{"posição": m.get("posicao"), "seção": m.get("caminho"),
+                                            "páginas": f"{m.get('pagina_ini')}–{m.get('pagina_fim')}",
+                                            "nota": round(m.get("nota") or 0, 3)} for m in res["manual"]]),
+                             hide_index=True)
 
     st.subheader("Chamadas ao modelo neste turno")
     if not chamadas:
@@ -390,7 +495,10 @@ def main() -> None:
     provedor, usar_cache = barra_lateral()
     precos = {p: {"entrada": d["entrada"], "saida": d["saida"]} for p, d in PRECOS_PADRAO.items()}
 
-    aba_agente, aba_obs, aba_sobre = st.tabs(["Agente", "Observabilidade", "Como funciona"])
+    aba_agente, aba_obs, aba_res, aba_sobre = st.tabs(["Agente", "Observabilidade", "Resultados medidos",
+                                                       "Como funciona"])
+    with aba_res:
+        aba_resultados()
     with aba_agente:
         pedido = entrada_do_usuario()
         if pedido is not None:
