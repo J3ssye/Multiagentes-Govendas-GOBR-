@@ -27,6 +27,7 @@ import comum_v2 as v2
 import entrada_padrao as ep
 import exigencias as ex
 import imagem as im
+import memoria_v2 as mv2
 import roteador_v2 as rv2
 from comum_v2 import ca, cf
 
@@ -37,6 +38,11 @@ class Estado(TypedDict, total=False):
     excluir: list
     leitura: dict
     ficha: bool
+    conversa: dict
+    decisao_conversa: str
+    mensagem_busca: str
+    mensagem_exigencias: str
+    sufixo_rascunho: str
     rota: str
     motivo_rota: str
     regras: list
@@ -83,6 +89,10 @@ def criar_agentes(d: Deps) -> dict:
             saida["leitura"], msg = leitura, leitura["texto"]
         if ep.eh_ficha(msg):
             f = ep.analisar(msg)
+            if saida.get("leitura"):
+                antes = len(f.observacoes)
+                f = ep.aproveitar(f)
+                saida["leitura"]["avisos"] = list(saida["leitura"].get("avisos") or []) + f.observacoes[antes:]
             if f.problemas:
                 return {**saida, "status": "erro_entrada", "mensagem": msg, "resposta":
                         "A ficha tem problemas:\n" + "\n".join(f"- {p}" for p in f.problemas) + "\n\n" +
@@ -92,16 +102,35 @@ def criar_agentes(d: Deps) -> dict:
         return saida
 
     def triagem(e: Estado) -> dict:
+        passo = {"agentes": _passo(e, "triagem")}
         if e.get("ficha"):
-            return {"rota": "regras", "motivo_rota": "ficha no padrão de entrada", "agentes": _passo(e, "triagem")}
+            return {**passo, "rota": "regras", "motivo_rota": "ficha no padrão de entrada",
+                    "decisao_conversa": "nova_regra"}
+        conv = e.get("conversa") or {}
+        if (conv.get("gobr") or "").strip():
+            decisao = mv2.decidir(e["mensagem"], conv)
+            if decisao == "continuacao":
+                return {**passo, "rota": "regras", "motivo_rota": "continuação do rascunho",
+                        "decisao_conversa": decisao,
+                        "mensagem_busca": mv2.consulta_de_busca(conv, e["mensagem"]),
+                        "mensagem_exigencias": e["mensagem"],
+                        "sufixo_rascunho": mv2.montar_sufixo(conv, e["mensagem"])}
+            if decisao == "pergunta_linguagem":
+                return {**passo, "rota": "manual", "motivo_rota": "pergunta sobre a linguagem",
+                        "decisao_conversa": decisao}
+            if decisao == "fora_do_escopo":
+                return {**passo, "rota": "nenhum", "motivo_rota": "outro assunto, com rascunho vigente",
+                        "decisao_conversa": decisao}
+            passo["decisao_conversa"] = "nova_regra"
         r = rv2.rotear_v2(e["mensagem"], d.variante)
-        return {"rota": r["rota"], "motivo_rota": r["motivo"], "agentes": _passo(e, "triagem")}
+        return {**passo, "rota": r["rota"], "motivo_rota": r["motivo"]}
 
     def pesquisador(e: Estado) -> dict:
         saida = {"agentes": _passo(e, "pesquisador")}
         regras = e.get("regras") or []
+        consulta_regras = e.get("mensagem_busca") or e["mensagem"]
         if e["rota"] in ("regras", "ambos") and not regras:
-            regras = d.buscar_regras(e["mensagem"], excluir=tuple(e.get("excluir") or ()))
+            regras = d.buscar_regras(consulta_regras, excluir=tuple(e.get("excluir") or ()))
         manual = e.get("manual") or []
         buscas = e.get("buscas_manual") or 0
         consulta = e.get("consulta_manual") or (e["mensagem"] if e["rota"] in ("manual", "ambos") and not buscas
@@ -118,6 +147,7 @@ def criar_agentes(d: Deps) -> dict:
         sistema, usuario = ca.montar_prompt_gerar(e["mensagem"], e["contexto"],
                                                   anterior=ultima["gobr"] if ultima else None,
                                                   recusas=ultima["para_correcao"] if ultima else None)
+        usuario = mv2.inserir_rascunho(usuario, e.get("sufixo_rascunho"))
         chamada = d.redator.gerar(sistema, usuario)
         saida = ca.interpretar_saida(chamada["texto"])
         anteriores.append({"n": len(anteriores) + 1, "gobr": saida["gobr"] if saida else "",
@@ -132,7 +162,8 @@ def criar_agentes(d: Deps) -> dict:
         tentativas = [dict(t) for t in e["tentativas"]]
         t = tentativas[-1]
         v = ex.validar_v2(t["gobr"] if t["saida_valida"] else "")
-        conf = ex.conferir(ex.extrair(e["mensagem"]), t["gobr"]) if t["saida_valida"] else \
+        texto_ex = e.get("mensagem_exigencias") or e["mensagem"]
+        conf = ex.conferir(ex.extrair(texto_ex), t["gobr"]) if t["saida_valida"] else \
             {"faltando": [], "nao_conferiveis": [], "erro_parser": None}
         faltas = [{"codigo": "exigencia_faltando", "linha": None, "texto": f"a mensagem pede {f.texto()}"}
                   for f in conf["faltando"]]
@@ -201,18 +232,23 @@ def construir_grafo(d: Deps):
     return g.compile()
 
 
-def executar(grafo, mensagem: str = "", arquivo=None, excluir=()) -> dict:
+def executar(grafo, mensagem: str = "", arquivo=None, excluir=(), conversa=None) -> dict:
     t0 = time.perf_counter()
     final = grafo.invoke({"mensagem": mensagem, "arquivo": str(arquivo) if arquivo else None,
-                          "excluir": list(excluir)}, {"recursion_limit": 40})
+                          "excluir": list(excluir), "conversa": conversa}, {"recursion_limit": 40})
     final["segundos"] = round(time.perf_counter() - t0, 2)
     return final
 
 
 def formatar(res: dict) -> str:
     linhas = [f"Agentes: {' -> '.join(res.get('agentes') or [])}", f"Rota: {res.get('rota')} ({res.get('motivo_rota')})"]
+    if res.get("decisao_conversa"):
+        linhas.append(f"Conversa: {res['decisao_conversa']}")
     if res.get("leitura"):
         linhas += ["", "Li no arquivo (confira):", res["leitura"]["texto"]]
+        if res["leitura"].get("avisos"):
+            linhas.append("Trechos para você confirmar:")
+            linhas += [f"  - {a}" for a in res["leitura"]["avisos"]]
     if res["status"] in ("aceita", "invalida"):
         t = res["tentativas"][-1]
         marca = "" if res["status"] == "aceita" else f" - {ca.MARCA_NAO_VALIDADO}"
@@ -260,6 +296,9 @@ def main(argv=None) -> int:
         grafo = montar()
         print("Entrada: uma mensagem; 'arquivo: CAMINHO' (PDF/PNG/JPG); 'ficha: CAMINHO' (texto no padrão); "
               "'modelo' mostra a ficha; linha vazia ou 'sair' encerra.")
+        print("Com um rascunho aceito, uma resposta curta ('Sim.', 'Pode ser 30 dias.') continua a mesma regra; "
+              "'nova' descarta o rascunho.")
+        conversa = None
         while True:
             try:
                 linha = input("entrada> ").strip()
@@ -270,14 +309,19 @@ def main(argv=None) -> int:
             if linha.lower() == "modelo":
                 print(ep.INSTRUCOES_FICHA)
                 continue
+            if linha.lower() == "nova":
+                conversa = None
+                print("Rascunho descartado: a próxima mensagem começa outra regra.\n")
+                continue
             try:
                 if linha.lower().startswith("arquivo:"):
                     res = executar(grafo, "", linha.split(":", 1)[1].strip())
                 elif linha.lower().startswith("ficha:"):
                     res = executar(grafo, Path(linha.split(":", 1)[1].strip()).read_text(encoding="utf-8"))
                 else:
-                    res = executar(grafo, linha)
+                    res = executar(grafo, linha, conversa=conversa)
                 print(formatar(res), "\n")
+                conversa = mv2.atualizar(conversa, res)
             except Exception as e:  # noqa: BLE001  (a sessão continua; a mensagem não leva a chave)
                 print(f"Erro neste turno: {type(e).__name__}: {str(e)[:300]}\n")
         return 0

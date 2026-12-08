@@ -35,4 +35,4 @@ python sessao.py --sem-llm       # só roteamento, busca e contexto; não grava 
 - **Rascunho trocado em frase negada.** "Não crie outra regra, só mude..." casa `PEDIDO_1`, e o rascunho é descartado (`memoria.py:30-32`).
 - **Ordem do prompt na correção.** Na retentativa, o rascunho antigo entra depois da instrução de correção (`memoria.py:57`). É uma ambiguidade; o efeito não foi medido.
 
-A memória v2, em `../pendencias/memoria_v2.py`, trata esses pontos sem editar esta pasta.
+A memória v2, em `../pendencias/memoria_v2.py` (08/12/2026), trata esses pontos sem editar esta pasta. Ela roda em `python pendencias/agente_v2.py --sessao` e na tela Streamlit; `sessao.py`, aqui, continua com a memória descrita acima.

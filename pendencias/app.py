@@ -34,6 +34,7 @@ import agente_v2 as ag  # noqa: E402
 import comum_v2 as v2  # noqa: E402
 import entrada_padrao as ep  # noqa: E402
 import llm  # noqa: E402
+import memoria_v2 as mv2  # noqa: E402
 import roteador_v2 as rv2  # noqa: E402
 from comum_v2 import ca  # noqa: E402
 
@@ -371,6 +372,8 @@ def mostrar_resultado(res: dict, chamadas: list[dict], resumo: dict, precos: dic
     desenhar_fluxo(res.get("agentes") or [])
     if res.get("rota"):
         st.caption(f"Rota: {res['rota']} — {res.get('motivo_rota')}")
+    if res.get("decisao_conversa"):
+        st.caption(f"Conversa: {res['decisao_conversa']}")
 
     c = st.columns(5)
     c[0].metric("Tempo do turno", f"{resumo['segundos']:.1f} s")
@@ -500,11 +503,13 @@ def aba_observabilidade() -> None:
                        file_name="observabilidade_gobr.csv")
 
 
-def triagem_rapida(mensagem: str) -> dict | None:
-    """O leitor e a triagem do agente v2 (agente_v2.py:84-98, 158-160) sem carregar modelo nenhum.
+def triagem_rapida(mensagem: str, conversa: dict | None = None) -> dict | None:
+    """O leitor e a triagem do agente v2 sem carregar modelo nenhum.
 
     Devolve o resultado do turno quando ele termina antes da busca (ficha com problema ou assunto fora do
     escopo), para que esses casos respondam na hora; senão None e o turno vai ao agente completo.
+    Com rascunho vigente, "Sim." e "Pode ser 30 dias." seguem para o agente (continuação), em vez de
+    caírem em fora de escopo.
     """
     t0 = time.perf_counter()
     if ep.eh_ficha(mensagem):
@@ -514,6 +519,14 @@ def triagem_rapida(mensagem: str) -> dict | None:
         return {"status": "erro_entrada", "agentes": ["leitor"], "mensagem": mensagem,
                 "resposta": "A ficha tem problemas:\n" + "\n".join(f"- {p}" for p in f.problemas) + "\n\n"
                 + ep.INSTRUCOES_FICHA, "segundos": round(time.perf_counter() - t0, 2)}
+    if conversa and (conversa.get("gobr") or "").strip():
+        if mv2.decidir(mensagem, conversa) != "fora_do_escopo":
+            return None
+        return {"status": "fora_do_escopo", "agentes": ["leitor", "triagem"], "rota": "nenhum",
+                "motivo_rota": "outro assunto, com rascunho vigente", "decisao_conversa": "fora_do_escopo",
+                "mensagem": mensagem,
+                "resposta": ca.MSG_FORA_DO_ESCOPO + "\n\nPadrão de entrada:\n" + ep.INSTRUCOES_FICHA,
+                "segundos": round(time.perf_counter() - t0, 2)}
     r = rv2.rotear_v2(mensagem, variante_roteador())
     if r["rota"] != "nenhum":
         return None
@@ -523,7 +536,8 @@ def triagem_rapida(mensagem: str) -> dict | None:
             "segundos": round(time.perf_counter() - t0, 2)}
 
 
-def rodar_agente(provedor: str, usar_cache: bool, mensagem: str, arquivo, precos: dict, descricao: str):
+def rodar_agente(provedor: str, usar_cache: bool, mensagem: str, arquivo, precos: dict, descricao: str,
+                 conversa: dict | None = None):
     """O turno completo no grafo do agente v2. Em falha mostra o erro, registra o turno e para a página."""
     try:
         grafo, observado = carregar_agente(provedor, usar_cache)
@@ -534,7 +548,7 @@ def rodar_agente(provedor: str, usar_cache: bool, mensagem: str, arquivo, precos
     t0 = time.perf_counter()
     try:
         with st.spinner("Os agentes estão trabalhando..."):
-            res = ag.executar(grafo, mensagem, arquivo)
+            res = ag.executar(grafo, mensagem, arquivo, conversa=None if arquivo else conversa)
     except Exception as e:  # noqa: BLE001
         if isinstance(e, llm.ErroDeCliente):
             if e.codigo_http in (None, 401, 403):
@@ -571,14 +585,22 @@ def main() -> None:
     with aba_res:
         aba_resultados()
     with aba_agente:
+        if (st.session_state.get("conversa") or {}).get("gobr"):
+            c1, c2 = st.columns([4, 1])
+            c1.info("Há um rascunho vigente: uma resposta curta (\"Sim.\", \"Pode ser 30 dias.\") ajusta essa regra.")
+            if c2.button("Começar outra regra"):
+                st.session_state["conversa"] = None
+                st.rerun()
         pedido = entrada_do_usuario()
         if pedido is not None:
             mensagem, arquivo, descricao = pedido
-            rapido = triagem_rapida(mensagem) if arquivo is None else None
+            conversa = None if arquivo else st.session_state.get("conversa")
+            rapido = triagem_rapida(mensagem, conversa) if arquivo is None else None
             if rapido is not None:
                 res, chamadas = rapido, []
             else:
-                res, chamadas = rodar_agente(provedor, usar_cache, mensagem, arquivo, precos, descricao)
+                res, chamadas = rodar_agente(provedor, usar_cache, mensagem, arquivo, precos, descricao, conversa)
+            st.session_state["conversa"] = mv2.atualizar(st.session_state.get("conversa"), res)
             resumo = resumo_do_turno(res, chamadas, precos, descricao, provedor)
             st.session_state.setdefault("historico", []).append(resumo)
             gravar_log(resumo)

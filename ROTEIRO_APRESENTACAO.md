@@ -19,7 +19,7 @@ python pendencias/rodar_testes.py --todas
 
 Esperado:
 
-- `20/20 testes passaram` (rodada de pendências);
+- `31/31 testes passaram` (rodada de pendências; inclui as 16 decisões de conversa do dev e a imagem com ação ilegível);
 - `[entrega5/...] 40/40`;
 - `[entrega6/...] 9/9`.
 
@@ -88,9 +88,15 @@ Digite, uma por vez:
 | `Qual a melhor forma de marcar uma reunião com um cliente no Google Agenda?` | `fora_do_escopo`, 0 chamada, com o padrão de entrada na resposta |
 | `ficha: pendencias/fichas/exemplo_com_erro.txt` | `erro_entrada` com os 3 problemas, 0 chamada |
 | `ficha: pendencias/fichas/exemplo_valido.txt` | GOBR com bloco `inadimplentes` + `nao agendar`; "capacidade" aparece como não conferível |
-| `arquivo: exemplos/V1Vidros-RegraComercial.pdf` | "Li no arquivo" (a imagem transcrita como ficha), depois o GOBR |
+| `arquivo: exemplos/V1Vidros-RegraComercial.pdf` | "Li no arquivo" (a imagem transcrita como ficha), "Trechos para você confirmar" (o grupo sem frequência na imagem) e depois o GOBR |
 | `Como escrevo um filtro de clientes inadimplentes em GOBR?` | rota `manual`, resposta do agente de linguagem |
+| `nova` | descarta o rascunho |
+| `Ativos com pedido nos últimos 60 dias a cada 14 dias e inativos a cada 30 dias. Não agendar inadimplentes.` | GOBR com perguntas sobre os furos (quem fica sem regra) |
+| `Sim.` | `Conversa: continuacao`: o redator recebe o rascunho; **não** cai em "fora do escopo" |
+| `Pode ser 45 dias para os inativos.` | `Conversa: continuacao`: o rascunho é ajustado para 45 |
 | `sair` | encerra |
+
+O que falar: o enunciado pede "um agente de conversação" e "proativo". O agente pergunta (premissas e perguntas), a pessoa responde em uma palavra e a mesma regra é ajustada. A decisão de continuar é código, sem chamada extra, e acerta as 16 mensagens de conversa do dev. Se a demonstração ao vivo falhar, mostre `pendencias/logs/demo_2026-12-08.txt`, gravado com o modelo real.
 
 O que olhar em cada saída:
 
@@ -109,7 +115,7 @@ Mostre G1 (forma na 1ª tentativa), E1 (forma e exigências), **exigências esqu
 
 ## Parte C — números para a fala (5 min de leitura)
 
-- `pendencias/README.md`: o que mudou, os resultados sem modelo e os **desvios declarados**: redator Claude pela API, roteador só V1, sem memória v2, R4 mantido, imagem lida pelo redator.
+- `pendencias/README.md`: o que mudou, os resultados sem modelo e os **desvios declarados**: redator Claude pela API, roteador só V1, memória v2 feita depois do teste (fora dos números de teste), R4 mantido, imagem lida pelo redator.
 - `PLANO.md`, seções 1.2 a 1.6: o diagnóstico com evidência e a verificação cética (nenhum achado refutado).
 - `entrega5/README.md`: as erratas do resumo antigo.
   - "13 de 14 **gerações**", não chamadas.

@@ -12,6 +12,7 @@ import entrada_padrao as ep
 import exigencias as ex
 import imagem as im
 import llm
+import memoria_v2 as mv2
 import roteador_v2 as rv2
 from _teste import Pulado, Suite
 from comum_v2 import ca, cf
@@ -173,6 +174,59 @@ def grafo_ficha_com_problema_nao_chama_modelo_e_fora_do_escopo_mostra_o_padrao()
     assert r["status"] == "erro_entrada" and not log and "GRUPO:" in r["resposta"]
     r = ag.executar(g, "Qual a melhor forma de marcar uma reunião com um cliente no Google Agenda?")
     assert r["status"] == "fora_do_escopo" and not log and "Padrão de entrada" in r["resposta"]
+
+
+@suite.teste
+def imagem_com_acao_ilegivel_nao_zera_a_ficha():
+    bruto = (
+        "GRUPO: Ativos | CRITÉRIO: pedido nos últimos 30 dias | AÇÃO: a cada 14 dias\n"
+        "GRUPO: Inadimplentes | CRITÉRIO: clientes inadimplentes | AÇÃO: [não informado]\n"
+        "NÃO AGENDAR: baixados na receita\n")
+    f = ep.aproveitar(ep.analisar(bruto))
+    assert not f.problemas and len(f.grupos) == 1 and f.nao_agendar == ["baixados na receita"]
+    assert any("não informado" in o for o in f.observacoes)
+    assert "a cada 14 dias" in ep.descricao(f)
+    g = ep.aproveitar(ep.analisar("TIME: não consta\n" + bruto + "DIAS: [não informado]\n"))
+    assert g.time is None and g.dias is None and "não consta" not in ep.descricao(g)
+
+
+@suite.teste
+def conversa_do_dev_acerta_as_16_decisoes_e_nao_apaga_rascunho_vazio():
+    import json
+    itens = json.loads((v2.AQUI / "conversa_dev.json").read_text(encoding="utf-8"))["conversas"]
+    erros = [it["id"] for it in itens if mv2.decidir(it["mensagem"], it["rascunho"]) != it["decisao_esperada"]]
+    assert erros == []
+    reg = {"descricao": "pedido", "gobr": "version 1.0\n", "perguntas_abertas": ["q1", "q2"], "status": "aceita"}
+    assert mv2.atualizar(reg, {"status": "fora_do_escopo"}) is reg
+    assert mv2.atualizar(reg, {"status": "aceita", "gobr": "  ", "decisao_conversa": "continuacao",
+                               "tentativas": [{"perguntas": []}]}) is reg
+    novo = mv2.atualizar(reg, {"status": "aceita", "gobr": "version 1.0\nparametros \"a\":\n",
+                               "decisao_conversa": "continuacao", "tentativas": [{"perguntas": ["q3"]}]})
+    assert novo["descricao"] == "pedido" and novo["perguntas_abertas"] == ["q3"]
+    texto = mv2.montar_sufixo(reg, "Sim.")
+    assert "Pergunta respondida" not in texto and texto.count("- q") == 2
+    corrigido = "Descrição\n\nA tentativa anterior foi recusada pela validação.\n"
+    assert mv2.inserir_rascunho(corrigido, "RASCUNHO").index("RASCUNHO") < corrigido.find("A tentativa") or \
+        "RASCUNHO" in mv2.inserir_rascunho(corrigido, "RASCUNHO").split("A tentativa")[0]
+
+
+@suite.teste
+def grafo_continuacao_leva_o_rascunho_e_nao_trata_sim_como_fora_de_escopo():
+    log = []
+    ag, g = _grafo([BOM, BOM], log)
+    conv = {"descricao": "Ativos a cada 14 dias. Não agendar inadimplentes.", "gobr": BOM,
+            "perguntas_abertas": ["Os inativos ficam de fora?"], "status": "aceita"}
+    r = ag.executar(g, "Sim.", conversa=conv)
+    assert r["decisao_conversa"] == "continuacao" and r["status"] == "aceita" and r["rota"] == "regras"
+    assert log[0][0] == "regras" and "Rascunho vigente" in log[1][1] and "Pergunta respondida" not in log[1][1]
+    log.clear()
+    ag, g = _grafo([BOM, BOM], log)
+    r = ag.executar(g, "Não crie outra regra, só confirma essa.", conversa=conv)
+    assert r["decisao_conversa"] == "continuacao" and "Rascunho vigente" in log[1][1]
+    log.clear()
+    ag, g = _grafo([BOM, BOM], log)
+    r = ag.executar(g, "Agora preciso de outra pro pessoal de campo: ativo a cada 14 dias.", conversa=conv)
+    assert r["decisao_conversa"] == "nova_regra" and "Rascunho vigente" not in log[1][1]
 
 
 @suite.teste

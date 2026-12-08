@@ -104,6 +104,35 @@ def analisar(texto: str) -> Ficha:
     return f
 
 
+def aproveitar(f: Ficha) -> Ficha:
+    """Imagem transcrita com uma ação ilegível não pode zerar o turno.
+
+    Grupo cuja ação o padrão não reconhece vira observação. Se sobra grupo ou
+    "não agendar", os problemas deixam de barrar a geração e passam a ser texto
+    para o usuário confirmar. Ficha digitada pela pessoa não passa por aqui.
+    """
+    vazio = re.compile(r"^\[?\s*nao (?:consta|informad[oa]|legivel)\s*\]?$")
+    if f.time and vazio.match(ca.normalizar(f.time).strip(" .")):
+        f.time = None
+    if f.dias and vazio.match(ca.normalizar(f.dias).strip(" .")):
+        f.dias = None
+    bons = []
+    for g in f.grupos:
+        acao = ca.normalizar(g.get("acao") or "").strip(" .")
+        if acao and _RE_ACAO.match(acao):
+            bons.append(g)
+            continue
+        nome = g.get("nome") or "grupo sem nome"
+        crit = g.get("criterio") or "sem critério"
+        lida = g.get("acao") or "sem ação"
+        f.observacoes.append(f"trecho lido sem ação utilizável: {nome} ({crit}); ação lida: {lida}")
+    f.grupos = bons
+    if f.problemas and (f.grupos or f.nao_agendar):
+        f.observacoes.extend(p for p in f.problemas if "AÇÃO" not in p)
+        f.problemas = []
+    return f
+
+
 def descricao(f: Ficha) -> str:
     """A descrição canônica, na ordem da ficha: é o que a busca, o redator e a conferência recebem."""
     frases = [f"Regra para o time {f.time}."] if f.time else []

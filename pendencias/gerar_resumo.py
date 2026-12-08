@@ -138,7 +138,7 @@ pre { background: #f5f7fb; border: 1px solid #dde3f0; padding: 5px 7px; font-siz
 <h2>4. O padrão de entrada (a "ficha da regra")</h2>
 <div class="duas"><div>
 <p>Para o modelo não precisar adivinhar a forma do pedido, a pessoa pode preencher uma ficha com chaves fixas, no mesmo formato das imagens de exemplo do enunciado (grupo, critério, ação), em ordem de prioridade. O código lê a ficha sem modelo; linha fora do padrão, grupo sem ação ou ação não reconhecida voltam como problema <b>antes</b> de qualquer chamada. Texto livre continua aceito.</p>
-<p class="nota">Exemplo real: lendo a imagem da V1 Vidros, o modelo transcreveu os 6 itens com os 8 números certos, e a ficha apontou que o grupo "Agendar inadimplentes autorizados" não tem ação — um ponto falho da própria regra de negócio, devolvido sem gastar geração.</p>
+<p class="nota">Exemplo real: lendo a imagem da V1 Vidros, o modelo transcreveu os 6 itens com os 8 números certos, e a ficha apontou que o grupo "Agendar inadimplentes autorizados" não tem ação — um ponto falho da própria regra de negócio. Desde 08/12 esse grupo vira um ponto para o usuário confirmar e o resto da imagem segue para a geração.</p>
 </div><div>
 <pre>TIME: televendas
 GRUPO: Ativos | CRITÉRIO: pedido nos últimos 60 dias | AÇÃO: a cada 14 dias
@@ -155,7 +155,7 @@ OBSERVAÇÃO: capacidade de 35 clientes por dia</pre></div></div>
 <tr><td>4 · Fluxo RAG</td><td>Contexto único (regras + manual) com teto de 20 s de busca</td><td>Latência medida no computador real decide a configuração</td></tr>
 <tr><td>5 · Fluxo agêntico</td><td>Grafo LangGraph de 8 nós, roteador, validador e ciclo de correção</td><td>Workflow condicional, não orquestrador autônomo</td></tr>
 <tr><td>6 · Memória</td><td>Rascunho e perguntas abertas lembrados entre turnos</td><td>Memória no processo, sem chamada extra</td></tr>
-<tr><td>Rodada de pendências</td><td>Agentes com supervisor, conferência de exigências, ficha, imagem, roteador v2, resiliência</td><td>Pasta própria que importa as entregas sem editá-las</td></tr></table>
+<tr><td>Rodada de pendências</td><td>Agentes com supervisor, conferência de exigências, ficha, imagem, roteador v2, resiliência, memória v2 da conversa</td><td>Pasta própria que importa as entregas sem editá-las</td></tr></table>
 
 <h2>6. O que estava pendente e como foi resolvido</h2>
 <ul>
@@ -163,6 +163,7 @@ OBSERVAÇÃO: capacidade de 35 clientes por dia</pre></div></div>
 <li><b>Exigência esquecida.</b> O GOBR da Maxlub passava no validador sem "não agendar inadimplentes". O revisor agora confere conteúdo — e no dev o mesmo esquecimento reapareceu e foi corrigido.</li>
 <li><b>Roteador.</b> "Reunião com um cliente no Google Agenda" era tratada como pergunta de GOBR. A classe do erro (palavra comum como cliente/agenda decidindo o domínio) foi corrigida, não só a frase — medida em 20 mensagens novas escritas por agentes independentes, com as de teste lacradas.</li>
 <li><b>Entrada por imagem</b> (pedida no enunciado) passou a existir. <b>Vários agentes</b>: organização explícita em agentes, permitida pela professora.</li>
+<li><b>Conversa.</b> Respostas curtas às perguntas do próprio agente ("Sim.", "Pode ser 45 dias") caíam em "fora do escopo". Com um rascunho vigente, o código decide agora se a mensagem continua a regra, pede outra, pergunta sobre a linguagem ou é outro assunto; acerta as 16 mensagens de conversa do dev. Feito depois do teste, fora dos números de teste.</li>
 <li><b>Reranker.</b> A hipótese de que o limite de 512 tokens derrubava a V1 Vidros foi <b>refutada por contagem</b> (o par tem 450 tokens e é lido inteiro); a configuração R4 foi mantida.</li>
 <li><b>Vazamento no teste.</b> Duas regras de exemplo tinham "gêmeas" de código no índice; agora a avaliação esconde a referência e as gêmeas.</li>
 </ul>
@@ -186,14 +187,14 @@ OBSERVAÇÃO: capacidade de 35 clientes por dia</pre></div></div>
 <li><b>Amostras pequenas</b>: 14 pedidos no dev, 20 no teste, 3 imagens (todas no dev). Sem teste de significância.</li>
 <li><b>Outro modelo</b>: a medição usa Claude Sonnet 5.5 pela API, não o Gemini do projeto original; o modelo não aceita temperatura nem uso forçado de ferramenta.</li>
 <li><b>"Aceita" é forma + exigências conferíveis</b>, não aprovação do Govendas real (não há validador oficial do GOBR). Revisão humana não medida.</li>
-<li><b>Não feito, por prioridade</b>: similaridade semântica no roteador, memória v2 da conversa, variantes do reranker, comparação com OCR local.</li>
+<li><b>Não feito, por prioridade</b>: similaridade semântica no roteador, variantes do reranker, comparação com OCR local. As 16 mensagens de conversa do teste seguem lacradas, sem medição.</li>
 <li>As mensagens novas foram escritas por agentes independentes do mesmo modelo de base: o limite "mesma autoria" diminui, mas não some.</li>
 </ul>
 
 <h2>10. Como rodar</h2>
-<pre>python pendencias/rodar_testes.py --todas                 # 69 testes sem modelo
+<pre>python pendencias/rodar_testes.py --todas                 # 80 testes sem modelo
 python pendencias/agente_v2.py --modelo-entrada            # padrão de entrada
-python pendencias/agente_v2.py --sessao                    # demonstração: mensagens, "arquivo: X", "ficha: X"
+python pendencias/agente_v2.py --sessao                    # conversa: mensagens, "arquivo: X", "ficha: X", "nova"
 python pendencias/avaliar_v2.py dev --redator claude --imagens</pre>
 </body></html>
 """

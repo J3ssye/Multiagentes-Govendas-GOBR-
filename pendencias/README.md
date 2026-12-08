@@ -96,9 +96,9 @@ Por decisão da aluna em 01/12/2026 ("pular o que não for de extrema importânc
    - **`temperature`**: a temperatura 0,2 da Entrega 1 não foi aplicada;
    - **uso forçado de ferramenta**: a ferramenta `responder_gobr` fica disponível com `tool_choice: auto` e uma linha a mais no prompt de sistema; se a resposta vier em texto, o JSON é extraído.
 2. **Roteador.** Só a variante V1 (marcadores de outro assunto) foi implementada. V2 e V3 (similaridade semântica) não foram. A escolha pela regra 6.2 ficou entre a Entrega 5 e V1.
-3. **Conversa.** A memória v2 e a decisão de continuação (N5, N14, N15) não foram implementadas. As 16 mensagens de conversa (dev e teste) ficaram sem uso, e a de teste segue lacrada.
+3. **Conversa.** A memória v2 (`memoria_v2.py`) foi implementada em 08/12/2026, **depois do teste**, e fica fora dos números de teste abaixo. Ela trata N5, N14 e N15: com rascunho vigente, "Sim.", "Pode ser 30 dias." ou "Não crie outra regra, só..." continuam a mesma regra; a busca usa o pedido original mais a frase nova; o sufixo lista todas as perguntas abertas sem afirmar qual foi respondida; um GOBR vazio não apaga o rascunho. A decisão acerta as 16 mensagens de conversa do dev (`teste_v2.py`). Um ajuste foi feito olhando o dev: `conv_dev_11` ("Põe o ramo 21... junto com o hospitalar") caía em fora do escopo pelo marcador "hospital"; um verbo de edição do rascunho agora impede isso. As 16 de teste seguem lacradas e não foram medidas. Ligada em `agente_v2.py --sessao` e na tela Streamlit; `entrega6/sessao.py` não muda.
 4. **Reranker.** As variantes R5a a R5c não foram medidas e fica o R4. A hipótese dos 512 tokens foi refutada por contagem (o par da V1 Vidros tem 450 tokens e é lido inteiro); a causa da queda segue sem explicação.
-5. **Imagem.** A comparação com o OCR do Windows não foi feita. O leitor de imagem é o redator; PDF com texto usa `pdfplumber`, sem modelo.
+5. **Imagem.** A comparação com o OCR do Windows não foi feita. O leitor de imagem é o redator; PDF com texto usa `pdfplumber`, sem modelo. Na execução de dev, a V1 Vidros (o único exemplo só imagem) parou em `erro_entrada`: o redator transcreveu um grupo com "AÇÃO: [não informado]", e a ficha recusou a imagem inteira (`execucoes/dev_claude/imagens/itens/img_v1vidros.json`). Desde 08/12/2026, quando a ficha vem de uma imagem, o grupo sem ação utilizável vira um ponto para o usuário confirmar e o resto segue para a geração (`entrada_padrao.aproveitar`). Ficha digitada pela pessoa continua sendo recusada se tiver problema.
 6. **Agentes.** São nós de um só grafo com supervisor em código, não subgrafos separados.
 7. **A ficha de entrada é um acréscimo posterior ao pré-registro**, pedido pela aluna. Ela não muda a medição: os conjuntos são de texto livre.
 8. **O teste da Entrega 5 não será rodado.** A trava dele está aberta desde `fa2d6b1`; o teste que vale é o desta pasta.
@@ -114,4 +114,22 @@ Por decisão da aluna em 01/12/2026 ("pular o que não for de extrema importânc
 | Rota certa, mensagens da Entrega 5 (V1; antes E5) | 41/44 (40) | 48/55 (48) |
 | Rota certa, mensagens novas (V1; antes E5) | 20/20 (10) | 18/20 (10) |
 
-Fontes: `resultados_dev_claude.json` e `resultados_teste_claude.json`, com os itens e as chamadas em `execucoes/`. Depois do teste, nada foi ajustado.
+Fontes: `resultados_dev_claude.json` e `resultados_teste_claude.json`, com os itens e as chamadas em `execucoes/`. Depois do teste, só entraram a memória v2 e o aproveitamento da imagem (desvios 3 e 5). Nenhum dos dois muda o caminho de uma mensagem de texto avulsa, que é o que o teste mede, e o teste **não foi rodado de novo**: a trava não deixa, e não deve.
+
+## Conversa com memória (08/12/2026)
+
+```powershell
+python pendencias/agente_v2.py --sessao
+```
+
+Com um rascunho aceito, a próxima mensagem é decidida por código (`memoria_v2.decidir`):
+
+| Mensagem | Decisão |
+|---|---|
+| "Sim.", "Fechado.", "Pode ser 45 dias para os inativos." | continuação: o redator recebe o rascunho e a resposta |
+| "Não crie outra regra, só acrescenta os inadimplentes." | continuação |
+| "Agora preciso de outra regra para o campo..." | nova regra |
+| "Como escrevo um alerta em GOBR?" | pergunta sobre a linguagem |
+| "Me ajuda a calcular a carne do churrasco?" | fora do escopo |
+
+`nova` descarta o rascunho. Demonstração gravada com o redator Claude: `logs/demo_2026-12-08.txt` (entradas em `logs/demo_entrada_2026-12-08.txt`).

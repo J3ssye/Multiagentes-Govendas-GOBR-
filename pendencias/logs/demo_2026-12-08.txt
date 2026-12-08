@@ -1,0 +1,259 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 19045.98it/s]
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 28/201 [00:00<00:00, 256.88it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 1488.85it/s]
+Loading weights:   0%|          | 0/393 [00:00<?, ?it/s]Loading weights:   2%|▏         | 9/393 [00:00<00:06, 60.77it/s]Loading weights:   7%|▋         | 28/393 [00:00<00:03, 102.60it/s]Loading weights:  13%|█▎        | 53/393 [00:00<00:02, 139.11it/s]Loading weights:  17%|█▋        | 68/393 [00:00<00:04, 79.72it/s] Loading weights:  20%|██        | 79/393 [00:00<00:03, 85.55it/s]Loading weights:  23%|██▎       | 92/393 [00:00<00:03, 93.62it/s]Loading weights:  29%|██▉       | 114/393 [00:01<00:02, 116.60it/s]Loading weights:  33%|███▎      | 128/393 [00:01<00:02, 98.79it/s] Loading weights: 100%|██████████| 393/393 [00:01<00:00, 298.87it/s]
+Entrada: uma mensagem; 'arquivo: CAMINHO' (PDF/PNG/JPG); 'ficha: CAMINHO' (texto no padrão); 'modelo' mostra a ficha; linha vazia ou 'sair' encerra.
+Com um rascunho aceito, uma resposta curta ('Sim.', 'Pode ser 30 dias.') continua a mesma regra; 'nova' descarta o rascunho.
+entrada> Agentes: leitor -> triagem -> pesquisador -> redator -> revisor
+Rota: regras (mensagem declarativa com termos do domínio)
+
+=== GOBR (1 tentativa(s)) ===
+version 1.0
+
+## Definição de times:
+
+time "televendas":
+    vendedores todostelevendas ativados
+
+## Regras de não agendamento:
+
+parametros "Não agendar inadimplentes":
+    do time("televendas")
+    quando inadimplentes
+    nao agendar
+
+## Regras de agendamento:
+
+parametros "Freq. de 14d para ativos com pedido nos últimos 60d":
+    do time("televendas")
+    quando recencia de positivacao em 60 dias
+    frequencia de 14 dias
+
+parametros "Freq. de 30d para clientes inativos":
+    do time("televendas")
+    frequencia de 30 dias
+
+Pontos de atenção:
+  - [premissa] Time de televendas com vendedores todostelevendas ativados, como nos exemplos.
+  - [premissa] Inadimplentes são bloqueados no primeiro bloco, antes de qualquer frequência.
+  - [premissa] Ativo = cliente com pedido nos últimos 60 dias (recência de positivação em 60 dias).
+  - [premissa] Inativo = todos os clientes do time que sobraram, ou seja, sem pedido há mais de 60 dias.
+  - [premissa] O bloco final sem filtro cobre prospects e demais clientes restantes com 30 dias.
+  - [premissa] Sem preferência de dias da semana, pois a descrição não citou.
+  - [pergunta] Prospects (nunca compraram) devem ficar a cada 30 dias como inativos, ter outra frequência ou não ser agendados?
+  - [pergunta] A recência de 60 dias deve considerar pedidos com a empresa ou só com o próprio vendedor?
+  - [pergunta] Clientes bloqueados devem ser agendados ou também ficar sem agendamento?
+  - [pergunta] Existe preferência de dias da semana para o atendimento?
+  - [pergunta] A regra vale só para o time de televendas ou para outros times/carteiras também?
+
+Status: aceita | 2.95 s | tokens entrada 5555, saída 679 | chamadas novas 0 
+
+entrada> Agentes: leitor -> triagem -> pesquisador -> redator -> revisor
+Rota: regras (continuação do rascunho)
+Conversa: continuacao
+
+=== GOBR (1 tentativa(s)) ===
+version 1.0
+
+## Definição de times:
+
+time "televendas":
+    vendedores todostelevendas ativados
+
+## Regras de não agendamento:
+
+parametros "Não agendar inadimplentes":
+    do time("televendas")
+    quando inadimplentes
+    nao agendar
+
+## Regras de agendamento:
+
+parametros "Freq. de 14d para ativos com pedido nos últimos 60d":
+    do time("televendas")
+    quando recencia de positivacao em 60 dias
+    frequencia de 14 dias
+
+parametros "Freq. de 30d para clientes inativos":
+    do time("televendas")
+    frequencia de 30 dias
+
+Pontos de atenção:
+  - [premissa] A resposta "Sim." não escolhe nenhuma das alternativas das perguntas em aberto, então o rascunho foi mantido sem alterações.
+  - [premissa] Regra só para o time "televendas" (vendedores todostelevendas ativados).
+  - [premissa] Recência de 60 dias considera pedidos com a empresa (sem "do vendedor").
+  - [premissa] Sem preferência de dias da semana.
+  - [premissa] Prospects caem no bloco final e ficam a cada 30 dias, como os inativos.
+  - [premissa] Clientes bloqueados não têm regra própria e são tratados pelos blocos de frequência.
+  - [premissa] O bloco de inadimplentes vem primeiro, então inadimplentes nunca chegam aos blocos de frequência.
+  - [premissa] O bloco final sem filtro pega todos os clientes do time que sobraram, ou seja, os sem pedido nos últimos 60 dias.
+  - [pergunta] Prospects (nunca compraram) devem ficar a cada 30 dias como os inativos, ter outra frequência ou não ser agendados?
+  - [pergunta] A recência de 60 dias vale para pedidos com a empresa ou só com o próprio vendedor?
+  - [pergunta] Clientes bloqueados devem ser agendados ou ficar sem agendamento?
+  - [pergunta] Existe preferência de dias da semana para o atendimento, por exemplo segunda a sábado?
+  - [pergunta] A regra vale só para o time de televendas ou também para outros times ou carteiras?
+
+Status: aceita | 3.84 s | tokens entrada 6036, saída 913 | chamadas novas 0 
+
+entrada> Agentes: leitor -> triagem -> pesquisador -> redator -> revisor
+Rota: regras (continuação do rascunho)
+Conversa: continuacao
+
+=== GOBR (1 tentativa(s)) ===
+version 1.0
+
+## Definição de times:
+
+time "televendas":
+    vendedores todostelevendas ativados
+
+## Regras de não agendamento:
+
+parametros "Não agendar inadimplentes":
+    do time("televendas")
+    quando inadimplentes
+    nao agendar
+
+## Regras de agendamento:
+
+parametros "Freq. de 14d para ativos com pedido nos últimos 60d":
+    do time("televendas")
+    quando recencia de positivacao em 60 dias
+    frequencia de 14 dias
+
+parametros "Freq. de 45d para clientes inativos":
+    do time("televendas")
+    frequencia de 45 dias
+
+Pontos de atenção:
+  - [premissa] Frequência dos inativos alterada de 30 para 45 dias, conforme resposta do usuário; o restante do rascunho foi mantido.
+  - [premissa] Inativos = todos os clientes do time que sobraram dos blocos anteriores (sem pedido há mais de 60 dias, incluindo prospects).
+  - [premissa] Regra vale só para o time televendas (vendedores todostelevendas ativados).
+  - [premissa] Sem preferência de dias da semana.
+  - [premissa] Ordem dos blocos: inadimplentes primeiro, depois ativos, depois inativos como regra final.
+  - [pergunta] Prospects (nunca compraram) hoje caem no bloco de inativos, a cada 45 dias. Mantém assim, usa outra frequência ou não agenda?
+  - [pergunta] A recência de 60 dias vale para pedidos com a empresa ou só com o próprio vendedor?
+  - [pergunta] Clientes bloqueados devem ser agendados ou ficar sem agendamento?
+  - [pergunta] Existe preferência de dias da semana para o atendimento, por exemplo segunda a sábado?
+  - [pergunta] Os inativos há muito tempo (por exemplo, mais de 180 dias) devem continuar sendo agendados a cada 45 dias ou ficar sem agendamento?
+
+Status: aceita | 4.64 s | tokens entrada 5882, saída 713 | chamadas novas 0 
+
+entrada> Rascunho descartado: a próxima mensagem começa outra regra.
+
+entrada> Agentes: leitor -> triagem -> pesquisador -> redator -> revisor
+Rota: regras (ficha no padrão de entrada)
+Conversa: nova_regra
+
+Li no arquivo (confira):
+TIME: não consta
+GRUPO: Regra 01: Clientes Ativos | CRITÉRIO: Clientes com pedido nos ultimos 30 dias | AÇÃO: a cada 14 dias
+GRUPO: Regra 02: Risco de Inatividade | CRITÉRIO: Clientes com pedido nos ultimos 45 dias, mas estão a 30 dias sem comprar | AÇÃO: a cada 7 dias
+GRUPO: Regra 03: Inativos | CRITÉRIO: Clientes sem pedidos a mais de 45 dias | AÇÃO: a cada 14 dias
+GRUPO: Regra 04: Clientes Prospects | CRITÉRIO: Clientes em ciclo de vida prospect | AÇÃO: a cada 7 dias
+GRUPO: Agendar Inadiplentes | CRITÉRIO: Clientes inadiplentes autorizados para agendamento | AÇÃO: não consta
+NÃO AGENDAR: Clientes baixados na receita
+DIAS: não consta
+OBSERVAÇÃO: Título do mapa: "Regra Comercial V1 Vidros". O grupo "Não agendar" aparece como último item do mapa. Rodapé: "Presented with xmind".
+Trechos para você confirmar:
+  - texto lido da imagem por modelo: confira
+  - trecho lido sem ação utilizável: Agendar Inadiplentes (Clientes inadiplentes autorizados para agendamento); ação lida: não consta
+
+=== GOBR (1 tentativa(s)) ===
+version 1.0
+
+
+## Definição de times
+
+time "televendas":
+    vendedores todostelevendas ativados
+
+
+## Regras de não agendamento
+
+parametros "Não agendar clientes baixados na receita":
+    do time("televendas")
+    quando status na receita federal definido como baixada
+    nao agendar
+
+
+## Regras de agendamento
+
+parametros "Clientes Prospects":
+    do time("televendas")
+    quando no ciclo de vida prospect com a empresa
+    frequencia de 7 dias
+
+parametros "Clientes Ativos":
+    do time("televendas")
+    quando recencia de positivacao em 30 dias
+    frequencia de 14 dias
+
+parametros "Risco de Inatividade":
+    do time("televendas")
+    quando recencia de positivacao em 45 dias
+    frequencia de 7 dias
+
+parametros "Inativos":
+    do time("televendas")
+    frequencia de 14 dias
+
+Pontos de atenção:
+  - [premissa] Time 'televendas' com vendedores todostelevendas ativados, como nas regras de exemplo.
+  - [premissa] Bloco 'Não agendar baixados na receita' colocado em primeiro lugar, apesar de aparecer por último no mapa. Os blocos são avaliados em ordem, e o bloco final sem filtro agendaria os baixados se ele ficasse no fim.
+  - [premissa] Bloco de Prospects colocado antes dos blocos de recência, para que prospects não caiam no bloco final de inativos.
+  - [premissa] Recência de pedido usa 'recencia de positivacao' (compra com o vendedor/time), como na Regra 192, e não a versão global.
+  - [premissa] Risco de Inatividade usa 'em 45 dias'. Como o bloco Ativos vem antes, na prática pega pedidos entre 30 e 45 dias atrás.
+  - [premissa] Inativos é o bloco final sem filtro, para clientes sem pedido há mais de 45 dias.
+  - [premissa] O item 'Agendar Inadimplentes' não tem ação utilizável e foi ignorado. Nenhum bloco de inadimplentes foi criado.
+  - [pergunta] Os clientes baixados na receita devem mesmo ser avaliados antes de todos os outros blocos? No mapa, 'Não agendar' é o último item. Nessa posição ele não teria efeito, pois o bloco de inativos pega todos os clientes restantes.
+  - [pergunta] Inadimplentes devem ser agendados normalmente ou não agendados? O item 'Agendar Inadimplentes' veio sem ação.
+  - [pergunta] Se inadimplentes não devem ser agendados, posso criar um bloco 'nao agendar' para eles. Em que posição ele deve ficar?
+  - [pergunta] Prospects devem ter prioridade sobre os blocos de recência? Assumi que sim.
+  - [pergunta] Um cliente com pedido há exatamente 30 dias entra em Ativos ou em Risco de Inatividade? O limite entre os dois está ambíguo.
+  - [pergunta] Ativos e Inativos têm a mesma frequência (14 dias). Está correto, ou um dos dois deveria ser diferente?
+  - [pergunta] Clientes sem time ou sem vendedor televendas ativado ficam sem regra. Isso é esperado?
+  - [não conferível pelo GOBR] observacao: trecho lido sem acao utilizavel: agendar inadiplentes (clientes inadiplentes autorizados para agendamento)
+
+Status: aceita | 19.9 s | tokens entrada 4139, saída 1620 | chamadas novas 1 
+
+entrada> Agentes: leitor -> triagem
+Rota: nenhum (outro assunto, com rascunho vigente)
+Conversa: fora_do_escopo
+
+Não encontrei nos documentos. Eu ajudo a escrever regras de parametrização do Govendas em GOBR: descreva a regra de negócio (quem é agendado, com que frequência, quem fica de fora) ou pergunte sobre a linguagem.
+
+Padrão de entrada:
+Preencha uma linha por item, nesta ordem de prioridade (o cliente cai no primeiro grupo em que se encaixa):
+  TIME: nome do time (opcional)
+  GRUPO: nome | CRITÉRIO: quem entra | AÇÃO: a cada N dias (ou semanas), semanal, quinzenal, mensal ou não agendar
+  NÃO AGENDAR: quem fica fora da agenda
+  DIAS: dias de atendimento (opcional)
+  OBSERVAÇÃO: o que mais importa (opcional; vira ponto de atenção)
+Exemplo:
+TIME: televendas
+GRUPO: Ativos | CRITÉRIO: pedido nos últimos 60 dias | AÇÃO: a cada 14 dias
+GRUPO: Risco de inatividade | CRITÉRIO: pedido entre 60 e 90 dias | AÇÃO: a cada 7 dias
+GRUPO: Inativos | CRITÉRIO: sem pedido há mais de 90 dias | AÇÃO: a cada 28 dias
+GRUPO: Prospects | CRITÉRIO: ciclo de vida prospect | AÇÃO: a cada 7 dias
+NÃO AGENDAR: inadimplentes
+NÃO AGENDAR: clientes na rota da semana do externo
+DIAS: dias úteis
+OBSERVAÇÃO: capacidade de 35 clientes por dia
+
+
+Status: fora_do_escopo | 0.0 s | tokens entrada 0, saída 0 | chamadas novas 0 
+
+entrada> Agentes: leitor -> triagem -> pesquisador -> linguagem
+Rota: manual (pergunta sobre a linguagem)
+Conversa: pergunta_linguagem
+
+Use o filtro **`inadimplentes`**, que seleciona clientes com pendências financeiras em aberto (seção 6.3, Filtros financeiros).
+
+Para o oposto, use `adimplentes` (clientes sem pendências financeiras em aberto).
+
+Não encontrei nos documentos um exemplo completo de regra (com a estrutura ao redor do filtro, como a ação ou a carteira), então não consigo mostrar a sintaxe de uma regra inteira.
+
+Status: resposta_linguagem | 9.27 s | tokens entrada 1570, saída 163 | chamadas novas 0 
+
+entrada> 

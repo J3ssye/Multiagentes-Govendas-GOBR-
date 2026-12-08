@@ -1,0 +1,8 @@
+Ativos com pedido nos últimos 60 dias a cada 14 dias e inativos a cada 30 dias. Não agendar inadimplentes.
+Sim.
+Pode ser 45 dias para os inativos.
+nova
+arquivo: exemplos/V1Vidros-RegraComercial.pdf
+Qual a melhor forma de marcar uma reunião com um cliente no Google Agenda?
+Como escrevo um filtro de clientes inadimplentes em GOBR?
+sair
